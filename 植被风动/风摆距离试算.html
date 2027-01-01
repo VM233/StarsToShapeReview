@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>植被风动 · 风摆距离试算</title>
+  <style>
+    :root {
+      color-scheme:light dark;
+      --canvas:light-dark(#f5f6f1,#16221f);
+      --foreground:light-dark(#1e322c,#e7f1eb);
+      --quiet:light-dark(#50665c,#adc1b7);
+      --viz-series-1:light-dark(#69788f,#98abc7);
+      --viz-series-2:light-dark(#148466,#69d6ae);
+      --border:color-mix(in srgb,var(--foreground) 13%,transparent);
+    }
+    * {box-sizing:border-box}
+    body {background:var(--canvas); color:var(--foreground); margin:0; font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+    main {max-width:880px; margin:auto; padding:clamp(14px,4vw,36px)}
+    header {display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between; margin-bottom:14px}
+    header strong {font-size:13px;color:var(--viz-series-2);letter-spacing:.06em}
+    header div {display:flex;flex-wrap:wrap;gap:8px}
+    select {font:inherit;font-size:14px;border:1px solid var(--border);background:var(--canvas);color:inherit;border-radius:8px; padding:6px}
+    h1 {font-size:clamp(20px,3.5vw,27px);font-weight:650;margin:0}
+    .tabular-nums {font-variant-numeric:tabular-nums}
+    .text-small {font-size:13px}
+    .text-muted {color:var(--quiet)}
+    .form-range {display:block;width:100%;margin:0;height:34px;accent-color:var(--viz-series-2);cursor:ew-resize}
+    .form-label {display:block}
+    .intervals {display:flex;justify-content:space-between;gap:8px;margin-bottom:19px}
+    .wu-distance output,.wu-cost {color:var(--viz-series-2)}
+    .sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+    .wu-grid:not(.wu-head)>span:last-child {color:var(--viz-series-2);font-weight:600}
+    @media(max-width:520px){body{font-size:14px}.text-small{font-size:12px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>植被风动　/　投影试算</strong>
+    <div>
+      <select id="wu-wind-view" aria-label="垂直视角">
+        <option value="75">常规视角 75°</option>
+        <option value="25">望远镜 25°</option>
+      </select>
+      <select id="wu-wind-weather" aria-label="风况">
+        <option value="1">晴天侧风</option>
+        <option value="0">无风对照</option>
+      </select>
+    </div>
+  </header>
+<section id="wu-wind-study" lang="zh-CN">
+  <style>
+    #wu-wind-study { --now:var(--viz-series-1); --gust:var(--viz-series-2); container-type:inline-size; }
+    #wu-wind-study .wu-note { margin-block:3px 12px; text-wrap:balance; }
+    #wu-wind-study .wu-distance { display:flex; align-items:baseline; justify-content:space-between; }
+    #wu-wind-study .wu-distance output {font-size:1.25em; font-weight:500;}
+    #wu-wind-study .wu-grid {display:grid;grid-template-columns:90px minmax(0,1fr) 68px 92px;align-items:center;gap:12px;}
+    #wu-wind-study .wu-grid > :nth-child(n+3) {text-align:right;white-space:nowrap;}
+    #wu-wind-study .wu-head {margin-top:14px;}
+    #wu-wind-study .wu-ruler {position:relative; height:18px;}
+    #wu-wind-study .wu-ruler span {position:absolute;transform:translateX(-50%);white-space:nowrap;}
+    #wu-wind-study .wu-ruler span:first-child {transform:none;}
+    #wu-wind-study .wu-ruler span:last-child {transform:translateX(-100%);}
+    #wu-wind-study .wu-name {line-height:1.3;}
+    #wu-wind-study .wu-name span {display:block;}
+    #wu-wind-study .wu-pair {display:grid; gap:5px; padding-block:14px; position:relative; background-image:linear-gradient(to right,var(--border) 1px,transparent 1px);background-size:25% 100%;}
+    #wu-wind-study .wu-pair .wu-track {height:8px; background:color-mix(in srgb,var(--foreground) 4%,transparent);border-radius:2px;}
+    #wu-wind-study .wu-length {height:100%;border-radius:2px;}
+    #wu-wind-study .wu-before {background:var(--now);}
+    #wu-wind-study .wu-after {background:var(--gust);}
+    #wu-wind-study .wu-key {display:inline-block; width:9px;height:9px;margin-inline-end:5px;}
+    #wu-wind-study .wu-key.wu-before {border-radius:50%;}
+    #wu-wind-study .wu-meters {padding-top:9px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;}
+    #wu-wind-study .wu-scenario {margin-top:15px; padding-top:12px; border-top:1px solid var(--border);}
+    #wu-wind-study .wu-detail {display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px; flex-wrap:wrap; margin-top:6px;}
+    #wu-wind-study .wu-cost {font-size:1.15em; font-weight:500;}
+    #wu-wind-study .wu-small {margin-top:10px;text-wrap:pretty;}
+    @container (max-width:480px) {
+      #wu-wind-study .wu-grid { grid-template-columns:68px minmax(0,1fr) 48px 72px; gap:6px;}
+      #wu-wind-study .wu-ruler span:nth-child(even) {display:none;}
+      #wu-wind-study .wu-key {width:7px;height:7px;margin-inline-end:3px;}
+      #wu-wind-study .wu-detail {display:grid; gap:1px;}
+    }
+  </style>
+  <h1>草尖、花头和麦穗的横向摆动</h1>
+  <div class="text-small text-muted wu-note">8 秒内的最大横向位移差 · 1600 × 900 内部光栅 · 单株估计</div>
+  <label class="form-label" for="wu-wind-distance">
+    <span class="wu-distance">观察距离 <output for="wu-wind-distance" id="wu-wind-value" class="tabular-nums"></output></span>
+  </label>
+  <input id="wu-wind-distance" class="form-range" type="range" min="10" max="150" step="1" value="60">
+  <div class="intervals text-small text-muted"><span>10 米</span><span>当前草花在 21～29 米交接</span><span>150 米</span></div>
+  <div class="wu-grid wu-head text-small">
+    <span>像素</span>
+    <div id="wu-wind-axis" class="wu-ruler text-muted tabular-nums" aria-hidden="true"></div>
+    <span><i class="wu-key wu-before"></i>当前</span>
+    <span><i class="wu-key wu-after"></i>延伸阵风</span>
+  </div>
+  <div id="wu-wind-plants" class="tabular-nums"></div>
+  <div class="wu-meters text-small tabular-nums">
+    <span>预计仍用近景模型的草花　<span id="wu-wind-share"></span></span>
+    <span>当前距离保留的风摆系数　<span id="wu-wind-weight"></span></span>
+  </div>
+  <div class="wu-scenario">
+    <div class="text-small text-muted">草花候选容量 · 含 8 米过渡和 3 米余量</div>
+    <div class="wu-detail"><span>保留现有近景半径 32 米</span><span class="tabular-nums">91,875 个　1.00 倍</span></div>
+    <div class="wu-detail"><span id="wu-wind-radius"></span><span id="wu-wind-cost" class="wu-cost tabular-nums"></span></div>
+    <div class="wu-small text-small text-muted">以近景完整摆幅覆盖所选距离时，需要为过渡和移动预留空间。容量倍数只表示候选位置的数量，帧耗时仍需实测。</div>
+    <div class="wu-small text-small text-muted">草花按单格宽细茎估计，过渡区取近景单株。延伸方案保留主阵风，短波逐渐减弱。小麦沿用当前响应。数值假设植株可见，未计算遮挡和抗锯齿。</div>
+  </div>
+  <div class="sr-only" id="wu-wind-live" aria-live="polite"></div>
+  <script>
+    (function () {
+      const root = document.getElementById('wu-wind-study')
+      const get = id => root.querySelector('#wu-wind-' + id)
+      const el = (tag, parent, name, label) => {
+        const item = document.createElement(tag)
+        if (name) item.className = name
+        if (label) item.textContent = label
+        parent.appendChild(item)
+        return item
+      }
+      const input = get('distance')
+      const smooth = (lo, hi, d) => {
+        const k = Math.max(0, Math.min(1, (d - lo) / (hi - lo)))
+        return k*k*(3 - 2*k)
+      }
+      const models = [
+        ['短草', .3, .99], ['野花', .4, .69], ['高草', .9, .99], ['成熟小麦', 1.2, .7, true]
+      ]
+      const profiles = models.map(([name, height, flexibility, crop]) => {
+        const item = el('div', get('plants'), 'wu-grid')
+        const label = el('div', item, 'wu-name',name)
+        el('span',label,'text-small text-muted',Math.round(height*100)+' 厘米')
+        const group = el('div',item,'wu-pair')
+        group.setAttribute('aria-hidden','true')
+        const bars = ['wu-before','wu-after'].map(cls => el('div',el('div',group,'wu-track'),'wu-length '+cls))
+        const numbers = [el('span',item),el('span',item)]
+        const response = crop ? flexibility : Math.round(255 * flexibility * (.22+.78*smooth(.1,.9,height))) / 255
+        return {name, height, crop, response, bars, numbers}
+      })
+      const ticks = Array.from({length:5},(_,i) => {
+        const tick = el('span',get('axis'))
+        tick.style.left = i*25+'%'
+        return tick
+      })
+      const view = document.getElementById('wu-wind-view')
+      const weather = document.getElementById('wu-wind-weather')
+      const phase = (67890 % 65521)*.017
+      const wind = Array.from({length:481},(_,i) => {
+        const t = i/60
+        const a = t*2*Math.PI/8+phase
+        const b = t*2*Math.PI/1.85 + .88*Math.sin(a*.71)+.29*Math.sin(a*1.37)+phase*1.71
+        const bend = 22*Math.PI/180*.85*(.8+.2*Math.sin(a*.59+.64*Math.sin(a*.31)))
+        return [bend*(.52+.3*Math.sin(a)),bend*.18*Math.sin(b),bend*.14*Math.sin(b)]
+      })
+      function excursion(plant, distance, baseGain, detailGain, focal) {
+        if (weather.value === '0' || (baseGain === 0 && detailGain === 0)) return 0
+        let lo = Infinity, hi = -Infinity
+        for (const [gust,ripple,side] of wind) {
+          const u = (gust*baseGain+ripple*detailGain)*plant.response
+          const w = side*detailGain*plant.response
+          const a = Math.hypot(u,w)
+          const delta = plant.height * (a ? Math.sin(a)/a : 1)
+          const x = focal*delta*u/(distance+delta*w)
+          lo = Math.min(lo,x)
+          hi = Math.max(hi,x)
+        }
+        return hi-lo
+      }
+      function capacity(radius) {
+        const disk = Math.fround(radius+Math.fround(6.4))
+        const grid = Math.ceil(Math.fround(disk+.25)/.45)+1
+        return 3*(2*grid+1)**2
+      }
+      function draw(d) {
+        const focal = 450 / Math.tan(Number(view.value)*Math.PI/360)
+        const g = 1-smooth(21,29,d)
+        get('value').textContent = d+' 米'
+        input.setAttribute('aria-valuetext',d+' 米')
+        const ratio = (+((g*100).toFixed(1)))+'%'
+        get('share').textContent = get('weight').textContent = ratio
+        const readings = profiles.map(plant => {
+          const gain = plant.crop ? 1 : g
+          const before = excursion(plant,d,gain,gain,focal)
+          const after = gain === 1 ? before : excursion(plant,d,1,gain,focal)
+          return [before,after]
+        })
+        const largest = Math.max(...readings.flat())
+        const scale = [2,4,8,12,16,24,32,48,64].find(max => max >= largest)
+        ticks.forEach((tick,i) => tick.textContent = i*scale/4)
+        const phrases = []
+        profiles.forEach(({name,bars,numbers},i) => {
+          readings[i].forEach((value,k) => {
+            bars[k].style.width = (value/scale)*100+'%'
+            numbers[k].textContent = value.toFixed(2)
+          })
+          phrases.push(name+'当前 '+numbers[0].textContent+' 像素，延伸阵风 '+numbers[1].textContent+' 像素')
+        })
+        const radius = Math.max(32,d+11)
+        const count = capacity(radius)
+        get('radius').textContent = radius === 32 ? '完整近景风摆已覆盖此处' : '若把近景半径扩大到 '+radius+' 米'
+        get('cost').textContent = count.toLocaleString('zh-CN')+' 个　'+(count/capacity(32)).toFixed(2)+' 倍'
+        get('live').textContent = d+' 米。'+phrases.join('。')+'。'+get('radius').textContent+'，'+get('cost').textContent
+      }
+      input.addEventListener('input', () => draw(input.valueAsNumber))
+      view.addEventListener('change', () => draw(input.valueAsNumber))
+      weather.addEventListener('change', () => draw(input.valueAsNumber))
+      draw(input.valueAsNumber)
+    })()
+  </script>
+</section>
+</main>
+</body>
+</html>

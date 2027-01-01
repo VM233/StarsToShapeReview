@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "OpenCL 地形生成加速",
+      "kind": "架构重构",
+      "category": "架构",
+      "profile": "architecture",
+      "summary": "先试服务端远景地表的起伏、噪声与温湿度计算。可在游戏中开关，默认关闭。切换设备后同一世界保持一致。方案待验证，尚未接入游戏。",
+      "files": [
+        "生成流程.flow.json",
+        "接入方案.md"
+      ],
+      "labels": {
+        "生成流程.flow.json": "开关、派发与结果采用",
+        "接入方案.md": "范围、设备要求、迁移与验收"
+      },
+      "evidence": {
+        "design": [
+          "接入方案.md"
+        ],
+        "boundary": [
+          "接入方案.md"
+        ],
+        "migration": [
+          "接入方案.md"
+        ],
+        "acceptance": [
+          "接入方案.md"
+        ]
+      }
+    }
+  ]
+}
