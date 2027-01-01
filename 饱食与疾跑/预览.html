@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>饱食与疾跑 ｜ 世界未定</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="rules.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="kicker">世界未定　 /　 生存玩法</p><h1>饱食与疾跑</h1></div>
+    <p class="edition">饱食与疾跑　离线试算</p>
+  </header>
+  <p class="intro">20 点提醒，15 点仍能疾跑。降到 14 点转为步行，吃回 15 点即可再跑。</p>
+  <section aria-label="选择出发时的饱食度" id="start">
+    <div class="presets">
+      <button data-start="100">满格</button>
+      <button data-start="30">剩三成</button>
+      <button data-start="15">15 点</button>
+      <button data-start="14">14 点</button>
+      <button data-start="0">空腹</button>
+      <button data-start="99">差 1 点</button>
+    </div>
+    <label class="range">起点 <output id="initial" for="foodStart">15</output><input type="range" id="foodStart" min="0" max="100" value="15"></label>
+    <button id="reset" class="quiet">重新出发</button>
+  </section>
+  <div class="panels">
+    <section class="field" aria-label="行程和状态">
+      <div class="readings">
+        <div><span id="pace">疾跑</span><p><b id="speed"></b> 米/秒</p></div>
+        <div><span>行程</span><p><b id="meters"></b> 米</p></div>
+        <div><span>用时</span><p><b id="time"></b></p></div>
+      </div>
+      <div class="vitals">
+        <div class="row"><span>生命</span><div class="track"><i id="life"></i></div><span><strong id="hp"></strong> / 100</span></div>
+        <div class="row"><span>饱食度</span><div class="track mark"><i id="food"></i></div><span><strong id="points"></strong> / 100</span></div>
+      </div>
+      <div class="state" aria-live="polite"><strong id="condition"></strong><span id="effect"></span></div>
+      <div class="actions" id="actions" role="group" aria-label="选择行动"></div>
+      <div class="steps">
+        <button data-step="1">+1 秒</button>
+        <button data-step="15">+15 秒</button>
+        <button data-step="60">+1 分钟</button>
+        <button data-step="300">+5 分钟</button>
+        <button data-step="1800">+半小时</button>
+      </div>
+      <div class="ledger"><span id="cost"></span><button id="damage">受伤 −20</button></div>
+    </section>
+    <section class="meal" aria-labelledby="mealTitle">
+      <div class="section-head"><h2 id="mealTitle">带上口粮</h2><span>每种试吃一份</span></div>
+      <label for="choice" class="sr">选择食物</label>
+      <select id="choice"></select>
+      <div class="gain">
+        <div>这次能补<p><b id="gain"></b> 点</p></div>
+        <div>吃完后<p><b id="after"></b> / 100</p></div>
+      </div>
+      <p class="hint" id="portion"></p>
+      <button id="eat"><span></span></button>
+      <p id="report" role="status"></p>
+      <p class="fine">选「按住疾跑」，点时间按钮推进。低于 15 点时先走，补够自动续跑。切换起点会重置生命、行程和口粮。</p>
+    </section>
+  </div>
+  <section class="compare">
+    <div class="section-head"><h2>同路跑三分钟</h2><span>满血满格，持续疾跑</span></div>
+    <div class="lane old">
+      <strong>旧版</strong><div class="road"><i id="beforeSprint"></i><i id="beforeWalk"></i></div><b id="beforeMeters"></b>
+    </div>
+    <div class="lane">
+      <strong>现版</strong><div class="road"><i id="afterSprint"></i></div><b id="afterMeters"></b>
+    </div>
+    <p class="fine" id="distance"></p>
+  </section>
+  <section class="catalog">
+    <div class="section-head"><h2>每份口粮</h2><span>选食物可在上方试吃</span></div>
+    <p class="fine">对比空腹和剩 14 点时吃一份能疾跑多久。步行列为整份增加的时间。均按满血、无消耗零头计算，时间为分和秒。点食物只选中，不会直接吃掉。</p>
+    <div id="groups"></div>
+  </section>
+  <footer>行进按实际主动移动计。站立不扣基础粮，受伤 8 秒后开始自然恢复，每回 5 点生命用 1 点饱食。篝火每秒另回 0.5 点，空腹时两者都停。</footer>
+</main>
+</body>
+</html>

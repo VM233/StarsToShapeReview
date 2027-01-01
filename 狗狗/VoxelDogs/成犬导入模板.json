@@ -1,0 +1,77 @@
+{
+  "models": [
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/BorderCollie.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/border_collie.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/BorderCollie.prefab",
+      "walkStrideMeters": 0.6,
+      "runStrideMeters": 1.44,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.095
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/Corgi.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/corgi.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/Corgi.prefab",
+      "walkStrideMeters": 0.33,
+      "runStrideMeters": 0.81,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.052
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/Doberman.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/doberman.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/Doberman.prefab",
+      "walkStrideMeters": 0.78,
+      "runStrideMeters": 1.84,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.124
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/GermanShepherd.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/german_shepherd.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/GermanShepherd.prefab",
+      "walkStrideMeters": 0.71,
+      "runStrideMeters": 1.68,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.112
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/Husky.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/husky.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/Husky.prefab",
+      "walkStrideMeters": 0.65,
+      "runStrideMeters": 1.56,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.103
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/Labrador.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/labrador.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/Labrador.prefab",
+      "walkStrideMeters": 0.65,
+      "runStrideMeters": 1.55,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.103
+    },
+    {
+      "modelAssetPath": "Assets/GameResources/Characters/CreatureModels/TibetanMastiff.fbx",
+      "definitionAssetPath": "Assets/SharedCore/Content/GameResources/Resources/Creatures/tibetan_mastiff.asset",
+      "prefabAssetPath": "Assets/GameResources/Resources/Creatures/Rigs/TibetanMastiff.prefab",
+      "walkStrideMeters": 0.72,
+      "runStrideMeters": 1.72,
+      "supportFraction": 0.55,
+      "blendSeconds": 0.12,
+      "stepLift": 0.114
+    }
+  ],
+  "materialAssetPath": "Assets/GameResources/Resources/Creatures/CreaturePalette.mat",
+  "templateMaterialAssetPath": "Assets/GameResources/Resources/Creatures/CreaturePalette.mat",
+  "reportPath": "Logs/Verification/DogAdults-adopt.json"
+}

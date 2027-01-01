@@ -1,0 +1,7 @@
+{
+  "title": "暖温海洋",
+  "image": "暖温海洋.png",
+  "description": "弯沙嘴围出一汪浅水。沿沙脊的外缘下潜，能看到成片的鳗草床。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=warm"
+}

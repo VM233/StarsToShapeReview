@@ -1,0 +1,7 @@
+{
+  "title": "巨兽遗骸谷 · 稀有变种",
+  "world": "霜穹高地",
+  "description": "沿脚印辨认卧石间的霜背雪怪，或在罕见的角兽胸腔下寻找卧窝。可换种子、切换谷地、看原地形，也可沿地行走和对照空窝。",
+  "terrain": "/terrain/relief.html?site=frostback-valleys&region=4&seed=42&habitat=relic&shot=valley",
+  "image": "巨兽遗骸谷.jpg"
+}

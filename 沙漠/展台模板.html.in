@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤沙峡谷 · 地表与砂岩</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f2e9;--ink:#352e20;--muted:#736752;--line:#d7cbb6;--accent:#96602f;--pine:#39523b}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Microsoft YaHei UI",sans-serif}
+main{max-width:1600px;margin:auto;padding:24px clamp(14px,3vw,48px) 18px}
+header,nav,.ctrl,footer,.name,dialog section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{align-items:flex-end}
+p,h1,h2,h3,figure{margin:0}
+h1{font:700 clamp(24px,2.1vw,36px)/1.3 SimSun,serif;letter-spacing:1px}
+header small{display:block;color:var(--accent);letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:3px}
+p,footer,aside{font-size:13px;color:var(--muted)}
+#fixed{font-weight:bold;color:var(--pine);font-size:14px}
+button{font:inherit;font-size:14px;cursor:pointer;color:inherit;border:1px solid var(--line);padding:6px 12px;border-radius:5px;background:none}
+button:hover{background:#ede4d2}
+button:focus-visible{outline:3px solid #bc813a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+nav{margin:17px 0 9px;padding:0 0 12px;border-bottom:1px solid #9f9073}
+.ctrl{gap:5px;justify-content:flex-start}
+#filters button{font-weight:bold;font-size:15px;padding:6px 16px;border-color:transparent}
+#guide{margin:0 0 16px;font-size:14px}
+#grid,.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.28vw,22px)}
+#grid article{min-width:0;background:#fffdf8;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#grid .title{padding:14px 15px 12px}
+h2{font-size:20px;font-weight:600}
+h2 b{font:italic 23px Georgia,serif;margin-right:10px;color:var(--accent)}
+h3{font-size:15px}
+.title p{margin-top:5px;min-height:3em}
+.tones{display:flex;gap:1px;background:#fff}
+.tones i{display:block;width:clamp(11px,1.12vw,18px);height:15px}
+.scene{position:relative;display:block;border:none;padding:0;width:100%;overflow:hidden;border-radius:0;cursor:zoom-in}
+.scene+.scene{border-top:3px solid #fffdf8}
+.scene img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.scene span{position:absolute;top:10px;left:10px;padding:2px 8px;border:1px solid #ffffff40;background:#241f13c4;color:white;border-radius:3px;font-size:12px}
+.scene:hover span{background:var(--pine)}
+canvas{width:100%;aspect-ratio:2.95;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+figure{background:#fbf8f1}
+figcaption{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 10px;color:var(--muted)}
+figcaption button{font-size:13px;border:0;background:#eee5d6;padding:4px 9px}
+#grid.stone{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stone canvas{aspect-ratio:1.75}
+.stone h2{font-size:17px}
+.stone .tones i{width:clamp(8px,.73vw,12px)}
+.stone figcaption{gap:5px;padding:9px 10px 10px}
+.stone figcaption button{padding:4px 7px}
+#grid .row{grid-column:1/-1;padding:0;border:0;background:none}
+#grid.bank{grid-template-columns:minmax(0,1fr)}
+.bank .views{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--line)}
+.bank .views .scene{border:0}
+.bank .material{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;background:#fbf8f1}
+#grid .material .title{padding:clamp(18px,3vw,42px)}
+.material h2{color:var(--pine)}
+.material .tones{margin:14px 0;background:transparent;gap:3px}
+.material .tones i{width:clamp(24px,4vw,60px);height:20px;border-radius:2px}
+.material .title p{font-size:14px;min-height:0;line-height:1.8;max-width:31em}
+.bank canvas{aspect-ratio:3.15}
+.strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.strip button{border-radius:4px}
+footer{border-top:1px solid var(--line);padding:12px 0 0;margin-top:18px}
+dialog{border:0;border-radius:6px;background:var(--paper);color:inherit;padding:0;max-width:96vw;max-height:95dvh}
+dialog::backdrop{background:#13140fed}
+dialog img{display:block;max-width:96vw;max-height:calc(94dvh - 74px);margin:auto;object-fit:contain}
+dialog img.pixel{width:min(91vw,1120px);height:min(73dvh,900px);image-rendering:pixelated;background:#f2ecdf}
+dialog canvas{width:min(90vw,960px);aspect-ratio:1.56;max-height:70dvh}
+dialog section{padding:10px 14px}
+dialog h3{flex:1}
+[hidden]{display:none!important}
+@media(max-width:1150px){#grid.stone{grid-template-columns:repeat(2,minmax(0,1fr))}.name{gap:5px}h2{font-size:18px}.tones i{width:10px}.title p{font-size:12px}#grid .title{padding:10px}}
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank .material{grid-template-columns:1fr}.bank canvas{aspect-ratio:3.6}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:14px}}
+@media(max-width:560px){#grid,#grid.stone,.bank .views{grid-template-columns:1fr}.bank canvas,.stone canvas{aspect-ratio:2.8}header{gap:5px}nav{margin-top:12px;gap:6px}#filters button,button{font-size:13px;padding:5px 10px}.strip{grid-template-columns:1fr 1fr}#guide{font-size:13px}.ctrl{gap:3px}.title p{min-height:0}dialog section{padding:8px;gap:6px}dialog h3{font-size:13px}footer{gap:3px}}
+</style>
+<main>
+<header>
+<section><small>世界未定　 /　 赤沙峡谷</small><h1 id="title">绿洲草土</h1></section>
+<div id="fixed"></div>
+</header>
+<nav><div class="ctrl" id="filters">
+<button data-page="bank">绿洲草土</button><button data-page="base">沙漠地表</button><button data-page="rocks" id="rocks">砂岩变种</button>
+</div><div class="ctrl"><button id="flat" aria-pressed="false">原色</button><button id="reset">重置视角</button></div></nav>
+<p id="guide"></p>
+<section id="grid"></section>
+<footer><span>拖动模型可同步旋转，点击实景可放大。</span><span>左为物品 · 每格 5 cm　　右为地表 · 每格 10 cm</span></footer>
+</main>
+<dialog id="scene" aria-labelledby="caption">
+<div id="zoom"></div>
+<section><h3 id="caption"></h3><div class="ctrl"><button id="prev" aria-label="上一张">上一张</button><button id="next" aria-label="下一张">下一张</button><button id="close">关闭</button></div></section>
+</dialog>
+<script>
+const study=/*DATA*/
+const photos=/*PHOTOS*/
+const $=id=>document.getElementById(id)
+const chars=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+function model(item,terrain){
+  const points=new Map(),key=(x,y,z)=>x+64*(y+64*z)
+  if(!terrain){
+    const c=chars(item.cells)
+    for(let i=0;i<c.length;i+=7)points.set(key(...c.subarray(i,i+3)),Array.from(c.subarray(i+3,i+6)))
+  }else if(item.tile){
+    for(let z=0;z<6;z++)for(let x=0;x<32;x++)for(let y=0;y<14;y++)
+      points.set(key(x,y,z),null)
+  }else{
+    const ranks=chars(item.ranks)
+    const tones=(item.base||item.colors).map(c=>c.match(/../g).map(h=>parseInt(h,16)))
+    for(let z=0;z<14;z++)for(let x=0;x<24;x++){
+      const h=z<6?10:z<10?7:5
+      for(let y=0;y<h;y++){
+        const j=x+24*(y+10*z)
+        points.set(key(x,y,z),tones[ranks[j>>1]>>((j&1)*4)&15])
+      }
+    }
+    if(item.cover){
+      const moss=chars(item.cover)
+      for(let i=0;i<moss.length;i+=7)points.set(key(...moss.subarray(i,i+3)),Array.from(moss.subarray(i+3,i+6)))
+    }
+  }
+  const tile=terrain&&item.tile,data=tile&&chars(tile.rgba)
+  const faces=[],size=tile?[32,14,6]:terrain?[24,10,14]:[5,5,5]
+  for(const [q,rgb] of points){
+    const p=[q%64,(q>>6)%64,q>>12]
+    for(let d=0;d<6;d++){
+      const axis=d>>1,sign=(d&1)?1:-1
+      if(points.has(q+sign*64**axis))continue
+      const mid=p.map((n,i)=>n+.5-size[i]*.5+(i===axis?.5*sign:0))
+      let color=rgb
+      if(tile){
+        const u=p[axis===0?2:0],v=p[axis===1?2:1]
+        const offset=4*((tile.height-1-v%tile.height)*tile.width+u%tile.width)
+        color=Array.from(data.subarray(offset,offset+3))
+      }
+      faces.push({mid,rgb:color,axis,sign})
+    }
+  }
+  return {size,faces}
+}
+const {items,rocks}=study
+const turf=items[study.bank]
+const all=[...items,...rocks.flatMap(g=>g.forms)]
+const samples=all.map(it=>[model(it,false),model(it,true)])
+let yaw=.49,tilt=.48,flat=false,drag,frame
+const grid=$('grid'),dialog=$('scene')
+function draw(ctx,{size,faces},cx,cy,w,h){
+  const a=Math.sin(yaw),b=Math.cos(yaw),c=Math.sin(tilt),d=Math.cos(tilt)
+  const axes=[[b,-c*a,-a*d],[0,-d,c],[a,c*b,b*d]]
+  const coord=(p,n)=>p[0]*axes[0][n]+p[1]*axes[1][n]+p[2]*axes[2][n]
+  const span=n=>size.reduce((k,v,i)=>k+v*Math.abs(axes[i][n]),0)
+  const scale=Math.min(w/span(0),h/span(1))
+  const visible=faces.filter(f=>axes[f.axis][2]*f.sign>1e-6)
+  visible.sort((u,v)=>coord(u.mid,2)-coord(v.mid,2))
+  ctx.lineWidth=.69
+  ctx.lineJoin='round'
+  for(const {mid,axis,rgb,sign} of visible){
+    const u=axes[(axis+1)%3],v=axes[(axis+2)%3]
+    const x=cx+scale*coord(mid,0),y=cy+scale*coord(mid,1)
+    const light=flat?1:axis===1?(sign>0?1.04:.71):axis===0?.73:.905
+    ctx.fillStyle=ctx.strokeStyle='rgb('+rgb.map(l=>Math.round(l*light)).join(',')+')'
+    ctx.beginPath()
+    for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]])
+      ctx.lineTo(x+(i*u[0]+j*v[0])*scale/2,y+(i*u[1]+j*v[1])*scale/2)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+  }
+}
+function paint(){
+  frame=0
+  for(const el of document.querySelectorAll('canvas')){
+    const ratio=Math.min(2,devicePixelRatio*1.45)
+    const w=Math.ceil(el.clientWidth*ratio),h=Math.ceil(el.clientHeight*ratio)
+    if(el.width!==w||el.height!==h){el.width=w;el.height=h}
+    const ctx=el.getContext('2d')
+    ctx.clearRect(0,0,w,h)
+    const [item,world]=samples[el.dataset.i]
+    draw(ctx,item,w*.187,h*.49,w*.282,h*.78)
+    draw(ctx,world,w*.658,h*.49,w*.586,h*.885)
+  }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+function swatch(it){
+  return '<span class="tones">'+it.colors.map(c=>'<i title="#'+c+'" style="background:#'+c+'"></i>').join('')+'</span>'
+}
+function canvas(it){
+  return '<canvas aria-label="'+it.name+'物品与地表" data-i="'+all.indexOf(it)+'"></canvas>'
+}
+function sample(it){
+  return '<figure>'+canvas(it)+'<figcaption><span>'+it.name+'</span><div class="ctrl">'+
+    (it.art?'<button data-art="'+it.art+'">美术原稿</button>':'')+
+    '<button data-model="'+all.indexOf(it)+'">放大查看</button></div></figcaption></figure>'
+}
+function photo(src,title,label,group=''){
+  return '<button class="scene" data-view="'+group+'"><img src="'+src+'.jpg" alt="'+title+'"><span>'+label+'</span></button>'
+}
+function bank(it){
+  const photoset=photos?'<div class="views">'+photo('岸带01全景',it.name+'　绿洲岸带','绿洲岸带','bank')+
+    photo('岸带01近景',it.name+'　岸边近看','岸边近看','bank')+'</div>':''
+  return '<article>'+photoset+'<div class="material"><div class="title"><h2><b>01</b>'+study.finish+'</h2>'+swatch(it)+
+    '<p>麦秆色的草土铺在草根和沙丘之间。五档黄沿用风积沙的长风纹，近看仍能辨出成片的色块。</p></div>'+sample(it)+'</div></article>'
+}
+function fixed(it){
+  return '<article><div class="title name"><h2>'+it.name+'</h2>'+swatch(it)+'</div>'+sample(it)+'</article>'
+}
+function display(page){
+  const stone=page==='rocks',ground=page==='base'
+  grid.className=stone?'stone':page
+  $('title').textContent=stone?'砂岩变种':ground?'沙漠地表':'绿洲与沙丘的交界'
+  $('guide').textContent=stone?'两种砂岩均保留原石、石砖和砌石。只有背阴渗水处展示覆苔，干燥崖面保持裸露。':
+    ground?'点击「美术原稿」查看六种地表。砾层、龟裂土和盐壳的原稿按高度排列，每行八层。':
+      '绿洲草土已选定。点击实景可放大，用左右方向键切换全景和近景。'
+  for(const button of $('filters').children)button.setAttribute('aria-pressed',button.dataset.page===page)
+  if(stone)grid.innerHTML=rocks.flatMap(g=>[items[g.index],...g.forms]).map(fixed).join('')
+  else if(ground){
+    const views=[['实景','沙海远望'],['沙纹','风纹近看'],['岩层','岩层近看'],['砾沟','砾漠干沟'],['盐壳','盐壳近看']]
+    grid.innerHTML=(photos?'<div class="strip row">'+views.map(([file,title])=>photo(study.key+file,title,title,'ground')).join('')+'</div>':'')+items.filter(it=>it!==turf).map(fixed).join('')
+  }else grid.innerHTML=bank(turf)
+  schedule()
+}
+let gallery=[],at=0
+function show(index){
+  at=(index+gallery.length)%gallery.length
+  const {src,title,item,art}=gallery[at]
+  $('caption').textContent=title
+  $('prev').hidden=$('next').hidden=gallery.length<2
+  if(item)$('zoom').innerHTML=canvas(item)
+  else{
+    const img=new Image()
+    img.src=src
+    img.alt=title
+    img.classList.toggle('pixel',!!art)
+    $('zoom').replaceChildren(img)
+  }
+  if(!dialog.open)dialog.showModal()
+  schedule()
+}
+grid.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const {art,model,view}=b.dataset
+  if(art){
+    gallery=Array.from(grid.querySelectorAll('[data-art]'),el=>{
+      const name=el.dataset.art
+      return {src:'美术原稿/'+name+'.png',title:name+' · 美术原稿',art:name}
+    })
+    show(gallery.findIndex(entry=>entry.art===art))
+  }else if(model!==undefined){
+    const it=all[model]
+    gallery=[{item:it,title:it.name}]
+    show(0)
+  }else{
+    const imgs=view?Array.from(grid.querySelectorAll('[data-view="'+view+'"]')):[b]
+    gallery=imgs.map(el=>({src:el.firstChild.src,title:el.firstChild.alt}))
+    show(imgs.indexOf(b))
+  }
+}
+$('close').onclick=()=>dialog.close()
+dialog.onclose=()=>$('zoom').replaceChildren()
+$('prev').onclick=()=>show(at-1)
+$('next').onclick=()=>show(at+1)
+dialog.onkeydown=e=>{
+  if(gallery.length<2||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  show(at+(e.key==='ArrowLeft'?-1:1))
+}
+$('fixed').textContent='已选　'+study.key+' · '+study.name+'　/　01 · '+study.finish
+for(const b of $('filters').children)b.onclick=()=>display(b.dataset.page)
+for(const surface of [grid,$('zoom')]){
+  surface.onpointerdown=e=>{
+    if(e.target.tagName!=='CANVAS')return
+    surface.setPointerCapture(e.pointerId)
+    drag=[e.clientX,e.clientY,yaw,tilt,e.pointerId]
+  }
+  surface.onpointermove=e=>{
+    if(drag?.[4]!==e.pointerId)return
+    yaw=drag[2]+(e.clientX-drag[0])*.013
+    tilt=Math.max(-1.55,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.013))
+    schedule()
+  }
+  surface.onlostpointercapture=()=>drag=null
+}
+$('flat').onclick=()=>{$('flat').setAttribute('aria-pressed',flat=!flat);schedule()}
+$('reset').onclick=()=>{yaw=.49;tilt=.48;schedule()}
+const resize=new ResizeObserver(schedule)
+resize.observe(grid)
+resize.observe($('zoom'))
+display(['#rocks','#base'].includes(location.hash)?location.hash.slice(1):'bank')
+</script></html>

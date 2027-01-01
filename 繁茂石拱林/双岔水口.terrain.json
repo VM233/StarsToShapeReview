@@ -1,0 +1,7 @@
+{
+  "title": "繁茂石拱林 · 双岔水口",
+  "description": "从东湾看过去，突出的岩脊把入口分成两支。沿水面绕到岩脊后方，两条水道会在山腹汇合。",
+  "terrain": "/terrain/relief.html?site=verdant-stacks&region=2&seed=42&shot=mouth",
+  "world": "苔湖群岛",
+  "image": "双岔水口.png"
+}

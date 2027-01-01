@@ -1,0 +1,7 @@
+{
+  "title": "极地海洋",
+  "image": "极地海洋.png",
+  "description": "有裂隙的冰舌从雪坡伸向海湾，两侧露出花岗岩，水面浮冰之间留着水路。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=polar"
+}

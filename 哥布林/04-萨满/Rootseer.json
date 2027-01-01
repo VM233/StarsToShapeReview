@@ -1,0 +1,342 @@
+{
+  "name": "Rootseer",
+  "zh": "萨满",
+  "heightCells": 44,
+  "heightMeters": 2.2,
+  "equipment": "芽纹木杖",
+  "attack": "举杖叩地",
+  "walkStrideMeters": 0.91,
+  "runStrideMeters": 1.5,
+  "actions": [
+    {
+      "name": "Idle",
+      "take": "Rig|Idle",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "marker": "Blink",
+      "eventFrame": 39,
+      "label": "待机",
+      "file": "动作/Rootseer_Idle.glb"
+    },
+    {
+      "name": "Walk",
+      "take": "Rig|Walk",
+      "first": 1,
+      "last": 25,
+      "loop": true,
+      "seconds": 1.0,
+      "label": "行走",
+      "file": "动作/Rootseer_Walk.glb"
+    },
+    {
+      "name": "Run",
+      "take": "Rig|Run",
+      "first": 1,
+      "last": 17,
+      "loop": true,
+      "seconds": 0.666667,
+      "label": "奔跑",
+      "file": "动作/Rootseer_Run.glb"
+    },
+    {
+      "name": "Attack",
+      "take": "Rig|Attack",
+      "first": 1,
+      "last": 41,
+      "loop": false,
+      "seconds": 1.666667,
+      "marker": "Impact",
+      "eventFrame": 13,
+      "eventSeconds": 0.5,
+      "label": "举杖叩地",
+      "file": "动作/Rootseer_Attack.glb"
+    },
+    {
+      "name": "Alert",
+      "take": "Rig|Alert",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "label": "警戒",
+      "file": "动作/Rootseer_Alert.glb"
+    },
+    {
+      "name": "Hurt",
+      "take": "Rig|Hurt",
+      "first": 1,
+      "last": 13,
+      "loop": false,
+      "seconds": 0.5,
+      "label": "受击",
+      "file": "动作/Rootseer_Hurt.glb"
+    },
+    {
+      "name": "Feed",
+      "take": "Rig|Feed",
+      "first": 1,
+      "last": 49,
+      "loop": true,
+      "seconds": 2.0,
+      "label": "进食",
+      "file": "动作/Rootseer_Feed.glb"
+    },
+    {
+      "name": "Nap",
+      "take": "Rig|Nap",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "label": "小憩",
+      "file": "动作/Rootseer_Nap.glb"
+    }
+  ],
+  "bindPivotsInCells": {
+    "Root": [
+      0,
+      0,
+      0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      12.0
+    ],
+    "Torso": [
+      0.0,
+      0.0,
+      14.0
+    ],
+    "Tabard": [
+      0.0,
+      -7.0,
+      11.0
+    ],
+    "Head": [
+      0.0,
+      -5.0,
+      23.0
+    ],
+    "Jaw": [
+      0.0,
+      -11.0,
+      25.0
+    ],
+    "BrowRight": [
+      -1.0,
+      -15.0,
+      31.0
+    ],
+    "EyeRight": [
+      -4.0,
+      -15.0,
+      29.5
+    ],
+    "EarRight": [
+      -9.0,
+      -7.0,
+      31.0
+    ],
+    "BrowLeft": [
+      1.0,
+      -15.0,
+      31.0
+    ],
+    "EyeLeft": [
+      4.0,
+      -15.0,
+      29.5
+    ],
+    "EarLeft": [
+      9.0,
+      -7.0,
+      31.0
+    ],
+    "RightUpper": [
+      -5,
+      0,
+      12.0
+    ],
+    "RightLower": [
+      -5,
+      -1.5,
+      7.0
+    ],
+    "RightFoot": [
+      -5,
+      0,
+      3.0
+    ],
+    "ArmRight": [
+      -11,
+      0,
+      21
+    ],
+    "ForearmRight": [
+      -13.0,
+      0.0,
+      14.0
+    ],
+    "HandRight": [
+      -13.0,
+      0.0,
+      10.0
+    ],
+    "LeftUpper": [
+      5,
+      0,
+      12.0
+    ],
+    "LeftLower": [
+      5,
+      -1.5,
+      7.0
+    ],
+    "LeftFoot": [
+      5,
+      0,
+      3.0
+    ],
+    "ArmLeft": [
+      11,
+      0,
+      21
+    ],
+    "ForearmLeft": [
+      13,
+      0,
+      14
+    ],
+    "HandLeft": [
+      15,
+      -8,
+      14
+    ],
+    "BudStaff": [
+      15,
+      -11,
+      14
+    ],
+    "HitPoint": [
+      15.0,
+      -11.0,
+      3.0
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Torso": "Body",
+    "Tabard": "Body",
+    "Head": "Torso",
+    "Jaw": "Head",
+    "BrowRight": "Head",
+    "EyeRight": "Head",
+    "EarRight": "Head",
+    "BrowLeft": "Head",
+    "EyeLeft": "Head",
+    "EarLeft": "Head",
+    "RightUpper": "Body",
+    "RightLower": "RightUpper",
+    "RightFoot": "RightLower",
+    "ArmRight": "Torso",
+    "ForearmRight": "ArmRight",
+    "HandRight": "ForearmRight",
+    "LeftUpper": "Body",
+    "LeftLower": "LeftUpper",
+    "LeftFoot": "LeftLower",
+    "ArmLeft": "Torso",
+    "ForearmLeft": "ArmLeft",
+    "HandLeft": "ForearmLeft",
+    "BudStaff": "HandLeft",
+    "HitPoint": "BudStaff"
+  },
+  "cellMeters": 0.05,
+  "rate": 24,
+  "axes": {
+    "vox": "Z up / -Y front",
+    "blend": "Z up / -Y front",
+    "glb": "Y up / +Z front"
+  },
+  "palette": [
+    "#231E24",
+    "#424D29",
+    "#6A7D3D",
+    "#84964D",
+    "#A6B467",
+    "#283747",
+    "#455564",
+    "#DEAB64",
+    "#5D3A30",
+    "#784E39",
+    "#AB6C3C",
+    "#EBC13C",
+    "#FFEBBB",
+    "#E7552C"
+  ],
+  "model": {
+    "blend": "Rootseer.blend",
+    "fbx": "Rootseer.fbx",
+    "glb": "Rootseer.glb",
+    "vox": "Rootseer.vox"
+  },
+  "rig": "Rootseer_Rig.glb",
+  "vox": {
+    "name": "Rootseer",
+    "label": "萨满",
+    "cells": 13564,
+    "bareCells": 13258,
+    "height": 44,
+    "origin": [
+      0,
+      -7,
+      22
+    ],
+    "grid": [
+      48,
+      27,
+      44
+    ],
+    "weapons": [
+      {
+        "name": "BudStaff",
+        "bones": [
+          "BudStaff"
+        ],
+        "grip": [
+          15,
+          -11,
+          14
+        ],
+        "pivot": [
+          16,
+          -12,
+          21
+        ],
+        "grid": [
+          12,
+          3,
+          36
+        ],
+        "cells": 330,
+        "file": "分件/Rootseer_BudStaff.vox",
+        "heldBy": "HandLeft"
+      }
+    ],
+    "bodyGrid": [
+      48,
+      27,
+      44
+    ],
+    "bodyOrigin": [
+      0,
+      -7,
+      22
+    ],
+    "bodyFile": "分件/Rootseer_Body.vox",
+    "flatFile": "分件/Rootseer_Flat.vox"
+  }
+}

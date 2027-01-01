@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "category": "生物",
+      "profile": "creature",
+      "creatureModels": [
+        "墨鳞 · 近景", "霜银 · 近景", "骨白 · 近景",
+        "墨鳞 · 精简", "霜银 · 精简", "骨白 · 精简"
+      ]
+    }
+  ]
+}

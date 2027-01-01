@@ -1,0 +1,7 @@
+{
+  "title": "浅滩俯看",
+  "image": "浅滩俯看.png",
+  "description": "隔着水面看浅滩。高枝与矮丛围着沙槽成片生长，宽盘伸向开阔处。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=lagoon&sea=tropical"
+}

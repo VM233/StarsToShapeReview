@@ -1,0 +1,7 @@
+{
+  "title": "温带海带",
+  "image": "温带海带.png",
+  "description": "海带扎根礁底，在浅水中留下开口。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=temperate"
+}

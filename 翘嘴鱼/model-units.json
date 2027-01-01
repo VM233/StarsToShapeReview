@@ -1,0 +1,8 @@
+{"version":1,"models":[
+  {"file":"小翘嘴鱼.vox","sha256":"1d58de97b9381dc1bdb202877c404feaf320825437463ea399ff474d7a70e639","name":"小翘嘴鱼","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/01-small.parts.json"},
+  {"file":"大翘嘴鱼.vox","sha256":"0e52d75eaa572311e2e4768df6053120c7d10b7e1c4b447d78e04bb5801f4dd3","name":"大翘嘴鱼","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/02-large.parts.json"},
+  {"file":"翘嘴鱼王.vox","sha256":"d1f312c7f52152556c2eea41aac9e9cf7fbd5bb53b98037caab047068ad9e3a0","name":"翘嘴鱼王","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/03-king.parts.json"},
+  {"file":"红绿灯.vox","sha256":"d7be2bd313348e33c04a80519d21314281b8553e6ca1b681de7363ffa89d40bc","name":"红绿灯鱼","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/04-neon.parts.json"},
+  {"file":"黄金蝶.vox","sha256":"343ca0b456ba5ef329016fef2ed0f6821bac3ff2f79cf4b690c88866b38274a6","name":"黄金蝶","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/05-golden.parts.json"},
+  {"file":"大黄金蝶.vox","sha256":"fe719f1a622311c247b931d2f0976b372d0dab8a95464ccb7b7544c45330afef","name":"大黄金蝶","whole":true,"reason":"鱼从头到尾是一条。鳍和尾参与同一条连续游姿，不能按花纹或骨节分拆。","function":"按水域和朝向游动。","response":"转向、摆尾由体轴传递。捕获和脱钩都保留整条鱼。","preview":"组件/06-goldenLarge.parts.json"}
+]}

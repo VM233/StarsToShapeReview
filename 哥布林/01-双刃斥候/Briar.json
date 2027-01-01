@@ -1,0 +1,372 @@
+{
+  "name": "Briar",
+  "zh": "双刃斥候",
+  "heightCells": 33,
+  "heightMeters": 1.65,
+  "equipment": "双木短刃",
+  "attack": "交错双斩",
+  "walkStrideMeters": 0.86,
+  "runStrideMeters": 1.42,
+  "actions": [
+    {
+      "name": "Idle",
+      "take": "Rig|Idle",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "marker": "Blink",
+      "eventFrame": 39,
+      "label": "待机",
+      "file": "动作/Briar_Idle.glb"
+    },
+    {
+      "name": "Walk",
+      "take": "Rig|Walk",
+      "first": 1,
+      "last": 25,
+      "loop": true,
+      "seconds": 1.0,
+      "label": "行走",
+      "file": "动作/Briar_Walk.glb"
+    },
+    {
+      "name": "Run",
+      "take": "Rig|Run",
+      "first": 1,
+      "last": 17,
+      "loop": true,
+      "seconds": 0.666667,
+      "label": "奔跑",
+      "file": "动作/Briar_Run.glb"
+    },
+    {
+      "name": "Attack",
+      "take": "Rig|Attack",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "marker": "Impact",
+      "eventFrame": 13,
+      "eventSeconds": 0.5,
+      "label": "交错双斩",
+      "file": "动作/Briar_Attack.glb"
+    },
+    {
+      "name": "Alert",
+      "take": "Rig|Alert",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "label": "警戒",
+      "file": "动作/Briar_Alert.glb"
+    },
+    {
+      "name": "Hurt",
+      "take": "Rig|Hurt",
+      "first": 1,
+      "last": 13,
+      "loop": false,
+      "seconds": 0.5,
+      "label": "受击",
+      "file": "动作/Briar_Hurt.glb"
+    },
+    {
+      "name": "Feed",
+      "take": "Rig|Feed",
+      "first": 1,
+      "last": 49,
+      "loop": true,
+      "seconds": 2.0,
+      "label": "进食",
+      "file": "动作/Briar_Feed.glb"
+    },
+    {
+      "name": "Nap",
+      "take": "Rig|Nap",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "label": "小憩",
+      "file": "动作/Briar_Nap.glb"
+    }
+  ],
+  "bindPivotsInCells": {
+    "Root": [
+      0,
+      0,
+      0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "Torso": [
+      0.0,
+      0.0,
+      12.0
+    ],
+    "Tabard": [
+      0.0,
+      -6.0,
+      9.2
+    ],
+    "Head": [
+      0.0,
+      -3.0,
+      19.0
+    ],
+    "Jaw": [
+      0.0,
+      -9.0,
+      21.0
+    ],
+    "BrowRight": [
+      -1.0,
+      -13.0,
+      27.0
+    ],
+    "EyeRight": [
+      -4.0,
+      -13.0,
+      25.5
+    ],
+    "EarRight": [
+      -8.333333333333334,
+      -5.0,
+      27.0
+    ],
+    "BrowLeft": [
+      1.0,
+      -13.0,
+      27.0
+    ],
+    "EyeLeft": [
+      4.0,
+      -13.0,
+      25.5
+    ],
+    "EarLeft": [
+      8.333333333333334,
+      -5.0,
+      27.0
+    ],
+    "RightUpper": [
+      -4,
+      0,
+      10.0
+    ],
+    "RightLower": [
+      -4,
+      -1.5,
+      6.0
+    ],
+    "RightFoot": [
+      -4,
+      0,
+      2.0
+    ],
+    "ArmRight": [
+      -9,
+      0,
+      17
+    ],
+    "ForearmRight": [
+      -11.0,
+      0.0,
+      12.0
+    ],
+    "HandRight": [
+      -11.0,
+      0.0,
+      9.0
+    ],
+    "LeftUpper": [
+      4,
+      0,
+      10.0
+    ],
+    "LeftLower": [
+      4,
+      -1.5,
+      6.0
+    ],
+    "LeftFoot": [
+      4,
+      0,
+      2.0
+    ],
+    "ArmLeft": [
+      9,
+      0,
+      17
+    ],
+    "ForearmLeft": [
+      11.0,
+      0.0,
+      12.0
+    ],
+    "HandLeft": [
+      11.0,
+      0.0,
+      9.0
+    ],
+    "Woodblade": [
+      11,
+      0,
+      7
+    ],
+    "Offblade": [
+      -11,
+      0,
+      7
+    ],
+    "HitPoint": [
+      11,
+      -17,
+      6.5
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Torso": "Body",
+    "Tabard": "Body",
+    "Head": "Torso",
+    "Jaw": "Head",
+    "BrowRight": "Head",
+    "EyeRight": "Head",
+    "EarRight": "Head",
+    "BrowLeft": "Head",
+    "EyeLeft": "Head",
+    "EarLeft": "Head",
+    "RightUpper": "Body",
+    "RightLower": "RightUpper",
+    "RightFoot": "RightLower",
+    "ArmRight": "Torso",
+    "ForearmRight": "ArmRight",
+    "HandRight": "ForearmRight",
+    "LeftUpper": "Body",
+    "LeftLower": "LeftUpper",
+    "LeftFoot": "LeftLower",
+    "ArmLeft": "Torso",
+    "ForearmLeft": "ArmLeft",
+    "HandLeft": "ForearmLeft",
+    "Woodblade": "HandLeft",
+    "Offblade": "HandRight",
+    "HitPoint": "Woodblade"
+  },
+  "cellMeters": 0.05,
+  "rate": 24,
+  "axes": {
+    "vox": "Z up / -Y front",
+    "blend": "Z up / -Y front",
+    "glb": "Y up / +Z front"
+  },
+  "palette": [
+    "#231E24",
+    "#424D29",
+    "#6A7D3D",
+    "#84964D",
+    "#A6B467",
+    "#283747",
+    "#455564",
+    "#DEAB64",
+    "#5D3A30",
+    "#784E39",
+    "#AB6C3C",
+    "#EBC13C",
+    "#FFEBBB",
+    "#E7552C"
+  ],
+  "model": {
+    "blend": "Briar.blend",
+    "fbx": "Briar.fbx",
+    "glb": "Briar.glb",
+    "vox": "Briar.vox"
+  },
+  "rig": "Briar_Rig.glb",
+  "vox": {
+    "name": "Briar",
+    "label": "双刃斥候",
+    "cells": 8566,
+    "bareCells": 8226,
+    "height": 33,
+    "origin": [
+      0,
+      -6,
+      16
+    ],
+    "grid": [
+      40,
+      24,
+      33
+    ],
+    "weapons": [
+      {
+        "name": "Woodblade",
+        "bones": [
+          "Woodblade"
+        ],
+        "grip": [
+          11,
+          0,
+          7
+        ],
+        "pivot": [
+          11,
+          -6,
+          6
+        ],
+        "grid": [
+          4,
+          23,
+          9
+        ],
+        "cells": 206,
+        "file": "分件/Briar_Woodblade.vox",
+        "heldBy": "HandLeft"
+      },
+      {
+        "name": "Offblade",
+        "bones": [
+          "Offblade"
+        ],
+        "grip": [
+          -11,
+          0,
+          7
+        ],
+        "pivot": [
+          -11,
+          -6,
+          6
+        ],
+        "grid": [
+          4,
+          23,
+          9
+        ],
+        "cells": 206,
+        "file": "分件/Briar_Offblade.vox",
+        "heldBy": "HandRight"
+      }
+    ],
+    "bodyGrid": [
+      40,
+      24,
+      33
+    ],
+    "bodyOrigin": [
+      0,
+      -6,
+      16
+    ],
+    "bodyFile": "分件/Briar_Body.vox",
+    "flatFile": "分件/Briar_Flat.vox"
+  }
+}

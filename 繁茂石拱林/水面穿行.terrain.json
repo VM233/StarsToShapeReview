@@ -1,0 +1,7 @@
+{
+  "title": "繁茂石拱林 · 水面穿行",
+  "description": "离水面 1.75 米。朝两岸树林之间的主拱前进，能望见后方的侧峰。",
+  "terrain": "/terrain/relief.html?site=verdant-stacks&region=2&seed=42&shot=pass",
+  "world": "苔湖群岛",
+  "image": "水面穿行.png"
+}

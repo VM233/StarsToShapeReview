@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "status": "proposal",
+  "sampleRate": 48000,
+  "channels": 1,
+  "bits": 16,
+  "fps": 24,
+  "frameBase": 1,
+  "notes": "sample 为预览音轨从 0 起计的采样偏移，atFrames 为原动作的听感对齐帧。限本机试听，战斗结果由玩法决定。resource 和 layer 相对于 Assets/GameResources/Resources。",
+  "audio": {
+    "Alert": {
+      "file": "Audio/Alert.wav",
+      "label": "警戒 · 双钳两声脆响",
+      "origin": "Head",
+      "trigger": "举钳警告时播放一次，先右后左。已含两声，保持戒备时不重播。",
+      "samples": 25920,
+      "peakDBFS": -6
+    },
+    "Attack": {
+      "file": "Audio/Attack.wav",
+      "label": "尾刺 · 针尖破风",
+      "origin": "Stinger",
+      "trigger": "尾针真正向前甩出时播放，落空也有破风声。起手取消或尾针已断时不播。",
+      "samples": 15360,
+      "peakDBFS": -7,
+      "layer": "CombatAudio/SwingLight.wav"
+    },
+    "Pounce": {
+      "file": "Audio/Pounce.wav",
+      "label": "扑夹 · 双钳合壳",
+      "origin": "Head",
+      "trigger": "双钳同时合拢只响一次。目标受击或盾挡另按实际结果处理。",
+      "samples": 19776,
+      "peakDBFS": -3.2,
+      "layer": "WorldAudio/Land1.wav"
+    },
+    "StingerBreak": {
+      "file": "Audio/StingerBreak.wav",
+      "label": "断针 · 针囊碎裂",
+      "origin": "Stinger",
+      "trigger": "针囊由完整变为破损时，在断开处响一次。普通受击、读档和完整剥取不播。",
+      "samples": 26880,
+      "peakDBFS": -4.8
+    }
+  },
+  "preview": {
+    "Alert": [
+      {
+        "cue": "Alert",
+        "sample": 23664,
+        "atFrames": [
+          13,
+          19
+        ],
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Attack": [
+      {
+        "cue": "Attack",
+        "sample": 13536,
+        "atFrames": [
+          11
+        ],
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Pounce": [
+      {
+        "cue": "Pounce",
+        "sample": 23568,
+        "atFrames": [
+          13
+        ],
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Walk": [
+      {
+        "resource": "CombatAudio/StepSand2.wav",
+        "sample": 3000,
+        "playbackRate": 1.2,
+        "peakDBFS": -22
+      },
+      {
+        "resource": "CombatAudio/StepSand3.wav",
+        "sample": 27000,
+        "playbackRate": 1.116,
+        "peakDBFS": -23
+      }
+    ],
+    "Run": [
+      {
+        "resource": "CombatAudio/StepSand2.wav",
+        "sample": 2000,
+        "playbackRate": 1.41,
+        "peakDBFS": -16
+      },
+      {
+        "resource": "CombatAudio/StepSand3.wav",
+        "sample": 18000,
+        "playbackRate": 1.3113,
+        "peakDBFS": -17
+      }
+    ],
+    "Circle": [
+      {
+        "resource": "CombatAudio/StepSand2.wav",
+        "sample": 4000,
+        "playbackRate": 1.13,
+        "peakDBFS": -23.5
+      },
+      {
+        "resource": "CombatAudio/StepSand3.wav",
+        "sample": 36000,
+        "playbackRate": 1.0509,
+        "peakDBFS": -24.5
+      }
+    ],
+    "Hop": [
+      {
+        "resource": "CombatAudio/StepSand2.wav",
+        "sample": 21840,
+        "playbackRate": 1.16,
+        "peakDBFS": -17
+      },
+      {
+        "resource": "WorldAudio/Land1.wav",
+        "sample": 23376,
+        "playbackRate": 1.08,
+        "peakDBFS": -12
+      },
+      {
+        "resource": "CombatAudio/StepSand3.wav",
+        "sample": 25920,
+        "playbackRate": 1.09,
+        "peakDBFS": -20
+      }
+    ],
+    "Scratch": [
+      {
+        "resource": "InteractionAudio/Sand1.wav",
+        "sample": 10224,
+        "playbackRate": 1.055,
+        "peakDBFS": -17.5,
+        "durationSamples": 13920
+      },
+      {
+        "resource": "InteractionAudio/Sand2.wav",
+        "sample": 26160,
+        "playbackRate": 0.98,
+        "peakDBFS": -18.5,
+        "durationSamples": 14400
+      },
+      {
+        "resource": "InteractionAudio/Sand1.wav",
+        "sample": 42720,
+        "playbackRate": 1.19,
+        "peakDBFS": -21,
+        "durationSamples": 12720
+      },
+      {
+        "resource": "InteractionAudio/Sand2.wav",
+        "sample": 55680,
+        "playbackRate": 1.34,
+        "peakDBFS": -24,
+        "durationSamples": 7584
+      }
+    ]
+  },
+  "onPartBreak": {
+    "cue": "StingerBreak",
+    "part": "Stinger",
+    "oncePer": [
+      "entity",
+      "intactToBroken"
+    ]
+  },
+  "reel": {
+    "audio": "Preview/ScorpionMix.wav",
+    "startSamples": {
+      "Alert": 5760,
+      "Attack": 56640,
+      "Pounce": 96960,
+      "StingerBreak": 141600
+    }
+  }
+}

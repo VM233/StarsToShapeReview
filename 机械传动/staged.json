@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "机械传动与现场绕绳",
+      "kind": "替换模型",
+      "category": "机械",
+      "profile": "machine",
+      "summary": "云杉、白桦各 11 种基础件。比较物品和安装造型，查看大水车，亲手装上两只绳轮并选择绕法。",
+      "cover": "VOX/安装/spruce_water_wheel.vox",
+      "files": [
+        "预览.html",
+        "接入方案.md",
+        "VOX/物品/spruce_drive_shaft.vox",
+        "VOX/物品/birch_drive_shaft.vox",
+        "VOX/安装/spruce_drive_shaft.vox",
+        "VOX/安装/birch_drive_shaft.vox",
+        "VOX/物品/spruce_pinion.vox",
+        "VOX/物品/birch_pinion.vox",
+        "VOX/安装/spruce_pinion.vox",
+        "VOX/安装/birch_pinion.vox",
+        "VOX/物品/spruce_spur_gear.vox",
+        "VOX/物品/birch_spur_gear.vox",
+        "VOX/安装/spruce_spur_gear.vox",
+        "VOX/安装/birch_spur_gear.vox",
+        "VOX/物品/spruce_angle_drive.vox",
+        "VOX/物品/birch_angle_drive.vox",
+        "VOX/安装/spruce_angle_drive.vox",
+        "VOX/安装/birch_angle_drive.vox",
+        "VOX/物品/spruce_rope_pulley.vox",
+        "VOX/物品/birch_rope_pulley.vox",
+        "VOX/安装/spruce_rope_pulley.vox",
+        "VOX/安装/birch_rope_pulley.vox",
+        "VOX/物品/spruce_flywheel.vox",
+        "VOX/物品/birch_flywheel.vox",
+        "VOX/安装/spruce_flywheel.vox",
+        "VOX/安装/birch_flywheel.vox",
+        "VOX/物品/spruce_shaft_brake.vox",
+        "VOX/物品/birch_shaft_brake.vox",
+        "VOX/安装/spruce_shaft_brake.vox",
+        "VOX/安装/birch_shaft_brake.vox",
+        "VOX/物品/spruce_hand_crank.vox",
+        "VOX/物品/birch_hand_crank.vox",
+        "VOX/安装/spruce_hand_crank.vox",
+        "VOX/安装/birch_hand_crank.vox",
+        "VOX/物品/spruce_water_wheel.vox",
+        "VOX/物品/birch_water_wheel.vox",
+        "VOX/安装/spruce_water_wheel.vox",
+        "VOX/安装/birch_water_wheel.vox",
+        "VOX/物品/spruce_wide_water_wheel.vox",
+        "VOX/物品/birch_wide_water_wheel.vox",
+        "VOX/安装/spruce_wide_water_wheel.vox",
+        "VOX/安装/birch_wide_water_wheel.vox",
+        "VOX/物品/spruce_piston_pump.vox",
+        "VOX/物品/birch_piston_pump.vox",
+        "VOX/安装/spruce_piston_pump.vox",
+        "VOX/安装/birch_piston_pump.vox"
+      ],
+      "labels": {
+        "VOX/物品/spruce_drive_shaft.vox": "云杉传动轴  物品",
+        "VOX/物品/birch_drive_shaft.vox": "白桦传动轴  物品",
+        "VOX/安装/spruce_drive_shaft.vox": "云杉传动轴  安装",
+        "VOX/安装/birch_drive_shaft.vox": "白桦传动轴  安装",
+        "VOX/物品/spruce_pinion.vox": "云杉小齿轮  物品",
+        "VOX/物品/birch_pinion.vox": "白桦小齿轮  物品",
+        "VOX/安装/spruce_pinion.vox": "云杉小齿轮  安装",
+        "VOX/安装/birch_pinion.vox": "白桦小齿轮  安装",
+        "VOX/物品/spruce_spur_gear.vox": "云杉大齿轮  物品",
+        "VOX/物品/birch_spur_gear.vox": "白桦大齿轮  物品",
+        "VOX/安装/spruce_spur_gear.vox": "云杉大齿轮  安装",
+        "VOX/安装/birch_spur_gear.vox": "白桦大齿轮  安装",
+        "VOX/物品/spruce_angle_drive.vox": "云杉转向箱  物品",
+        "VOX/物品/birch_angle_drive.vox": "白桦转向箱  物品",
+        "VOX/安装/spruce_angle_drive.vox": "云杉转向箱  安装",
+        "VOX/安装/birch_angle_drive.vox": "白桦转向箱  安装",
+        "VOX/物品/spruce_rope_pulley.vox": "云杉绳轮  物品",
+        "VOX/物品/birch_rope_pulley.vox": "白桦绳轮  物品",
+        "VOX/安装/spruce_rope_pulley.vox": "云杉绳轮  安装",
+        "VOX/安装/birch_rope_pulley.vox": "白桦绳轮  安装",
+        "VOX/物品/spruce_flywheel.vox": "云杉飞轮  物品",
+        "VOX/物品/birch_flywheel.vox": "白桦飞轮  物品",
+        "VOX/安装/spruce_flywheel.vox": "云杉飞轮  安装",
+        "VOX/安装/birch_flywheel.vox": "白桦飞轮  安装",
+        "VOX/物品/spruce_shaft_brake.vox": "云杉制动器  物品",
+        "VOX/物品/birch_shaft_brake.vox": "白桦制动器  物品",
+        "VOX/安装/spruce_shaft_brake.vox": "云杉制动器  安装",
+        "VOX/安装/birch_shaft_brake.vox": "白桦制动器  安装",
+        "VOX/物品/spruce_hand_crank.vox": "云杉手摇曲柄  物品",
+        "VOX/物品/birch_hand_crank.vox": "白桦手摇曲柄  物品",
+        "VOX/安装/spruce_hand_crank.vox": "云杉手摇曲柄  安装",
+        "VOX/安装/birch_hand_crank.vox": "白桦手摇曲柄  安装",
+        "VOX/物品/spruce_water_wheel.vox": "云杉水车  物品",
+        "VOX/物品/birch_water_wheel.vox": "白桦水车  物品",
+        "VOX/安装/spruce_water_wheel.vox": "云杉水车  安装",
+        "VOX/安装/birch_water_wheel.vox": "白桦水车  安装",
+        "VOX/物品/spruce_wide_water_wheel.vox": "云杉宽叶水车  物品",
+        "VOX/物品/birch_wide_water_wheel.vox": "白桦宽叶水车  物品",
+        "VOX/安装/spruce_wide_water_wheel.vox": "云杉宽叶水车  安装",
+        "VOX/安装/birch_wide_water_wheel.vox": "白桦宽叶水车  安装",
+        "VOX/物品/spruce_piston_pump.vox": "云杉活塞水泵  物品",
+        "VOX/物品/birch_piston_pump.vox": "白桦活塞水泵  物品",
+        "VOX/安装/spruce_piston_pump.vox": "云杉活塞水泵  安装",
+        "VOX/安装/birch_piston_pump.vox": "白桦活塞水泵  安装"
+      },
+      "mode": "series",
+      "variants": [
+        {
+          "id": "spruce_drive_shaft_item",
+          "title": "云杉传动轴  物品",
+          "file": "VOX/物品/spruce_drive_shaft.vox"
+        },
+        {
+          "id": "birch_drive_shaft_item",
+          "title": "白桦传动轴  物品",
+          "file": "VOX/物品/birch_drive_shaft.vox"
+        },
+        {
+          "id": "spruce_drive_shaft_placed",
+          "title": "云杉传动轴  安装",
+          "file": "VOX/安装/spruce_drive_shaft.vox"
+        },
+        {
+          "id": "birch_drive_shaft_placed",
+          "title": "白桦传动轴  安装",
+          "file": "VOX/安装/birch_drive_shaft.vox"
+        },
+        {
+          "id": "spruce_pinion_item",
+          "title": "云杉小齿轮  物品",
+          "file": "VOX/物品/spruce_pinion.vox"
+        },
+        {
+          "id": "birch_pinion_item",
+          "title": "白桦小齿轮  物品",
+          "file": "VOX/物品/birch_pinion.vox"
+        },
+        {
+          "id": "spruce_pinion_placed",
+          "title": "云杉小齿轮  安装",
+          "file": "VOX/安装/spruce_pinion.vox"
+        },
+        {
+          "id": "birch_pinion_placed",
+          "title": "白桦小齿轮  安装",
+          "file": "VOX/安装/birch_pinion.vox"
+        },
+        {
+          "id": "spruce_spur_gear_item",
+          "title": "云杉大齿轮  物品",
+          "file": "VOX/物品/spruce_spur_gear.vox"
+        },
+        {
+          "id": "birch_spur_gear_item",
+          "title": "白桦大齿轮  物品",
+          "file": "VOX/物品/birch_spur_gear.vox"
+        },
+        {
+          "id": "spruce_spur_gear_placed",
+          "title": "云杉大齿轮  安装",
+          "file": "VOX/安装/spruce_spur_gear.vox"
+        },
+        {
+          "id": "birch_spur_gear_placed",
+          "title": "白桦大齿轮  安装",
+          "file": "VOX/安装/birch_spur_gear.vox"
+        },
+        {
+          "id": "spruce_angle_drive_item",
+          "title": "云杉转向箱  物品",
+          "file": "VOX/物品/spruce_angle_drive.vox"
+        },
+        {
+          "id": "birch_angle_drive_item",
+          "title": "白桦转向箱  物品",
+          "file": "VOX/物品/birch_angle_drive.vox"
+        },
+        {
+          "id": "spruce_angle_drive_placed",
+          "title": "云杉转向箱  安装",
+          "file": "VOX/安装/spruce_angle_drive.vox"
+        },
+        {
+          "id": "birch_angle_drive_placed",
+          "title": "白桦转向箱  安装",
+          "file": "VOX/安装/birch_angle_drive.vox"
+        },
+        {
+          "id": "spruce_rope_pulley_item",
+          "title": "云杉绳轮  物品",
+          "file": "VOX/物品/spruce_rope_pulley.vox"
+        },
+        {
+          "id": "birch_rope_pulley_item",
+          "title": "白桦绳轮  物品",
+          "file": "VOX/物品/birch_rope_pulley.vox"
+        },
+        {
+          "id": "spruce_rope_pulley_placed",
+          "title": "云杉绳轮  安装",
+          "file": "VOX/安装/spruce_rope_pulley.vox"
+        },
+        {
+          "id": "birch_rope_pulley_placed",
+          "title": "白桦绳轮  安装",
+          "file": "VOX/安装/birch_rope_pulley.vox"
+        },
+        {
+          "id": "spruce_flywheel_item",
+          "title": "云杉飞轮  物品",
+          "file": "VOX/物品/spruce_flywheel.vox"
+        },
+        {
+          "id": "birch_flywheel_item",
+          "title": "白桦飞轮  物品",
+          "file": "VOX/物品/birch_flywheel.vox"
+        },
+        {
+          "id": "spruce_flywheel_placed",
+          "title": "云杉飞轮  安装",
+          "file": "VOX/安装/spruce_flywheel.vox"
+        },
+        {
+          "id": "birch_flywheel_placed",
+          "title": "白桦飞轮  安装",
+          "file": "VOX/安装/birch_flywheel.vox"
+        },
+        {
+          "id": "spruce_shaft_brake_item",
+          "title": "云杉制动器  物品",
+          "file": "VOX/物品/spruce_shaft_brake.vox"
+        },
+        {
+          "id": "birch_shaft_brake_item",
+          "title": "白桦制动器  物品",
+          "file": "VOX/物品/birch_shaft_brake.vox"
+        },
+        {
+          "id": "spruce_shaft_brake_placed",
+          "title": "云杉制动器  安装",
+          "file": "VOX/安装/spruce_shaft_brake.vox"
+        },
+        {
+          "id": "birch_shaft_brake_placed",
+          "title": "白桦制动器  安装",
+          "file": "VOX/安装/birch_shaft_brake.vox"
+        },
+        {
+          "id": "spruce_hand_crank_item",
+          "title": "云杉手摇曲柄  物品",
+          "file": "VOX/物品/spruce_hand_crank.vox"
+        },
+        {
+          "id": "birch_hand_crank_item",
+          "title": "白桦手摇曲柄  物品",
+          "file": "VOX/物品/birch_hand_crank.vox"
+        },
+        {
+          "id": "spruce_hand_crank_placed",
+          "title": "云杉手摇曲柄  安装",
+          "file": "VOX/安装/spruce_hand_crank.vox"
+        },
+        {
+          "id": "birch_hand_crank_placed",
+          "title": "白桦手摇曲柄  安装",
+          "file": "VOX/安装/birch_hand_crank.vox"
+        },
+        {
+          "id": "spruce_water_wheel_item",
+          "title": "云杉水车  物品",
+          "file": "VOX/物品/spruce_water_wheel.vox"
+        },
+        {
+          "id": "birch_water_wheel_item",
+          "title": "白桦水车  物品",
+          "file": "VOX/物品/birch_water_wheel.vox"
+        },
+        {
+          "id": "spruce_water_wheel_placed",
+          "title": "云杉水车  安装",
+          "file": "VOX/安装/spruce_water_wheel.vox"
+        },
+        {
+          "id": "birch_water_wheel_placed",
+          "title": "白桦水车  安装",
+          "file": "VOX/安装/birch_water_wheel.vox"
+        },
+        {
+          "id": "spruce_wide_water_wheel_item",
+          "title": "云杉宽叶水车  物品",
+          "file": "VOX/物品/spruce_wide_water_wheel.vox"
+        },
+        {
+          "id": "birch_wide_water_wheel_item",
+          "title": "白桦宽叶水车  物品",
+          "file": "VOX/物品/birch_wide_water_wheel.vox"
+        },
+        {
+          "id": "spruce_wide_water_wheel_placed",
+          "title": "云杉宽叶水车  安装",
+          "file": "VOX/安装/spruce_wide_water_wheel.vox"
+        },
+        {
+          "id": "birch_wide_water_wheel_placed",
+          "title": "白桦宽叶水车  安装",
+          "file": "VOX/安装/birch_wide_water_wheel.vox"
+        },
+        {
+          "id": "spruce_piston_pump_item",
+          "title": "云杉活塞水泵  物品",
+          "file": "VOX/物品/spruce_piston_pump.vox"
+        },
+        {
+          "id": "birch_piston_pump_item",
+          "title": "白桦活塞水泵  物品",
+          "file": "VOX/物品/birch_piston_pump.vox"
+        },
+        {
+          "id": "spruce_piston_pump_placed",
+          "title": "云杉活塞水泵  安装",
+          "file": "VOX/安装/spruce_piston_pump.vox"
+        },
+        {
+          "id": "birch_piston_pump_placed",
+          "title": "白桦活塞水泵  安装",
+          "file": "VOX/安装/birch_piston_pump.vox"
+        }
+      ],
+      "sources": [
+        "装配.json",
+        "机械安装.blend",
+        "机械物品.blend",
+        "VXM1/物品/spruce_drive_shaft.bytes",
+        "VXM1/物品/birch_drive_shaft.bytes",
+        "VXM1/安装/spruce_drive_shaft.bytes",
+        "VXM1/安装/birch_drive_shaft.bytes",
+        "VXM1/物品/spruce_pinion.bytes",
+        "VXM1/物品/birch_pinion.bytes",
+        "VXM1/安装/spruce_pinion.bytes",
+        "VXM1/安装/birch_pinion.bytes",
+        "VXM1/物品/spruce_spur_gear.bytes",
+        "VXM1/物品/birch_spur_gear.bytes",
+        "VXM1/安装/spruce_spur_gear.bytes",
+        "VXM1/安装/birch_spur_gear.bytes",
+        "VXM1/物品/spruce_angle_drive.bytes",
+        "VXM1/物品/birch_angle_drive.bytes",
+        "VXM1/安装/spruce_angle_drive.bytes",
+        "VXM1/安装/birch_angle_drive.bytes",
+        "VXM1/物品/spruce_rope_pulley.bytes",
+        "VXM1/物品/birch_rope_pulley.bytes",
+        "VXM1/安装/spruce_rope_pulley.bytes",
+        "VXM1/安装/birch_rope_pulley.bytes",
+        "VXM1/物品/spruce_flywheel.bytes",
+        "VXM1/物品/birch_flywheel.bytes",
+        "VXM1/安装/spruce_flywheel.bytes",
+        "VXM1/安装/birch_flywheel.bytes",
+        "VXM1/物品/spruce_shaft_brake.bytes",
+        "VXM1/物品/birch_shaft_brake.bytes",
+        "VXM1/安装/spruce_shaft_brake.bytes",
+        "VXM1/安装/birch_shaft_brake.bytes",
+        "VXM1/物品/spruce_hand_crank.bytes",
+        "VXM1/物品/birch_hand_crank.bytes",
+        "VXM1/安装/spruce_hand_crank.bytes",
+        "VXM1/安装/birch_hand_crank.bytes",
+        "VXM1/物品/spruce_water_wheel.bytes",
+        "VXM1/物品/birch_water_wheel.bytes",
+        "VXM1/安装/spruce_water_wheel.bytes",
+        "VXM1/安装/birch_water_wheel.bytes",
+        "VXM1/物品/spruce_wide_water_wheel.bytes",
+        "VXM1/物品/birch_wide_water_wheel.bytes",
+        "VXM1/安装/spruce_wide_water_wheel.bytes",
+        "VXM1/安装/birch_wide_water_wheel.bytes",
+        "VXM1/物品/spruce_piston_pump.bytes",
+        "VXM1/物品/birch_piston_pump.bytes",
+        "VXM1/安装/spruce_piston_pump.bytes",
+        "VXM1/安装/birch_piston_pump.bytes"
+      ],
+      "checks": [
+        {
+          "id": "icon",
+          "title": "物品造型",
+          "detail": "核对零件、握点和掉落形态。"
+        },
+        {
+          "id": "rules",
+          "title": "现场绕绳",
+          "detail": "分开放置后，用绳选择两端，切换绕法并拆绳。"
+        }
+      ],
+      "evidence": {
+        "model": [
+          "VXM1/物品/spruce_drive_shaft.bytes",
+          "VXM1/物品/birch_drive_shaft.bytes",
+          "VXM1/安装/spruce_drive_shaft.bytes",
+          "VXM1/安装/birch_drive_shaft.bytes",
+          "VXM1/物品/spruce_pinion.bytes",
+          "VXM1/物品/birch_pinion.bytes",
+          "VXM1/安装/spruce_pinion.bytes",
+          "VXM1/安装/birch_pinion.bytes",
+          "VXM1/物品/spruce_spur_gear.bytes",
+          "VXM1/物品/birch_spur_gear.bytes",
+          "VXM1/安装/spruce_spur_gear.bytes",
+          "VXM1/安装/birch_spur_gear.bytes",
+          "VXM1/物品/spruce_angle_drive.bytes",
+          "VXM1/物品/birch_angle_drive.bytes",
+          "VXM1/安装/spruce_angle_drive.bytes",
+          "VXM1/安装/birch_angle_drive.bytes",
+          "VXM1/物品/spruce_rope_pulley.bytes",
+          "VXM1/物品/birch_rope_pulley.bytes",
+          "VXM1/安装/spruce_rope_pulley.bytes",
+          "VXM1/安装/birch_rope_pulley.bytes",
+          "VXM1/物品/spruce_flywheel.bytes",
+          "VXM1/物品/birch_flywheel.bytes",
+          "VXM1/安装/spruce_flywheel.bytes",
+          "VXM1/安装/birch_flywheel.bytes",
+          "VXM1/物品/spruce_shaft_brake.bytes",
+          "VXM1/物品/birch_shaft_brake.bytes",
+          "VXM1/安装/spruce_shaft_brake.bytes",
+          "VXM1/安装/birch_shaft_brake.bytes",
+          "VXM1/物品/spruce_hand_crank.bytes",
+          "VXM1/物品/birch_hand_crank.bytes",
+          "VXM1/安装/spruce_hand_crank.bytes",
+          "VXM1/安装/birch_hand_crank.bytes",
+          "VXM1/物品/spruce_water_wheel.bytes",
+          "VXM1/物品/birch_water_wheel.bytes",
+          "VXM1/安装/spruce_water_wheel.bytes",
+          "VXM1/安装/birch_water_wheel.bytes",
+          "VXM1/物品/spruce_wide_water_wheel.bytes",
+          "VXM1/物品/birch_wide_water_wheel.bytes",
+          "VXM1/安装/spruce_wide_water_wheel.bytes",
+          "VXM1/安装/birch_wide_water_wheel.bytes",
+          "VXM1/物品/spruce_piston_pump.bytes",
+          "VXM1/物品/birch_piston_pump.bytes",
+          "VXM1/安装/spruce_piston_pump.bytes",
+          "VXM1/安装/birch_piston_pump.bytes"
+        ],
+        "preview": [
+          "预览.html"
+        ],
+        "placed": [
+          "VOX/安装/spruce_drive_shaft.vox",
+          "VOX/安装/birch_drive_shaft.vox",
+          "VOX/安装/spruce_pinion.vox",
+          "VOX/安装/birch_pinion.vox",
+          "VOX/安装/spruce_spur_gear.vox",
+          "VOX/安装/birch_spur_gear.vox",
+          "VOX/安装/spruce_angle_drive.vox",
+          "VOX/安装/birch_angle_drive.vox",
+          "VOX/安装/spruce_rope_pulley.vox",
+          "VOX/安装/birch_rope_pulley.vox",
+          "VOX/安装/spruce_flywheel.vox",
+          "VOX/安装/birch_flywheel.vox",
+          "VOX/安装/spruce_shaft_brake.vox",
+          "VOX/安装/birch_shaft_brake.vox",
+          "VOX/安装/spruce_hand_crank.vox",
+          "VOX/安装/birch_hand_crank.vox",
+          "VOX/安装/spruce_water_wheel.vox",
+          "VOX/安装/birch_water_wheel.vox",
+          "VOX/安装/spruce_wide_water_wheel.vox",
+          "VOX/安装/birch_wide_water_wheel.vox",
+          "VOX/安装/spruce_piston_pump.vox",
+          "VOX/安装/birch_piston_pump.vox",
+          "装配.json"
+        ],
+        "drive": [
+          "预览.html",
+          "装配.json"
+        ],
+        "identity": [
+          "装配.json",
+          "接入方案.md"
+        ],
+        "icon": [
+          "VOX/物品/spruce_drive_shaft.vox",
+          "VOX/物品/birch_drive_shaft.vox",
+          "VOX/物品/spruce_pinion.vox",
+          "VOX/物品/birch_pinion.vox",
+          "VOX/物品/spruce_spur_gear.vox",
+          "VOX/物品/birch_spur_gear.vox",
+          "VOX/物品/spruce_angle_drive.vox",
+          "VOX/物品/birch_angle_drive.vox",
+          "VOX/物品/spruce_rope_pulley.vox",
+          "VOX/物品/birch_rope_pulley.vox",
+          "VOX/物品/spruce_flywheel.vox",
+          "VOX/物品/birch_flywheel.vox",
+          "VOX/物品/spruce_shaft_brake.vox",
+          "VOX/物品/birch_shaft_brake.vox",
+          "VOX/物品/spruce_hand_crank.vox",
+          "VOX/物品/birch_hand_crank.vox",
+          "VOX/物品/spruce_water_wheel.vox",
+          "VOX/物品/birch_water_wheel.vox",
+          "VOX/物品/spruce_wide_water_wheel.vox",
+          "VOX/物品/birch_wide_water_wheel.vox",
+          "VOX/物品/spruce_piston_pump.vox",
+          "VOX/物品/birch_piston_pump.vox"
+        ],
+        "rules": [
+          "预览.html",
+          "接入方案.md"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "label": "金钳甲蝎",
+  "species": "Scorpion",
+  "suggestedId": "core:scorpion",
+  "suggestedNameKey": "creature_scorpion",
+  "status": "local-proposal",
+  "source": "Preview (3).html",
+  "sourceSha256": "a0a9d5c6936078c69920a58955a832d3a3fd1076e2800a661bb6d08394410860",
+  "embeddedGlbSha256": "07c94cf1eef4f7d68858a1bffffbafb5b6993e5f04978f6fe957004a7a6b3d0a",
+  "blender": "Scorpion.blend",
+  "cellMeters": 0.05,
+  "axes": {
+    "glTF": "X width, +Y up, +Z forward",
+    "Blender": "X width, +Z up, -Y forward"
+  },
+  "bindCellsWidthLengthHeight": [
+    36,
+    54,
+    26
+  ],
+  "vertices": 4030,
+  "triangles": 2110,
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "jointIndex": 0,
+      "bindPivotGLTFMeters": [
+        0,
+        0,
+        0
+      ],
+      "layer": null,
+      "bindCells": 0,
+      "triangles": 0
+    },
+    {
+      "name": "Body",
+      "parent": "Root",
+      "jointIndex": 1,
+      "bindPivotGLTFMeters": [
+        0,
+        0.3,
+        0
+      ],
+      "layer": null,
+      "bindCells": 0,
+      "triangles": 0
+    },
+    {
+      "name": "BackLeftUpper",
+      "parent": "Body",
+      "jointIndex": 2,
+      "bindPivotGLTFMeters": [
+        -0.25,
+        0.45,
+        -0.35
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "BackLeftLower",
+      "parent": "BackLeftUpper",
+      "jointIndex": 3,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.45,
+        -0.35
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 24
+    },
+    {
+      "name": "BackLeftFoot",
+      "parent": "BackLeftLower",
+      "jointIndex": 4,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.075,
+        -0.35
+      ],
+      "layer": "左侧四足",
+      "bindCells": 12,
+      "triangles": 12
+    },
+    {
+      "name": "BackRightUpper",
+      "parent": "Body",
+      "jointIndex": 5,
+      "bindPivotGLTFMeters": [
+        0.25,
+        0.45,
+        -0.35
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "BackRightLower",
+      "parent": "BackRightUpper",
+      "jointIndex": 6,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.45,
+        -0.35
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 24
+    },
+    {
+      "name": "BackRightFoot",
+      "parent": "BackRightLower",
+      "jointIndex": 7,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.075,
+        -0.35
+      ],
+      "layer": "右侧四足",
+      "bindCells": 12,
+      "triangles": 12
+    },
+    {
+      "name": "ChelaLeft",
+      "parent": "Body",
+      "jointIndex": 8,
+      "bindPivotGLTFMeters": [
+        -0.35,
+        0.325,
+        0.65
+      ],
+      "layer": "左钳",
+      "bindCells": 740,
+      "triangles": 222
+    },
+    {
+      "name": "FingerLeft",
+      "parent": "ChelaLeft",
+      "jointIndex": 9,
+      "bindPivotGLTFMeters": [
+        -0.425,
+        0.275,
+        1.05
+      ],
+      "layer": "左钳",
+      "bindCells": 82,
+      "triangles": 50
+    },
+    {
+      "name": "ChelaRight",
+      "parent": "Body",
+      "jointIndex": 10,
+      "bindPivotGLTFMeters": [
+        0.35,
+        0.325,
+        0.65
+      ],
+      "layer": "右钳",
+      "bindCells": 740,
+      "triangles": 222
+    },
+    {
+      "name": "FingerRight",
+      "parent": "ChelaRight",
+      "jointIndex": 11,
+      "bindPivotGLTFMeters": [
+        0.425,
+        0.275,
+        1.05
+      ],
+      "layer": "右钳",
+      "bindCells": 82,
+      "triangles": 50
+    },
+    {
+      "name": "FrontLeftUpper",
+      "parent": "Body",
+      "jointIndex": 12,
+      "bindPivotGLTFMeters": [
+        -0.25,
+        0.45,
+        0.2
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "FrontLeftLower",
+      "parent": "FrontLeftUpper",
+      "jointIndex": 13,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.45,
+        0.2
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 24
+    },
+    {
+      "name": "FrontLeftFoot",
+      "parent": "FrontLeftLower",
+      "jointIndex": 14,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.075,
+        0.2
+      ],
+      "layer": "左侧四足",
+      "bindCells": 12,
+      "triangles": 12
+    },
+    {
+      "name": "FrontRightUpper",
+      "parent": "Body",
+      "jointIndex": 15,
+      "bindPivotGLTFMeters": [
+        0.25,
+        0.45,
+        0.2
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "FrontRightLower",
+      "parent": "FrontRightUpper",
+      "jointIndex": 16,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.45,
+        0.2
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 24
+    },
+    {
+      "name": "FrontRightFoot",
+      "parent": "FrontRightLower",
+      "jointIndex": 17,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.075,
+        0.2
+      ],
+      "layer": "右侧四足",
+      "bindCells": 12,
+      "triangles": 12
+    },
+    {
+      "name": "Head",
+      "parent": "Body",
+      "jointIndex": 18,
+      "bindPivotGLTFMeters": [
+        0,
+        0.375,
+        0.325
+      ],
+      "layer": "头甲",
+      "bindCells": 1058,
+      "triangles": 260
+    },
+    {
+      "name": "MidBackLeftFemur",
+      "parent": "Body",
+      "jointIndex": 19,
+      "bindPivotGLTFMeters": [
+        -0.25,
+        0.45,
+        -0.2
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "MidBackLeftTibia",
+      "parent": "MidBackLeftFemur",
+      "jointIndex": 20,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.45,
+        -0.2
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 34
+    },
+    {
+      "name": "MidBackRightFemur",
+      "parent": "Body",
+      "jointIndex": 21,
+      "bindPivotGLTFMeters": [
+        0.25,
+        0.45,
+        -0.2
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "MidBackRightTibia",
+      "parent": "MidBackRightFemur",
+      "jointIndex": 22,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.45,
+        -0.2
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 34
+    },
+    {
+      "name": "MidFrontLeftFemur",
+      "parent": "Body",
+      "jointIndex": 23,
+      "bindPivotGLTFMeters": [
+        -0.25,
+        0.45,
+        0
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "MidFrontLeftTibia",
+      "parent": "MidFrontLeftFemur",
+      "jointIndex": 24,
+      "bindPivotGLTFMeters": [
+        -0.65,
+        0.45,
+        0
+      ],
+      "layer": "左侧四足",
+      "bindCells": 50,
+      "triangles": 34
+    },
+    {
+      "name": "MidFrontRightFemur",
+      "parent": "Body",
+      "jointIndex": 25,
+      "bindPivotGLTFMeters": [
+        0.25,
+        0.45,
+        0
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 30
+    },
+    {
+      "name": "MidFrontRightTibia",
+      "parent": "MidFrontRightFemur",
+      "jointIndex": 26,
+      "bindPivotGLTFMeters": [
+        0.65,
+        0.45,
+        0
+      ],
+      "layer": "右侧四足",
+      "bindCells": 50,
+      "triangles": 34
+    },
+    {
+      "name": "Tail1",
+      "parent": "Body",
+      "jointIndex": 27,
+      "bindPivotGLTFMeters": [
+        0,
+        0.35,
+        -0.45
+      ],
+      "layer": "尾节",
+      "bindCells": 484,
+      "triangles": 88
+    },
+    {
+      "name": "Tail2",
+      "parent": "Tail1",
+      "jointIndex": 28,
+      "bindPivotGLTFMeters": [
+        0,
+        0.35,
+        -1.05
+      ],
+      "layer": "尾节",
+      "bindCells": 490,
+      "triangles": 116
+    },
+    {
+      "name": "Tail3",
+      "parent": "Tail2",
+      "jointIndex": 29,
+      "bindPivotGLTFMeters": [
+        0,
+        1.15,
+        -1.05
+      ],
+      "layer": "尾节",
+      "bindCells": 324,
+      "triangles": 132
+    },
+    {
+      "name": "Stinger",
+      "parent": "Tail3",
+      "jointIndex": 30,
+      "bindPivotGLTFMeters": [
+        0,
+        1.15,
+        -0.3
+      ],
+      "layer": "尾针",
+      "bindCells": 282,
+      "triangles": 164
+    },
+    {
+      "name": "Torso",
+      "parent": "Body",
+      "jointIndex": 31,
+      "bindPivotGLTFMeters": [
+        0,
+        0.3,
+        0
+      ],
+      "layer": "腹甲",
+      "bindCells": 1506,
+      "triangles": 286
+    }
+  ],
+  "skins": [
+    {
+      "key": "Aurum",
+      "name": "鎏金",
+      "region": "温带原野",
+      "habitats": [
+        "温带林地",
+        "草原",
+        "山地草甸"
+      ],
+      "paletteSRGB": [
+        "#16141B",
+        "#211D24",
+        "#2D282E",
+        "#3C3436",
+        "#504541",
+        "#705C50",
+        "#90765D",
+        "#C19D72",
+        "#E9C989",
+        "#502520",
+        "#753522",
+        "#994722",
+        "#B96428",
+        "#D78232",
+        "#EC9F43",
+        "#F8BC61",
+        "#FFD789",
+        "#FFE8AC"
+      ],
+      "mesh": "Models/Scorpion_Aurum.glb",
+      "fbx": "FBX/Scorpion.fbx",
+      "stinger": "Parts/Stinger_Aurum.glb",
+      "layeredModel": "Models/Scorpion_Aurum.vox",
+      "sourceThumbnail": "Preview/Aurum.png"
+    },
+    {
+      "key": "Dune",
+      "name": "沙蜜",
+      "region": "干旱地带",
+      "habitats": [
+        "干旱地",
+        "稀树草原"
+      ],
+      "paletteSRGB": [
+        "#301F1A",
+        "#4A3325",
+        "#604432",
+        "#785436",
+        "#906B46",
+        "#A78359",
+        "#BF986A",
+        "#D6B280",
+        "#F0D39E",
+        "#5D301E",
+        "#844326",
+        "#AC5B29",
+        "#C77B35",
+        "#E19749",
+        "#EEAE59",
+        "#F5C676",
+        "#FBD793",
+        "#FFEABD"
+      ],
+      "mesh": "Models/Scorpion_Dune.glb",
+      "fbx": "FBX/Scorpion_Dune.fbx",
+      "stinger": "Parts/Stinger_Dune.glb",
+      "layeredModel": "Models/Scorpion_Dune.vox",
+      "sourceThumbnail": "Preview/Dune.png"
+    },
+    {
+      "key": "Frost",
+      "name": "霜银",
+      "region": "寒地",
+      "habitats": [
+        "高山",
+        "北方针叶林"
+      ],
+      "paletteSRGB": [
+        "#151923",
+        "#202533",
+        "#293346",
+        "#35475D",
+        "#435973",
+        "#536F88",
+        "#7091A9",
+        "#9DBDD1",
+        "#CDE8F5",
+        "#2D4254",
+        "#405F77",
+        "#547C95",
+        "#689BB0",
+        "#87B8CA",
+        "#A4CEDC",
+        "#C2E1E7",
+        "#D8F1F1",
+        "#F2FCFF"
+      ],
+      "mesh": "Models/Scorpion_Frost.glb",
+      "fbx": "FBX/Scorpion_Frost.fbx",
+      "stinger": "Parts/Stinger_Frost.glb",
+      "layeredModel": "Models/Scorpion_Frost.vox",
+      "sourceThumbnail": "Preview/Frost.png"
+    },
+    {
+      "key": "Moss",
+      "name": "苔玉",
+      "region": "湿热密林",
+      "habitats": [
+        "湿润森林",
+        "热带森林"
+      ],
+      "paletteSRGB": [
+        "#101B18",
+        "#192621",
+        "#23332B",
+        "#324539",
+        "#405441",
+        "#50684C",
+        "#6D8256",
+        "#96AA70",
+        "#C2CC8F",
+        "#283920",
+        "#3B552E",
+        "#4C703C",
+        "#63894D",
+        "#7CA45A",
+        "#94C16E",
+        "#ACD283",
+        "#CBE7A4",
+        "#ECFFD1"
+      ],
+      "mesh": "Models/Scorpion_Moss.glb",
+      "fbx": "FBX/Scorpion_Moss.fbx",
+      "stinger": "Parts/Stinger_Moss.glb",
+      "layeredModel": "Models/Scorpion_Moss.vox",
+      "sourceThumbnail": "Preview/Moss.png"
+    },
+    {
+      "key": "Lagoon",
+      "name": "潮青",
+      "region": "水岸",
+      "habitats": [
+        "海岸",
+        "河岸",
+        "湿地"
+      ],
+      "paletteSRGB": [
+        "#10181C",
+        "#17282D",
+        "#1F3439",
+        "#2C4649",
+        "#3A5A5C",
+        "#507274",
+        "#689796",
+        "#89BEB7",
+        "#B6E3DB",
+        "#143230",
+        "#1A4D48",
+        "#23645D",
+        "#2F8274",
+        "#40A28E",
+        "#58BCA2",
+        "#77D6B7",
+        "#A0E9CC",
+        "#CCF9DF"
+      ],
+      "mesh": "Models/Scorpion_Lagoon.glb",
+      "fbx": "FBX/Scorpion_Lagoon.fbx",
+      "stinger": "Parts/Stinger_Lagoon.glb",
+      "layeredModel": "Models/Scorpion_Lagoon.vox",
+      "sourceThumbnail": "Preview/Lagoon.png"
+    },
+    {
+      "key": "Cinder",
+      "name": "烬赤",
+      "region": "火山",
+      "habitats": [
+        "火山地"
+      ],
+      "paletteSRGB": [
+        "#151317",
+        "#201D22",
+        "#2C282E",
+        "#40363A",
+        "#58403E",
+        "#75534A",
+        "#A26C52",
+        "#CB9065",
+        "#EAB37C",
+        "#491B19",
+        "#71211B",
+        "#962919",
+        "#B83A1B",
+        "#DB511F",
+        "#F06C2D",
+        "#FF903D",
+        "#FFB85F",
+        "#FFE89D"
+      ],
+      "mesh": "Models/Scorpion_Cinder.glb",
+      "fbx": "FBX/Scorpion_Cinder.fbx",
+      "stinger": "Parts/Stinger_Cinder.glb",
+      "layeredModel": "Models/Scorpion_Cinder.vox",
+      "sourceThumbnail": "Preview/Cinder.png"
+    }
+  ],
+  "fps": 24,
+  "rootMotion": false,
+  "actionCarrier": "Aurum",
+  "clips": [
+    {
+      "key": "Idle",
+      "name": "待机，尾尖游移",
+      "file": "Animations/Idle.glb",
+      "firstFrame": 1,
+      "lastFrame": 73,
+      "durationSeconds": 3,
+      "video": "Animations/Idle.mp4",
+      "hasAudio": false
+    },
+    {
+      "key": "Walk",
+      "name": "爬行，八足交错",
+      "file": "Animations/Walk.glb",
+      "firstFrame": 1,
+      "lastFrame": 25,
+      "durationSeconds": 1,
+      "video": "Animations/Walk.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Run",
+      "name": "疾行，贴地追击",
+      "file": "Animations/Run.glb",
+      "firstFrame": 1,
+      "lastFrame": 17,
+      "durationSeconds": 0.6666666666666666,
+      "video": "Animations/Run.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Feed",
+      "name": "进食，口器啄食",
+      "file": "Animations/Feed.glb",
+      "firstFrame": 1,
+      "lastFrame": 49,
+      "durationSeconds": 2,
+      "video": "Animations/Feed.mp4",
+      "hasAudio": false
+    },
+    {
+      "key": "Hurt",
+      "name": "受击，缩身",
+      "file": "Animations/Hurt.glb",
+      "firstFrame": 1,
+      "lastFrame": 13,
+      "durationSeconds": 0.5,
+      "video": "Animations/Hurt.mp4",
+      "hasAudio": false
+    },
+    {
+      "key": "Alert",
+      "name": "警戒，举钳",
+      "file": "Animations/Alert.glb",
+      "firstFrame": 1,
+      "lastFrame": 37,
+      "durationSeconds": 1.5,
+      "video": "Animations/Alert.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Attack",
+      "name": "尾刺，越背下扎",
+      "file": "Animations/Attack.glb",
+      "firstFrame": 1,
+      "lastFrame": 25,
+      "durationSeconds": 1,
+      "contactPoseFrame": 13,
+      "contactPoseSeconds": 0.5,
+      "video": "Animations/Attack.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Pounce",
+      "name": "钳击，扑夹",
+      "file": "Animations/Pounce.glb",
+      "firstFrame": 1,
+      "lastFrame": 29,
+      "durationSeconds": 1.1666666666666667,
+      "contactPoseFrame": 13,
+      "contactPoseSeconds": 0.5,
+      "video": "Animations/Pounce.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Circle",
+      "name": "侧移，绕行",
+      "file": "Animations/Circle.glb",
+      "firstFrame": 1,
+      "lastFrame": 33,
+      "durationSeconds": 1.3333333333333333,
+      "video": "Animations/Circle.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Sniff",
+      "name": "探察，触地",
+      "file": "Animations/Sniff.glb",
+      "firstFrame": 1,
+      "lastFrame": 41,
+      "durationSeconds": 1.6666666666666667,
+      "video": "Animations/Sniff.mp4",
+      "hasAudio": false
+    },
+    {
+      "key": "Scratch",
+      "name": "掘沙，交替刨地",
+      "file": "Animations/Scratch.glb",
+      "firstFrame": 1,
+      "lastFrame": 33,
+      "durationSeconds": 1.3333333333333333,
+      "video": "Animations/Scratch.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Hop",
+      "name": "急退，弹步",
+      "file": "Animations/Hop.glb",
+      "firstFrame": 1,
+      "lastFrame": 21,
+      "durationSeconds": 0.8333333333333334,
+      "video": "Animations/Hop.mp4",
+      "hasAudio": true
+    },
+    {
+      "key": "Nap",
+      "name": "休憩，伏身",
+      "file": "Animations/Nap.glb",
+      "firstFrame": 1,
+      "lastFrame": 73,
+      "durationSeconds": 3,
+      "video": "Animations/Nap.mp4",
+      "hasAudio": false
+    }
+  ],
+  "sourceStrideMeters": {
+    "Walk": 0.4,
+    "Run": 0.49,
+    "Circle": 0.3
+  },
+  "supportFraction": 0.625,
+  "stinger": {
+    "joint": "Stinger",
+    "jointIndex": 30,
+    "bindPivotGLTFMeters": [
+      0.0,
+      1.15,
+      -0.3
+    ],
+    "firstIndex": 5838,
+    "indexCount": 492,
+    "bindCellsWidthLengthHeight": [
+      6,
+      6,
+      16
+    ],
+    "vertices": 314,
+    "triangles": 164,
+    "usage": "Static part, same 5 cm grid and native pivot. No animation."
+  },
+  "bindRig": "Models/Scorpion_Rig.glb",
+  "layeredModel": {
+    "format": "VOX",
+    "cellMeters": 0.05,
+    "axes": "+Z up, -Y forward",
+    "layers": [
+      "头甲",
+      "腹甲",
+      "左钳",
+      "右钳",
+      "左侧四足",
+      "右侧四足",
+      "尾节",
+      "尾针"
+    ],
+    "occupiedCells": 6096,
+    "occupiedWithoutStinger": 5824,
+    "colors": "One representative sRGB palette entry per cell. GLB retains the original colors on each face."
+  },
+  "video": {
+    "fps": 48,
+    "width": 960,
+    "height": 720,
+    "source": "Individual animation GLBs, one interval, original speed",
+    "audioCues": "Audio/Cues.json"
+  },
+  "primaryGlb": "Models/Scorpion_Aurum.glb",
+  "primaryGlbSha256": "95de181f0fb0fda43af653737b0281918d7c4a1e35f9eb4c3ba763dbbc8981c9",
+  "geometryEdit": {
+    "bones": [
+      "Tail1",
+      "Tail2",
+      "Tail3",
+      "Stinger"
+    ],
+    "unchanged": "Original 32-joint rig, 13 animation tracks, blade tip and non-tail faces",
+    "tailSocketCells": [
+      2,
+      2
+    ],
+    "frameRate": 24
+  },
+  "faceCounts": {
+    "exposedByJoint": 7038,
+    "multicolorSurfaceCells": 1058
+  }
+}

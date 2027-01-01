@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "Animations/Alert.mp4",
+      "cues": [
+        {
+          "frame": 24,
+          "end": 50,
+          "label": "警戒 · 双钳两声脆响",
+          "source": "Audio/Alert.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 48,
+      "frames": 72,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Attack.mp4",
+      "cues": [
+        {
+          "frame": 14,
+          "end": 29,
+          "label": "尾刺 · 针尖破风",
+          "source": "Audio/Attack.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 48,
+      "frames": 48,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Pounce.mp4",
+      "cues": [
+        {
+          "frame": 24,
+          "end": 44,
+          "label": "扑夹 · 双钳合壳",
+          "source": "Audio/Pounce.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 48,
+      "frames": 56,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Walk.mp4",
+      "cues": [
+        {
+          "frame": 4,
+          "end": 12,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand2.wav",
+          "rate": 1.2
+        },
+        {
+          "frame": 28,
+          "end": 36,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand3.wav",
+          "rate": 1.116
+        }
+      ],
+      "fps": 48,
+      "frames": 48,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Run.mp4",
+      "cues": [
+        {
+          "frame": 3,
+          "end": 9,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand2.wav",
+          "rate": 1.41
+        },
+        {
+          "frame": 19,
+          "end": 26,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand3.wav",
+          "rate": 1.3113
+        }
+      ],
+      "fps": 48,
+      "frames": 32,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Circle.mp4",
+      "cues": [
+        {
+          "frame": 5,
+          "end": 13,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand2.wav",
+          "rate": 1.13
+        },
+        {
+          "frame": 37,
+          "end": 46,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand3.wav",
+          "rate": 1.0509
+        }
+      ],
+      "fps": 48,
+      "frames": 64,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Hop.mp4",
+      "cues": [
+        {
+          "frame": 22,
+          "end": 31,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand2.wav",
+          "rate": 1.16
+        },
+        {
+          "frame": 24,
+          "end": 36,
+          "label": "落地",
+          "source": "@WorldAudio/Land1.wav",
+          "rate": 1.08
+        },
+        {
+          "frame": 26,
+          "end": 35,
+          "label": "沙地落脚",
+          "source": "@CombatAudio/StepSand3.wav",
+          "rate": 1.09
+        }
+      ],
+      "fps": 48,
+      "frames": 40,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Scratch.mp4",
+      "cues": [
+        {
+          "frame": 11,
+          "end": 25,
+          "label": "理甲摩擦",
+          "source": "@InteractionAudio/Sand1.wav",
+          "rate": 1.055
+        },
+        {
+          "frame": 27,
+          "end": 41,
+          "label": "理甲摩擦",
+          "source": "@InteractionAudio/Sand2.wav",
+          "rate": 0.98
+        },
+        {
+          "frame": 43,
+          "end": 56,
+          "label": "理甲摩擦",
+          "source": "@InteractionAudio/Sand1.wav",
+          "rate": 1.19
+        },
+        {
+          "frame": 56,
+          "end": 64,
+          "label": "理甲摩擦",
+          "source": "@InteractionAudio/Sand2.wav",
+          "rate": 1.34
+        }
+      ],
+      "fps": 48,
+      "frames": 64,
+      "recorded": true
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "name": "Oakguard",
+  "zh": "重盾锤卫",
+  "heightCells": 54,
+  "heightMeters": 2.7,
+  "equipment": "方头木槌和木塔盾",
+  "attack": "重槌下砸",
+  "walkStrideMeters": 1.34,
+  "runStrideMeters": 2.12,
+  "actions": [
+    {
+      "name": "Idle",
+      "take": "Rig|Idle",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "marker": "Blink",
+      "eventFrame": 39,
+      "label": "待机",
+      "file": "动作/Oakguard_Idle.glb"
+    },
+    {
+      "name": "Walk",
+      "take": "Rig|Walk",
+      "first": 1,
+      "last": 25,
+      "loop": true,
+      "seconds": 1.0,
+      "label": "行走",
+      "file": "动作/Oakguard_Walk.glb"
+    },
+    {
+      "name": "Run",
+      "take": "Rig|Run",
+      "first": 1,
+      "last": 17,
+      "loop": true,
+      "seconds": 0.666667,
+      "label": "奔跑",
+      "file": "动作/Oakguard_Run.glb"
+    },
+    {
+      "name": "Attack",
+      "take": "Rig|Attack",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "marker": "Impact",
+      "eventFrame": 13,
+      "eventSeconds": 0.5,
+      "label": "重槌下砸",
+      "file": "动作/Oakguard_Attack.glb"
+    },
+    {
+      "name": "Alert",
+      "take": "Rig|Alert",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "label": "警戒",
+      "file": "动作/Oakguard_Alert.glb"
+    },
+    {
+      "name": "Hurt",
+      "take": "Rig|Hurt",
+      "first": 1,
+      "last": 13,
+      "loop": false,
+      "seconds": 0.5,
+      "label": "受击",
+      "file": "动作/Oakguard_Hurt.glb"
+    },
+    {
+      "name": "Feed",
+      "take": "Rig|Feed",
+      "first": 1,
+      "last": 49,
+      "loop": true,
+      "seconds": 2.0,
+      "label": "进食",
+      "file": "动作/Oakguard_Feed.glb"
+    },
+    {
+      "name": "Nap",
+      "take": "Rig|Nap",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "label": "小憩",
+      "file": "动作/Oakguard_Nap.glb"
+    }
+  ],
+  "bindPivotsInCells": {
+    "Root": [
+      0,
+      0,
+      0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      17.0
+    ],
+    "Torso": [
+      0.0,
+      0.0,
+      19.0
+    ],
+    "Tabard": [
+      0.0,
+      -9.0,
+      15.6
+    ],
+    "Head": [
+      0.0,
+      -4.0,
+      33.0
+    ],
+    "Jaw": [
+      0.0,
+      -10.0,
+      35.5
+    ],
+    "BrowRight": [
+      -1.25,
+      -14.0,
+      43.0
+    ],
+    "EyeRight": [
+      -5.0,
+      -14.0,
+      41.125
+    ],
+    "EarRight": [
+      -11.0,
+      -6.0,
+      43.0
+    ],
+    "BrowLeft": [
+      1.25,
+      -14.0,
+      43.0
+    ],
+    "EyeLeft": [
+      5.0,
+      -14.0,
+      41.125
+    ],
+    "EarLeft": [
+      11.0,
+      -6.0,
+      43.0
+    ],
+    "RightUpper": [
+      -7,
+      0,
+      17.0
+    ],
+    "RightLower": [
+      -7,
+      -1.5,
+      10.0
+    ],
+    "RightFoot": [
+      -7,
+      0,
+      4.0
+    ],
+    "ArmRight": [
+      -14,
+      0,
+      31
+    ],
+    "ForearmRight": [
+      -17.0,
+      0.0,
+      22.0
+    ],
+    "HandRight": [
+      -17.0,
+      0.0,
+      16.0
+    ],
+    "LeftUpper": [
+      7,
+      0,
+      17.0
+    ],
+    "LeftLower": [
+      7,
+      -1.5,
+      10.0
+    ],
+    "LeftFoot": [
+      7,
+      0,
+      4.0
+    ],
+    "ArmLeft": [
+      14,
+      0,
+      31
+    ],
+    "ForearmLeft": [
+      17.0,
+      0.0,
+      22.0
+    ],
+    "HandLeft": [
+      17.0,
+      0.0,
+      16.0
+    ],
+    "Mallet": [
+      17,
+      0,
+      12.5
+    ],
+    "HitPoint": [
+      17,
+      -16,
+      5
+    ],
+    "Pavise": [
+      -17,
+      0,
+      12.5
+    ],
+    "GuardPoint": [
+      -27,
+      -0.5,
+      18
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Torso": "Body",
+    "Tabard": "Body",
+    "Head": "Torso",
+    "Jaw": "Head",
+    "BrowRight": "Head",
+    "EyeRight": "Head",
+    "EarRight": "Head",
+    "BrowLeft": "Head",
+    "EyeLeft": "Head",
+    "EarLeft": "Head",
+    "RightUpper": "Body",
+    "RightLower": "RightUpper",
+    "RightFoot": "RightLower",
+    "ArmRight": "Torso",
+    "ForearmRight": "ArmRight",
+    "HandRight": "ForearmRight",
+    "LeftUpper": "Body",
+    "LeftLower": "LeftUpper",
+    "LeftFoot": "LeftLower",
+    "ArmLeft": "Torso",
+    "ForearmLeft": "ArmLeft",
+    "HandLeft": "ForearmLeft",
+    "Mallet": "HandLeft",
+    "HitPoint": "Mallet",
+    "Pavise": "HandRight",
+    "GuardPoint": "Pavise"
+  },
+  "cellMeters": 0.05,
+  "rate": 24,
+  "axes": {
+    "vox": "Z up / -Y front",
+    "blend": "Z up / -Y front",
+    "glb": "Y up / +Z front"
+  },
+  "palette": [
+    "#231E24",
+    "#424D29",
+    "#6A7D3D",
+    "#84964D",
+    "#A6B467",
+    "#283747",
+    "#455564",
+    "#DEAB64",
+    "#5D3A30",
+    "#784E39",
+    "#AB6C3C",
+    "#EBC13C",
+    "#FFEBBB",
+    "#E7552C"
+  ],
+  "model": {
+    "blend": "Oakguard.blend",
+    "fbx": "Oakguard.fbx",
+    "glb": "Oakguard.glb",
+    "vox": "Oakguard.vox"
+  },
+  "rig": "Oakguard_Rig.glb",
+  "vox": {
+    "name": "Oakguard",
+    "label": "重盾锤卫",
+    "cells": 27819,
+    "bareCells": 24258,
+    "height": 54,
+    "origin": [
+      0,
+      -7,
+      27
+    ],
+    "grid": [
+      58,
+      31,
+      54
+    ],
+    "weapons": [
+      {
+        "name": "Mallet",
+        "bones": [
+          "Mallet"
+        ],
+        "grip": [
+          17,
+          0,
+          12.5
+        ],
+        "pivot": [
+          17,
+          -8,
+          13
+        ],
+        "grid": [
+          10,
+          29,
+          16
+        ],
+        "cells": 1822,
+        "file": "分件/Oakguard_Mallet.vox",
+        "heldBy": "HandLeft"
+      },
+      {
+        "name": "Pavise",
+        "bones": [
+          "Pavise"
+        ],
+        "grip": [
+          -17,
+          0,
+          12.5
+        ],
+        "pivot": [
+          -24,
+          -1,
+          18
+        ],
+        "grid": [
+          7,
+          19,
+          30
+        ],
+        "cells": 1851,
+        "file": "分件/Oakguard_Pavise.vox",
+        "heldBy": "HandRight"
+      }
+    ],
+    "bodyGrid": [
+      58,
+      28,
+      54
+    ],
+    "bodyOrigin": [
+      0,
+      -5,
+      27
+    ],
+    "bodyFile": "分件/Oakguard_Body.vox",
+    "flatFile": "分件/Oakguard_Flat.vox"
+  }
+}

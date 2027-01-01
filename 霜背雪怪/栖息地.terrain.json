@@ -1,0 +1,6 @@
+{
+  "title": "霜背雪怪的原生栖息地",
+  "world": "霜穹高地",
+  "description": "沿足迹找到卧窝，或从西侧雪沟绕行。可切换卧兽谷、巨兽遗骸谷，查看空窝和雪怪的四种姿态。",
+  "terrain": "/terrain/relief.html?site=frostback-valleys&region=4&seed=42&shot=trail"
+}

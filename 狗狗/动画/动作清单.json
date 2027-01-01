@@ -1,0 +1,1730 @@
+{
+  "fps": 24,
+  "unit": "m",
+  "cell": 0.05,
+  "firstFrame": 1,
+  "bonesPerDog": 28,
+  "range": "[1, frames+1]。循环播放省去最后一帧。相同 entry 和 exit 为本套内可直接衔接的边界。步幅的正负按 route 表示的前向或横向计算。",
+  "coordinate": "原点为狗脚下投影。GLB 右手坐标，Y 向上，正 Z 为犬的前方。Blender 为 Z 向上，负 Y 为犬的前方。",
+  "models": {
+    "BorderCollie": {
+      "name": "边境牧羊犬成犬",
+      "stem": "成犬/BorderCollieMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.342,
+        "BackAway": -0.258,
+        "Retreat": -0.57,
+        "CarryTrot": 0.756,
+        "TrackWalk": 0.366,
+        "HerdCreep": 0.426,
+        "HerdSide": 0.372,
+        "PullTrot": 0.738
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/BorderCollie",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.165
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.76,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "BorderColliePup": {
+      "name": "边境牧羊犬幼犬",
+      "stem": "幼犬/BorderColliePupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.155439,
+        "BackAway": -0.117261,
+        "Walk": 0.2727,
+        "Run": 0.5429
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "Corgi": {
+      "name": "柯基成犬",
+      "stem": "成犬/CorgiMotion",
+      "actions": 57,
+      "stepMeters": {
+        "Limp": 0.1881,
+        "BackAway": -0.1419,
+        "Retreat": -0.3135,
+        "CarryTrot": 0.4158,
+        "TrackWalk": 0.2013,
+        "HerdCreep": 0.2343,
+        "HerdSide": 0.2046,
+        "PullTrot": 0.4059
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "original": "../VoxelDogs/Models/Corgi",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.115
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.76,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.6,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "CorgiPup": {
+      "name": "柯基幼犬",
+      "stem": "幼犬/CorgiPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.124659,
+        "BackAway": -0.094041,
+        "Walk": 0.2187,
+        "Run": 0.4354
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "Doberman": {
+      "name": "杜宾成犬",
+      "stem": "成犬/DobermanMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.4446,
+        "BackAway": -0.3354,
+        "Retreat": -0.741,
+        "CarryTrot": 0.9828,
+        "TrackWalk": 0.4758,
+        "HerdCreep": 0.5538,
+        "HerdSide": 0.4836,
+        "PullTrot": 0.9594
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/Doberman",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.265
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.79,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "DobermanPup": {
+      "name": "杜宾幼犬",
+      "stem": "幼犬/DobermanPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.186219,
+        "BackAway": -0.140481,
+        "Walk": 0.3267,
+        "Run": 0.6504
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "GermanShepherd": {
+      "name": "德国牧羊犬成犬",
+      "stem": "成犬/GermanShepherdMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.4047,
+        "BackAway": -0.3053,
+        "Retreat": -0.6745,
+        "CarryTrot": 0.8946,
+        "TrackWalk": 0.4331,
+        "HerdCreep": 0.5041,
+        "HerdSide": 0.4402,
+        "PullTrot": 0.8733
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/GermanShepherd",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.265
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.79,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "GermanShepherdPup": {
+      "name": "德国牧羊犬幼犬",
+      "stem": "幼犬/GermanShepherdPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.186219,
+        "BackAway": -0.140481,
+        "Walk": 0.3267,
+        "Run": 0.6504
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "Husky": {
+      "name": "哈士奇成犬",
+      "stem": "成犬/HuskyMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.3705,
+        "BackAway": -0.2795,
+        "Retreat": -0.6175,
+        "CarryTrot": 0.819,
+        "TrackWalk": 0.3965,
+        "HerdCreep": 0.4615,
+        "HerdSide": 0.403,
+        "PullTrot": 0.7995
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/Husky",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.165
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.76,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "HuskyPup": {
+      "name": "哈士奇幼犬",
+      "stem": "幼犬/HuskyPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.155439,
+        "BackAway": -0.117261,
+        "Walk": 0.2727,
+        "Run": 0.5429
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "Labrador": {
+      "name": "拉布拉多成犬",
+      "stem": "成犬/LabradorMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.3705,
+        "BackAway": -0.2795,
+        "Retreat": -0.6175,
+        "CarryTrot": 0.819,
+        "TrackWalk": 0.3965,
+        "HerdCreep": 0.4615,
+        "HerdSide": 0.403,
+        "PullTrot": 0.7995
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/Labrador",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.165
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.76,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "LabradorPup": {
+      "name": "拉布拉多幼犬",
+      "stem": "幼犬/LabradorPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.155439,
+        "BackAway": -0.117261,
+        "Walk": 0.2727,
+        "Run": 0.5429
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    },
+    "TibetanMastiff": {
+      "name": "藏獒成犬",
+      "stem": "成犬/TibetanMastiffMotion",
+      "actions": 53,
+      "stepMeters": {
+        "Limp": 0.4104,
+        "BackAway": -0.3096,
+        "Retreat": -0.684,
+        "CarryTrot": 0.9072,
+        "TrackWalk": 0.4392,
+        "HerdCreep": 0.5112,
+        "HerdSide": 0.4464,
+        "PullTrot": 0.8856
+      },
+      "partner": [
+        "Nuzzle"
+      ],
+      "original": "../VoxelDogs/Models/TibetanMastiff",
+      "mouthStickOffsetFromSnout": [
+        0,
+        -0.125,
+        0.165
+      ],
+      "pupOffsets": {
+        "Nurse": [
+          0.79,
+          0,
+          -0.04
+        ],
+        "WashPup": [
+          0.65,
+          0,
+          0.39
+        ]
+      },
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "叼回木棍",
+        "依偎舔毛",
+        "雪地牵引",
+        "闻到动静",
+        "发现危险",
+        "挠一挠耳朵"
+      ]
+    },
+    "TibetanMastiffPup": {
+      "name": "藏獒幼犬",
+      "stem": "幼犬/TibetanMastiffPupMotion",
+      "actions": 49,
+      "stepMeters": {
+        "Limp": 0.186219,
+        "BackAway": -0.140481,
+        "Walk": 0.3267,
+        "Run": 0.6504
+      },
+      "partner": [
+        "Nuzzle",
+        "Lift",
+        "Held",
+        "SetDown",
+        "Scoop"
+      ],
+      "chains": [
+        "等你回家",
+        "讨一口吃的",
+        "慢慢睡着",
+        "翻身撒娇",
+        "游上岸甩水",
+        "抱起来",
+        "落水救起",
+        "一起长大",
+        "追逐落叶",
+        "挠一挠耳朵"
+      ]
+    }
+  },
+  "clips": [
+    {
+      "key": "SitDown",
+      "label": "坐下",
+      "group": "坐卧",
+      "frames": 18,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Sit"
+    },
+    {
+      "key": "SitIdle",
+      "label": "坐着等你",
+      "group": "坐卧",
+      "frames": 72,
+      "loop": true,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sit",
+      "exit": "Sit"
+    },
+    {
+      "key": "StandUp",
+      "label": "从坐姿起身",
+      "group": "坐卧",
+      "frames": 15,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sit",
+      "exit": "Stand"
+    },
+    {
+      "key": "LieDown",
+      "label": "伏下",
+      "group": "坐卧",
+      "frames": 23,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Down"
+    },
+    {
+      "key": "LieIdle",
+      "label": "趴着张望",
+      "group": "坐卧",
+      "frames": 72,
+      "loop": true,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Down",
+      "exit": "Down"
+    },
+    {
+      "key": "LieUp",
+      "label": "从趴卧起身",
+      "group": "坐卧",
+      "frames": 20,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Down",
+      "exit": "Stand"
+    },
+    {
+      "key": "DriftOff",
+      "label": "困倦入睡",
+      "group": "坐卧",
+      "frames": 38,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Down",
+      "exit": "Sleep"
+    },
+    {
+      "key": "Sleep",
+      "label": "熟睡呼吸",
+      "group": "坐卧",
+      "frames": 72,
+      "loop": true,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sleep",
+      "exit": "Sleep"
+    },
+    {
+      "key": "Wake",
+      "label": "睁眼抬头",
+      "group": "坐卧",
+      "frames": 30,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sleep",
+      "exit": "Down"
+    },
+    {
+      "key": "Beg",
+      "label": "仰头讨食",
+      "group": "亲近",
+      "frames": 54,
+      "loop": true,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sit",
+      "exit": "Sit"
+    },
+    {
+      "key": "LickLips",
+      "label": "舔嘴偏头",
+      "group": "亲近",
+      "frames": 36,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Yawn",
+      "label": "打哈欠",
+      "group": "亲近",
+      "frames": 55,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "GlanceBack",
+      "label": "回头等候",
+      "group": "亲近",
+      "frames": 47,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Nuzzle",
+      "label": "蹭蹭掌心",
+      "group": "亲近",
+      "frames": 62,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "hand",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Greeting",
+      "label": "见面欢跳",
+      "group": "亲近",
+      "frames": 52,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Meet",
+      "label": "相互嗅闻",
+      "group": "亲近",
+      "frames": 66,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "friend",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Stretch",
+      "label": "伸懒腰",
+      "group": "亲近",
+      "frames": 62,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "ScratchEar",
+      "label": "后爪挠耳",
+      "group": "亲近",
+      "frames": 57,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sit",
+      "exit": "Sit"
+    },
+    {
+      "key": "Limp",
+      "label": "负伤跛行",
+      "group": "走跳",
+      "frames": 32,
+      "loop": true,
+      "who": "both",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Limp",
+      "exit": "Limp"
+    },
+    {
+      "key": "Jump",
+      "label": "起跳与落地",
+      "group": "走跳",
+      "frames": 32,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "SideHop",
+      "label": "嬉戏侧跳",
+      "group": "走跳",
+      "frames": 34,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "PlayBow",
+      "label": "伏身邀玩",
+      "group": "走跳",
+      "frames": 44,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Cower",
+      "label": "受惊缩身",
+      "group": "警戒",
+      "frames": 42,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "BackAway",
+      "label": "夹尾后退",
+      "group": "警戒",
+      "frames": 32,
+      "loop": true,
+      "who": "both",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Back",
+      "exit": "Back"
+    },
+    {
+      "key": "Bark",
+      "label": "短促吠叫",
+      "group": "警戒",
+      "frames": 25,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Watch",
+      "label": "压低警戒",
+      "group": "警戒",
+      "frames": 56,
+      "loop": true,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Watch",
+      "exit": "Watch"
+    },
+    {
+      "key": "Snarl",
+      "label": "露齿低吼",
+      "group": "警戒",
+      "frames": 42,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "WarnLunge",
+      "label": "扑前驱离",
+      "group": "警戒",
+      "frames": 27,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Retreat",
+      "label": "迅速撤回",
+      "group": "警戒",
+      "frames": 21,
+      "loop": true,
+      "who": "adult",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Retreat",
+      "exit": "Retreat"
+    },
+    {
+      "key": "PaddlePlay",
+      "label": "浅滩扑水",
+      "group": "水边",
+      "frames": 44,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "shallow",
+      "prop": "splash",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Struggle",
+      "label": "落水求救",
+      "group": "水边",
+      "frames": 30,
+      "loop": true,
+      "who": "both",
+      "route": "",
+      "surface": "water",
+      "prop": "",
+      "entry": "Struggle",
+      "exit": "Struggle"
+    },
+    {
+      "key": "BankClimb",
+      "label": "扒住河岸爬出",
+      "group": "水边",
+      "frames": 46,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "bank",
+      "prop": "",
+      "entry": "Bank",
+      "exit": "Stand"
+    },
+    {
+      "key": "ShakeDry",
+      "label": "站立甩水",
+      "group": "水边",
+      "frames": 34,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "BellyRoll",
+      "label": "翻肚皮撒娇",
+      "group": "亲近",
+      "frames": 72,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Down",
+      "exit": "Down"
+    },
+    {
+      "key": "Nurse",
+      "label": "侧卧哺育",
+      "group": "家庭",
+      "frames": 72,
+      "loop": true,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "milk",
+      "entry": "Nurse",
+      "exit": "Nurse"
+    },
+    {
+      "key": "WashPup",
+      "label": "舔一舔幼犬",
+      "group": "家庭",
+      "frames": 66,
+      "loop": true,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "wash",
+      "entry": "Down",
+      "exit": "Down"
+    },
+    {
+      "key": "PickUp",
+      "label": "低头叼起木棍",
+      "group": "寻回",
+      "frames": 34,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "pick",
+      "entry": "Stand",
+      "exit": "Mouth"
+    },
+    {
+      "key": "CarryStand",
+      "label": "叼着等你",
+      "group": "寻回",
+      "frames": 52,
+      "loop": true,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "stick",
+      "entry": "Mouth",
+      "exit": "Mouth"
+    },
+    {
+      "key": "CarryTrot",
+      "label": "衔物小跑",
+      "group": "寻回",
+      "frames": 20,
+      "loop": true,
+      "who": "adult",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "stick",
+      "entry": "CarryTrot",
+      "exit": "CarryTrot"
+    },
+    {
+      "key": "CarrySwim",
+      "label": "水中衔回",
+      "group": "寻回",
+      "frames": 24,
+      "loop": true,
+      "who": "adult",
+      "route": "",
+      "surface": "water",
+      "prop": "stick",
+      "entry": "Swim",
+      "exit": "Swim"
+    },
+    {
+      "key": "Release",
+      "label": "放下木棍",
+      "group": "寻回",
+      "frames": 32,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "release",
+      "entry": "Mouth",
+      "exit": "Stand"
+    },
+    {
+      "key": "TrackWalk",
+      "label": "嗅迹前进",
+      "group": "协作",
+      "frames": 32,
+      "loop": true,
+      "who": "adult",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Track",
+      "exit": "Track"
+    },
+    {
+      "key": "HerdCreep",
+      "label": "伏低跟羊",
+      "group": "协作",
+      "frames": 35,
+      "loop": true,
+      "who": "adult",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Creep",
+      "exit": "Creep"
+    },
+    {
+      "key": "HerdSide",
+      "label": "横移封路",
+      "group": "协作",
+      "frames": 24,
+      "loop": true,
+      "who": "adult",
+      "route": "cross",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Cross",
+      "exit": "Cross"
+    },
+    {
+      "key": "Block",
+      "label": "冲出拦停",
+      "group": "协作",
+      "frames": 26,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "PullStart",
+      "label": "俯身绷紧挽带",
+      "group": "协作",
+      "frames": 22,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "tug",
+      "entry": "Stand",
+      "exit": "Pull"
+    },
+    {
+      "key": "PullTrot",
+      "label": "负重牵引",
+      "group": "协作",
+      "frames": 22,
+      "loop": true,
+      "who": "adult",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "tug",
+      "entry": "PullStep",
+      "exit": "PullStep"
+    },
+    {
+      "key": "PullHalt",
+      "label": "收步停下",
+      "group": "协作",
+      "frames": 26,
+      "loop": false,
+      "who": "adult",
+      "route": "",
+      "surface": "ground",
+      "prop": "tug",
+      "entry": "Pull",
+      "exit": "Stand"
+    },
+    {
+      "key": "Board",
+      "label": "迈上船舷",
+      "group": "协作",
+      "frames": 40,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "boat",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "SitWag",
+      "label": "坐着迎接你",
+      "group": "坐卧",
+      "frames": 46,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Sit",
+      "exit": "Sit"
+    },
+    {
+      "key": "Whine",
+      "label": "垂耳呜咽",
+      "group": "警戒",
+      "frames": 52,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Listen",
+      "label": "侧耳辨声",
+      "group": "警戒",
+      "frames": 56,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "TestWater",
+      "label": "探水又缩回",
+      "group": "水边",
+      "frames": 58,
+      "loop": false,
+      "who": "both",
+      "route": "",
+      "surface": "edge",
+      "prop": "test",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Lift",
+      "label": "伸手抱起",
+      "group": "怀抱",
+      "frames": 29,
+      "loop": false,
+      "who": "light",
+      "route": "",
+      "surface": "lift",
+      "prop": "arms",
+      "entry": "Stand",
+      "exit": "Held"
+    },
+    {
+      "key": "Held",
+      "label": "安心窝在怀里",
+      "group": "怀抱",
+      "frames": 60,
+      "loop": true,
+      "who": "light",
+      "route": "",
+      "surface": "lift",
+      "prop": "arms",
+      "entry": "Held",
+      "exit": "Held"
+    },
+    {
+      "key": "SetDown",
+      "label": "落地松手",
+      "group": "怀抱",
+      "frames": 25,
+      "loop": false,
+      "who": "light",
+      "route": "",
+      "surface": "lift",
+      "prop": "arms",
+      "entry": "Held",
+      "exit": "Stand"
+    },
+    {
+      "key": "Scoop",
+      "label": "从水里捞起",
+      "group": "怀抱",
+      "frames": 36,
+      "loop": false,
+      "who": "light",
+      "route": "",
+      "surface": "scoop",
+      "prop": "arms",
+      "entry": "Struggle",
+      "exit": "Held"
+    },
+    {
+      "key": "Idle",
+      "label": "幼犬好奇",
+      "group": "幼犬",
+      "frames": 62,
+      "loop": true,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Walk",
+      "label": "短腿碎步",
+      "group": "幼犬",
+      "frames": 19,
+      "loop": true,
+      "who": "pup",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Walk",
+      "exit": "Walk"
+    },
+    {
+      "key": "Run",
+      "label": "幼犬追跑",
+      "group": "幼犬",
+      "frames": 16,
+      "loop": true,
+      "who": "pup",
+      "route": "forward",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Run",
+      "exit": "Run"
+    },
+    {
+      "key": "DrinkMilk",
+      "label": "贴着妈妈吃奶",
+      "group": "家庭",
+      "frames": 72,
+      "loop": true,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "dam",
+      "entry": "Milk",
+      "exit": "Milk"
+    },
+    {
+      "key": "Snuggle",
+      "label": "钻到妈妈身边",
+      "group": "家庭",
+      "frames": 66,
+      "loop": true,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "snuggle",
+      "entry": "Down",
+      "exit": "Down"
+    },
+    {
+      "key": "LeafPlay",
+      "label": "扑追落叶",
+      "group": "幼犬",
+      "frames": 51,
+      "loop": false,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "leaf",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Feed",
+      "label": "埋头吃肉",
+      "group": "幼犬",
+      "frames": 41,
+      "loop": false,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Hurt",
+      "label": "受惊收身",
+      "group": "幼犬",
+      "frames": 12,
+      "loop": false,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Sniff",
+      "label": "闻一闻",
+      "group": "幼犬",
+      "frames": 36,
+      "loop": false,
+      "who": "pup",
+      "route": "",
+      "surface": "ground",
+      "prop": "",
+      "entry": "Stand",
+      "exit": "Stand"
+    },
+    {
+      "key": "Swim",
+      "label": "幼犬短划",
+      "group": "水边",
+      "frames": 24,
+      "loop": true,
+      "who": "pup",
+      "route": "",
+      "surface": "water",
+      "prop": "",
+      "entry": "Swim",
+      "exit": "Swim"
+    }
+  ],
+  "partner": {
+    "stem": "合演/ExplorerPartner",
+    "actor": "ExplorerPartner",
+    "pattern": "{model}_{key}",
+    "acts": 46,
+    "keys": [
+      "Nuzzle",
+      "Lift",
+      "Held",
+      "SetDown",
+      "Scoop"
+    ],
+    "origin": "与对应的犬同原点、同轴、同帧。仅选择该犬已有的片段。"
+  },
+  "pairs": {
+    "Nurse": {
+      "pup": "DrinkMilk",
+      "yawDegrees": -90
+    },
+    "WashPup": {
+      "pup": "Snuggle",
+      "yawDegrees": -14.896902673401405
+    }
+  },
+  "chains": [
+    {
+      "name": "等你回家",
+      "keys": [
+        "Greeting",
+        "SitDown",
+        "SitIdle",
+        "SitWag",
+        "StandUp"
+      ]
+    },
+    {
+      "name": "讨一口吃的",
+      "keys": [
+        "SitDown",
+        "Beg",
+        "SitWag",
+        "StandUp",
+        "LickLips"
+      ]
+    },
+    {
+      "name": "慢慢睡着",
+      "keys": [
+        "Yawn",
+        "LieDown",
+        "LieIdle",
+        "DriftOff",
+        "Sleep",
+        "Wake",
+        "LieUp",
+        "Stretch"
+      ]
+    },
+    {
+      "name": "翻身撒娇",
+      "keys": [
+        "LieDown",
+        "BellyRoll",
+        "LieUp"
+      ]
+    },
+    {
+      "name": "游上岸甩水",
+      "keys": [
+        "Swim",
+        "Swim",
+        "BankClimb",
+        "ShakeDry"
+      ]
+    },
+    {
+      "name": "抱起来",
+      "keys": [
+        "Lift",
+        "Held",
+        "SetDown"
+      ]
+    },
+    {
+      "name": "落水救起",
+      "keys": [
+        "Struggle",
+        "Scoop",
+        "Held",
+        "SetDown"
+      ]
+    },
+    {
+      "name": "叼回木棍",
+      "keys": [
+        "PickUp",
+        "CarryTrot",
+        "CarryTrot",
+        "CarryStand",
+        "Release"
+      ]
+    },
+    {
+      "name": "依偎舔毛",
+      "keys": [
+        "WashPup",
+        "WashPup"
+      ]
+    },
+    {
+      "name": "一起长大",
+      "keys": [
+        "Snuggle",
+        "Snuggle"
+      ]
+    },
+    {
+      "name": "雪地牵引",
+      "keys": [
+        "PullStart",
+        "PullTrot",
+        "PullTrot",
+        "PullTrot",
+        "PullHalt"
+      ]
+    },
+    {
+      "name": "闻到动静",
+      "keys": [
+        "Listen",
+        "TrackWalk",
+        "TrackWalk",
+        "GlanceBack"
+      ]
+    },
+    {
+      "name": "发现危险",
+      "keys": [
+        "Listen",
+        "Watch",
+        "Bark",
+        "GlanceBack"
+      ]
+    },
+    {
+      "name": "追逐落叶",
+      "keys": [
+        "Idle",
+        "LeafPlay",
+        "SideHop",
+        "PlayBow"
+      ]
+    },
+    {
+      "name": "挠一挠耳朵",
+      "keys": [
+        "SitDown",
+        "ScratchEar",
+        "SitIdle",
+        "StandUp"
+      ]
+    }
+  ],
+  "counts": {
+    "newAdult": 375,
+    "puppy": 343,
+    "originalAdult": 91,
+    "partner": 46
+  },
+  "age": {
+    "both": "成犬及幼犬",
+    "adult": "成犬",
+    "pup": "幼犬",
+    "light": "柯基成犬及各犬种幼犬的轻体型合演样本"
+  },
+  "basis": "可选片段按年龄与具体模型选择。游泳、照料、工作与抱起的资格由玩法决定。合演与情境编排只供表现参考。",
+  "sound": {
+    "folder": "../音效/",
+    "format": "WAV · PCM16 · mono",
+    "sampleRate": 32000,
+    "source": "Sound 原创音效。游戏用单声道短音，图鉴内嵌相同样本。听距与间隔为待试玩初值。",
+    "timing": "at 为片段内从 0 数起的预览帧偏移，依次为成犬、幼犬，按本清单 fps。Blender 帧号加 firstFrame。只用于审看口型、姿势和接触，游戏的发声与状态切换由实际情境决定。",
+    "adultVoice": {
+      "BorderCollie": "mid",
+      "Corgi": "mid",
+      "Doberman": "low",
+      "GermanShepherd": "low",
+      "Husky": "mid",
+      "Labrador": "mid",
+      "TibetanMastiff": "low"
+    },
+    "cues": {
+      "Bark": {
+        "label": "短吠示警",
+        "at": [
+          8,
+          4
+        ],
+        "wav": {
+          "low": "NoticeLow.wav",
+          "mid": "NoticeMid.wav",
+          "pup": "NoticeLight.wav"
+        },
+        "priority": 4,
+        "gap": 4,
+        "reach": 16,
+        "quietWhenSneaking": true,
+        "when": "首次直接看见威胁。同一轮警戒共用一次，听见、嗅到和回望均不触发。"
+      },
+      "ShakeDry": {
+        "label": "甩落水珠",
+        "at": [
+          2,
+          2
+        ],
+        "wav": {
+          "shared": "ShakeOff.wav"
+        },
+        "priority": 1,
+        "gap": 4,
+        "reach": 5,
+        "texture": true,
+        "when": "湿毛上岸后第一次甩水。普通抖毛和挠痒无声。"
+      },
+      "Struggle": {
+        "label": "落水求救",
+        "at": [
+          10,
+          10
+        ],
+        "wav": {
+          "adult": "WaterCall.wav",
+          "pup": "WaterCallPup.wav"
+        },
+        "priority": 5,
+        "gap": 1.25,
+        "reach": 18,
+        "when": "确实受困，口鼻露出水面时短叫一次。已获救、自主游动和整头没入水中均无此声。"
+      },
+      "Whine": {
+        "label": "受伤轻哼",
+        "at": [
+          12,
+          12
+        ],
+        "wav": {
+          "adult": "Injured.wav",
+          "pup": "InjuredPup.wav"
+        },
+        "priority": 3,
+        "gap": 8,
+        "reach": 7,
+        "when": "非致死伤势明显加重，轻哼一次。受击、受伤待机、跛行不叠加。"
+      },
+      "Nuzzle": {
+        "label": "掌心鼻息",
+        "at": [
+          15,
+          15
+        ],
+        "wav": {
+          "shared": "PalmSnuff.wav"
+        },
+        "priority": 1,
+        "gap": 10,
+        "reach": 1.6,
+        "texture": true,
+        "when": "亲近时鼻尖碰到手。仅在身边，普通嗅探无声。"
+      }
+    },
+    "blocked": {
+      "label": "受阻唤回",
+      "key": "Bark",
+      "priority": 2,
+      "gap": 12,
+      "reach": 8,
+      "gain": 0.45,
+      "quietWhenSneaking": true,
+      "when": "跟随受阻且绕行无路，回望时轻叫一次。同一段受阻不重复。"
+    },
+    "mix": {
+      "gap": 1.25,
+      "textureGap": 4,
+      "fadeMs": 8,
+      "policy": "间隔 gap 和 textureGap 以秒计，听距 reach 以米计。一次情境共用一个标识。每名听者同时只取一道，优先级高者打断低者，同级同刻取最近，落选不排队。甩水和鼻息共享近景间隔。恢复旧状态、重复动作和致死不产生新声音。"
+    }
+  }
+}

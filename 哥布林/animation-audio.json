@@ -1,0 +1,2517 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "01-双刃斥候/动作/Briar_Attack.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "副刃横扫",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        },
+        {
+          "frame": 12,
+          "label": "主刃横扫",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Attack.mp4",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "松弦",
+          "sound": "@WorldAudio/Bow1.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 41,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Attack.mp4",
+      "cues": [
+        {
+          "frame": 12,
+          "label": "短剑递出",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ],
+      "note": "未发生盾面碰撞",
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Attack.mp4",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "杖底叩地",
+          "sound": "@WorldAudio/Land1.wav",
+          "gain": 0.4,
+          "rate": 1
+        }
+      ],
+      "note": "荆根破土声待补",
+      "fps": 24,
+      "frames": 41,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Attack.mp4",
+      "cues": [
+        {
+          "frame": 12,
+          "label": "长矛前刺",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Attack.mp4",
+      "cues": [
+        {
+          "frame": 10,
+          "label": "方槌破风",
+          "sound": "@CombatAudio/SwingHeavy.wav",
+          "gain": 0.6,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "方槌砸地",
+          "sound": "@WorldAudio/Slam1.wav",
+          "gain": 0.45,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Alert.mp4",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 33,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 24,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ],
+      "fps": 24,
+      "frames": 16,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 13,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "01-双刃斥候/动作/Briar_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "02-弓手/动作/Yewbow_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "03-剑盾手/动作/Thorncap_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "04-萨满/动作/Rootseer_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "05-长矛兵/动作/Ashpike_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Idle.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Feed.mp4",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 48,
+      "recorded": false
+    },
+    {
+      "path": "06-重盾锤卫/动作/Oakguard_Nap.mp4",
+      "cues": [],
+      "fps": 24,
+      "frames": 72,
+      "recorded": false
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "副刃横扫",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        },
+        {
+          "frame": 12,
+          "label": "主刃横扫",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Peek",
+      "cues": [
+        {
+          "frame": 7,
+          "label": "压低身形",
+          "sound": "@InteractionAudio/Equip1.wav",
+          "gain": 0.14,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "SlipIn",
+      "cues": [
+        {
+          "frame": 14,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 24,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 34,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 44,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 54,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 64,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 74,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 84,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "BackIn",
+      "cues": [
+        {
+          "frame": 17,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 31,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 45,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 59,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 73,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 87,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 101,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 115,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 129,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "SlipOut",
+      "cues": [
+        {
+          "frame": 18,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 28,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 38,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 48,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 58,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 68,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 78,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 88,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "StepOut",
+      "cues": [
+        {
+          "frame": 22,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 36,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 50,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 64,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 78,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 92,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 106,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt3.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 120,
+          "label": "泥地 · 右脚",
+          "sound": "@CombatAudio/StepDirt2.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        },
+        {
+          "frame": 134,
+          "label": "泥地 · 左脚",
+          "sound": "@CombatAudio/StepDirt1.wav",
+          "gain": 0.18,
+          "rate": 1.13
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Settle",
+      "cues": [
+        {
+          "frame": 20,
+          "label": "压住卧草",
+          "sound": "@CombatAudio/NestHay1.wav",
+          "gain": 0.4,
+          "rate": 0.75
+        },
+        {
+          "frame": 25,
+          "label": "草叶挤动",
+          "sound": "@InteractionAudio/Grass1.wav",
+          "gain": 0.22,
+          "rate": 0.92
+        }
+      ]
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Curl",
+      "cues": []
+    },
+    {
+      "path": "行为/Briar.poses.json",
+      "clip": "Startle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "惊醒 · 抬头",
+          "sound": "@InteractionAudio/Equip2.wav",
+          "gain": 0.22,
+          "rate": 1
+        },
+        {
+          "frame": 12,
+          "label": "卧草回弹",
+          "sound": "@CombatAudio/NestHay2.wav",
+          "gain": 0.4,
+          "rate": 0.69
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "松弦",
+          "sound": "@WorldAudio/Bow1.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "Sight",
+      "cues": []
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "ClimbUp",
+      "cues": [
+        {
+          "frame": 28,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 45,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 62,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 79,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 96,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 113,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 130,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 147,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 164,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "ClimbDown",
+      "cues": [
+        {
+          "frame": 30,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 47,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 64,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 81,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 98,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 115,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 132,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        },
+        {
+          "frame": 149,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.32,
+          "rate": 1.02
+        },
+        {
+          "frame": 166,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.32,
+          "rate": 0.97
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "FaceRoad",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 22,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 31,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 40,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 49,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 58,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 67,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "FaceLadder",
+      "cues": [
+        {
+          "frame": 14,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 23,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 32,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 41,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 50,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood3.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        },
+        {
+          "frame": 59,
+          "label": "踏木 · 右脚",
+          "sound": "@CombatAudio/StepWood2.wav",
+          "gain": 0.17,
+          "rate": 1.1400000000000001
+        },
+        {
+          "frame": 68,
+          "label": "踏木 · 左脚",
+          "sound": "@CombatAudio/StepWood1.wav",
+          "gain": 0.17,
+          "rate": 1.09
+        }
+      ]
+    },
+    {
+      "path": "行为/Yewbow.poses.json",
+      "clip": "HighShot",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "俯射松弦",
+          "sound": "@WorldAudio/Bow1.wav",
+          "gain": 0.6,
+          "rate": 1
+        },
+        {
+          "frame": 20,
+          "label": "落在横木",
+          "sound": "@InteractionAudio/Wood2.wav",
+          "gain": 0.29,
+          "rate": 1.16
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 12,
+          "label": "短剑递出",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Thorncap.poses.json",
+      "clip": "RaiseShield",
+      "cues": [
+        {
+          "frame": 10,
+          "label": "转过盾面",
+          "sound": "@InteractionAudio/Equip2.wav",
+          "gain": 0.21,
+          "rate": 0.92
+        },
+        {
+          "frame": 45,
+          "label": "木盾归侧",
+          "sound": "@InteractionAudio/Wood1.wav",
+          "gain": 0.13,
+          "rate": 1.28
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "杖底叩地",
+          "sound": "@WorldAudio/Land1.wav",
+          "gain": 0.4,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Rootseer.poses.json",
+      "clip": "Tighten",
+      "cues": [
+        {
+          "frame": 28,
+          "label": "捏住绳结",
+          "sound": "@InteractionAudio/Equip1.wav",
+          "gain": 0.21,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "绳索收紧",
+          "sound": "@InteractionAudio/Reel1.wav",
+          "gain": 0.32,
+          "rate": 0.7
+        },
+        {
+          "frame": 40,
+          "label": "架木受力",
+          "sound": "@InteractionAudio/Wood1.wav",
+          "gain": 0.19,
+          "rate": 0.86
+        },
+        {
+          "frame": 51,
+          "label": "松手",
+          "sound": "@InteractionAudio/Equip2.wav",
+          "gain": 0.15,
+          "rate": 0.91
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 12,
+          "label": "长矛前刺",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.6,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Ashpike.poses.json",
+      "clip": "BarWay",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "横过矛杆",
+          "sound": "@CombatAudio/SwingLight.wav",
+          "gain": 0.19,
+          "rate": 0.82
+        },
+        {
+          "frame": 47,
+          "label": "收矛",
+          "sound": "@InteractionAudio/Equip2.wav",
+          "gain": 0.2,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Idle",
+      "cues": []
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Walk",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.3,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.3,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Run",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        },
+        {
+          "frame": 9,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.42,
+          "rate": 1.15
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Attack",
+      "cues": [
+        {
+          "frame": 10,
+          "label": "方槌破风",
+          "sound": "@CombatAudio/SwingHeavy.wav",
+          "gain": 0.6,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "label": "方槌砸地",
+          "sound": "@WorldAudio/Slam1.wav",
+          "gain": 0.45,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Alert",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Hurt",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "受击",
+          "sound": "@CombatAudio/FleshA.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Feed",
+      "cues": [
+        {
+          "frame": 15,
+          "label": "咬口粮",
+          "sound": "@InteractionAudio/Eat1.wav",
+          "gain": 0.29,
+          "rate": 1
+        },
+        {
+          "frame": 30,
+          "label": "咀嚼",
+          "sound": "@InteractionAudio/Eat2.wav",
+          "gain": 0.24,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Nap",
+      "cues": []
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Lookout",
+      "cues": []
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Approach",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 23,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 33,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass3.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 43,
+          "label": "草地 · 右脚",
+          "sound": "@CombatAudio/StepGrass1.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        },
+        {
+          "frame": 53,
+          "label": "草地 · 左脚",
+          "sound": "@CombatAudio/StepGrass2.wav",
+          "gain": 0.26,
+          "rate": 0.96
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Listen",
+      "cues": []
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "Whistle",
+      "cues": [
+        {
+          "frame": 6,
+          "label": "首次目击 · 短哨",
+          "sound": "声音/棘帽短哨.wav",
+          "gain": 0.46,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "path": "行为/Oakguard.poses.json",
+      "clip": "PlantShield",
+      "cues": [
+        {
+          "frame": 10,
+          "label": "送出塔盾",
+          "sound": "@InteractionAudio/Equip1.wav",
+          "gain": 0.29,
+          "rate": 0.82
+        },
+        {
+          "frame": 24,
+          "label": "盾沿落地",
+          "sound": "@InteractionAudio/Wood2.wav",
+          "gain": 0.42,
+          "rate": 0.88
+        },
+        {
+          "frame": 44,
+          "label": "提盾",
+          "sound": "@InteractionAudio/Equip2.wav",
+          "gain": 0.26,
+          "rate": 0.83
+        }
+      ]
+    }
+  ]
+}

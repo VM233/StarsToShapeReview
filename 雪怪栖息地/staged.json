@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "卧兽谷与巨兽遗骸谷",
+      "category": "世界",
+      "profile": "terrain",
+      "kind": "群系与地形",
+      "mode": "series",
+      "summary": "沿脚印辨认卧石间的霜背雪怪，或在罕见的角兽胸腔下寻找卧窝。可换种子、切换谷地、看原地形，也可沿地行走和对照空窝。",
+      "files": [
+        "雪怪栖息地.terrain.json",
+        "卧兽谷.terrain.json",
+        "巨兽遗骸谷.terrain.json",
+        "接入说明.md",
+        "卧兽谷.jpg",
+        "巨兽遗骸谷.jpg",
+        "山坡原貌.jpg",
+        "卧兽谷俯瞰.jpg",
+        "巨兽遗骸谷俯瞰.jpg"
+      ],
+      "labels": {
+        "雪怪栖息地.terrain.json": "随种子选址",
+        "卧兽谷.terrain.json": "卧兽谷 · 主要栖息地",
+        "巨兽遗骸谷.terrain.json": "巨兽遗骸谷 · 稀有变种",
+        "接入说明.md": "地貌、遭遇和生成规则",
+        "卧兽谷.jpg": "卧兽谷 · 谷口远望",
+        "巨兽遗骸谷.jpg": "巨兽遗骸谷 · 谷口远望",
+        "山坡原貌.jpg": "俯瞰 · 原生雪坡",
+        "卧兽谷俯瞰.jpg": "俯瞰 · 卧兽谷",
+        "巨兽遗骸谷俯瞰.jpg": "俯瞰 · 巨兽遗骸谷"
+      },
+      "sources": [
+        "原格动作.txt",
+        "卧兽谷地表.txt",
+        "卧兽谷实体.txt",
+        "巨兽遗骸谷地表.txt",
+        "巨兽遗骸谷实体.txt"
+      ],
+      "variants": [],
+      "blockMaterials": [
+        {
+          "id": "packed_snow",
+          "kind": "surface",
+          "name": "压实积雪"
+        },
+        {
+          "id": "drifted_snow",
+          "kind": "surface",
+          "name": "风积雪"
+        },
+        {
+          "id": "ancient_bone",
+          "kind": "surface",
+          "name": "巨兽化石"
+        },
+        {
+          "id": "ancient_fang",
+          "kind": "surface",
+          "name": "巨兽獠牙"
+        },
+        {
+          "id": "weathered_joint",
+          "kind": "surface",
+          "name": "风化骨节"
+        },
+        {
+          "id": "bone_cavity",
+          "kind": "surface",
+          "name": "骨腔内层"
+        }
+      ],
+      "cover": "卧兽谷.jpg",
+      "evidence": {
+        "preview": [
+          "卧兽谷.jpg",
+          "巨兽遗骸谷.jpg"
+        ],
+        "contrast": [
+          "山坡原貌.jpg",
+          "卧兽谷俯瞰.jpg",
+          "巨兽遗骸谷俯瞰.jpg"
+        ],
+        "impact": [
+          "接入说明.md",
+          "卧兽谷俯瞰.jpg",
+          "巨兽遗骸谷俯瞰.jpg"
+        ],
+        "acceptance": [
+          "接入说明.md"
+        ]
+      }
+    }
+  ]
+}

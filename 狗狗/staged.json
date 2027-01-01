@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "kind": "生物与动作",
+      "category": "生物",
+      "profile": "creature",
+      "creatureModels": [
+        "柯基 · 成犬", "柯基 · 幼犬", "哈士奇 · 成犬", "哈士奇 · 幼犬",
+        "边境牧羊犬 · 成犬", "边境牧羊犬 · 幼犬", "拉布拉多 · 成犬", "拉布拉多 · 幼犬",
+        "德国牧羊犬 · 成犬", "德国牧羊犬 · 幼犬", "杜宾 · 成犬", "杜宾 · 幼犬",
+        "藏獒 · 成犬", "藏獒 · 幼犬"
+      ],
+      "order": 2,
+      "summary": "七种犬只的造型、动作和声音。",
+      "cover": "VoxelDogs/Breeds.png",
+      "labels": {
+        "动画/音效试听.mp3": "首版五种声音连听",
+        "音效/NoticeLow.wav": "低沉短吠",
+        "音效/NoticeMid.wav": "中音短吠",
+        "音效/NoticeLight.wav": "轻声短吠",
+        "音效/WaterCall.wav": "成犬求救",
+        "音效/WaterCallPup.wav": "幼犬求救",
+        "音效/Injured.wav": "成犬受伤轻哼",
+        "音效/InjuredPup.wav": "幼犬受伤轻哼",
+        "音效/ShakeOff.wav": "甩水",
+        "音效/PalmSnuff.wav": "蹭手鼻息",
+        "动画/预览.html": "动作图鉴",
+        "VoxelDogs/Breeds.png": "七犬站姿",
+        "VoxelDogs/Profiles.png": "七犬侧面"
+      },
+      "variants": [
+        {
+          "id": "Corgi",
+          "title": "柯基",
+          "file": "VoxelDogs/Models/Corgi.vox"
+        },
+        {
+          "id": "Husky",
+          "title": "哈士奇",
+          "file": "VoxelDogs/Models/Husky.vox"
+        },
+        {
+          "id": "BorderCollie",
+          "title": "边境牧羊犬",
+          "file": "VoxelDogs/Models/BorderCollie.vox"
+        },
+        {
+          "id": "Labrador",
+          "title": "拉布拉多",
+          "file": "VoxelDogs/Models/Labrador.vox"
+        },
+        {
+          "id": "GermanShepherd",
+          "title": "德国牧羊犬",
+          "file": "VoxelDogs/Models/GermanShepherd.vox"
+        },
+        {
+          "id": "Doberman",
+          "title": "杜宾",
+          "file": "VoxelDogs/Models/Doberman.vox"
+        },
+        {
+          "id": "TibetanMastiff",
+          "title": "藏獒",
+          "file": "VoxelDogs/Models/TibetanMastiff.vox"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "category": "玩法",
+      "profile": "feature",
+      "kind": "新增玩法",
+      "summary": "药瓶、石釜和搅拌动作。"
+    }
+  ]
+}

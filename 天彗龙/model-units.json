@@ -1,0 +1,8 @@
+{"version":1,"models":[
+  {"file":"组件/01-Valstrax.parts.json","sha256":"61984b1bdf29e9e565a6ca21ede37afec6c875875873c2add07c6a0f5a389893","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}},
+  {"file":"组件/02-Valstrax.parts.json","sha256":"369712a82bf94e935ec7d1f90ef13b63319917cf05f808174aa3b86464d1497c","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}},
+  {"file":"组件/03-Valstrax.parts.json","sha256":"13e5bd8d53056233aaf2ae088f1387de44aa1535d286d7aa893beabcc00950b7","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}},
+  {"file":"组件/04-Valstrax_Game.parts.json","sha256":"fffeaf97c124a89f2b82a7a6a05079516e92a55d5e3aae674a153abd24ae65e0","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}},
+  {"file":"组件/05-Valstrax_Game.parts.json","sha256":"910ec9411c53ea22b3c7035eda62484355d6e34177c7a1669671d974863c3f84","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}},
+  {"file":"组件/06-Valstrax_Game.parts.json","sha256":"ae5d6dd42cd0553b7e99e076098e894b13cb7c6bfbc958a296ed67902255b430","sources":{"Valstrax.fbx":"3721b77a8a9a45d5ef158fc34102ef552f2f5e2eba162ffcfa98501e3d3e9c01"}}
+]}

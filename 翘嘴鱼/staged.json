@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "待接入的鱼",
+      "kind": "新增生物",
+      "category": "生物",
+      "profile": "fish",
+      "order": 1,
+      "summary": "三款翘嘴鱼、红绿灯鱼、黄金蝶和大黄金蝶，均为 5 厘米格。打开「水下观察」切换鱼种，查看游动、五尾轨迹、咬饵和脱钩回游。",
+      "mode": "series",
+      "cover": "大翘嘴鱼.vox",
+      "variants": [
+        {
+          "id": "small",
+          "title": "小翘嘴鱼",
+          "file": "小翘嘴鱼.vox"
+        },
+        {
+          "id": "large",
+          "title": "大翘嘴鱼",
+          "file": "大翘嘴鱼.vox"
+        },
+        {
+          "id": "king",
+          "title": "翘嘴鱼王",
+          "file": "翘嘴鱼王.vox"
+        },
+        {
+          "id": "neon",
+          "title": "红绿灯鱼",
+          "file": "红绿灯.vox",
+          "detail": "独立鱼种，体长 75 厘米。蓝绿色侧线、红色腹带和分叉尾鳍。"
+        },
+        {
+          "id": "golden",
+          "title": "黄金蝶",
+          "file": "黄金蝶.vox",
+          "detail": "体长 55 厘米，体高 50 厘米。短吻、灰色眼带，尾鳍边缘呈棕色。"
+        },
+        {
+          "id": "goldenLarge",
+          "title": "大黄金蝶",
+          "file": "大黄金蝶.vox",
+          "detail": "体长 100 厘米，体高 95 厘米。斜眼带延伸至腹侧，金色条纹沿高背向下展开。"
+        }
+      ],
+      "evidence": {
+        "takes": [
+          "水下观察.html"
+        ],
+        "swim": [
+          "水下观察.html",
+          "接入说明.md"
+        ],
+        "design": [
+          "接入说明.md"
+        ],
+        "bite": [
+          "水下观察.html",
+          "接入说明.md"
+        ],
+        "school": [
+          "接入说明.md"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "行为/king_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    },
+    {
+      "path": "行为/large_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    },
+    {
+      "path": "行为/neon_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    },
+    {
+      "path": "行为/small_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    },
+    {
+      "path": "行为/golden_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    },
+    {
+      "path": "行为/goldenLarge_Bite.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "label": "浮漂下沉",
+          "sound": "@WorldAudio/Bite1.wav",
+          "gain": 0.54,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 77,
+      "recorded": false
+    }
+  ]
+}

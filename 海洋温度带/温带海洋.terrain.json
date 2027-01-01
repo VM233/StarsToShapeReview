@@ -1,0 +1,7 @@
+{
+  "title": "温带海洋",
+  "image": "温带海洋.png",
+  "description": "针叶林沿板岩岬角伸向海湾，近岸礁石高低错落，水下是海带和沙槽。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=temperate"
+}

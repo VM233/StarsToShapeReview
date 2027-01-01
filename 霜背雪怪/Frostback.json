@@ -1,0 +1,805 @@
+{
+  "name": "Frostback",
+  "displayName": "霜背雪怪",
+  "suggestedId": "core:frostback",
+  "status": "local-proposal",
+  "unityRegistered": false,
+  "unityPlayModeTested": false,
+  "localProposal": {
+    "gameplay": "Gameplay.json",
+    "guide": "玩法.md",
+    "simulation": "Encounter.py",
+    "audio": "Audio/Cues.json",
+    "audition": "Preview/FrostbackMix.wav",
+    "audioGuide": "声效.md"
+  },
+  "sources": {
+    "geometryAndMotion": "Preview (6).html",
+    "sha256": "5417d0a868fec367d5fc00c33958e25147736ca760bceaad166241c4ad63138a",
+    "bindHierarchy": "Models/Frostback.glb",
+    "archive": "Frostback.zip",
+    "model": "Models/Frostback.blend",
+    "fbx": "Models/Frostback.fbx",
+    "bindPose": "Models/Frostback_Rig.glb",
+    "vox": "Models/Frostback.vox",
+    "parts": "Edit/Frostback_Parts.vox",
+    "palette": "Edit/Palette.csv",
+    "colors": "Edit/Frostback.gpl",
+    "turntable": "Preview/Bind.mp4",
+    "referenceVideo": "Preview/Frostback.mp4",
+    "timeline": "Preview/Frostback_Actions.blend"
+  },
+  "assetGeometry": {
+    "cellMeters": 0.05,
+    "axes": "Blender +Z up, -Y forward",
+    "minCellInclusive": [
+      -34,
+      -25,
+      0
+    ],
+    "bindSizeCells": [
+      68,
+      40,
+      55
+    ],
+    "bindSizeMeters": [
+      3.4,
+      2.0,
+      2.75
+    ],
+    "voxels": 53706,
+    "parts": 23,
+    "splitVertices": 4009,
+    "triangles": 2172,
+    "bones": 24,
+    "root": "Root",
+    "singleInfluence": true,
+    "materialCount": 1,
+    "attribute": "CreatureColor",
+    "paletteSRGB": [
+      "#F5FAF8",
+      "#D6ECF4",
+      "#A9CADA",
+      "#86ABC9",
+      "#B1F7FF",
+      "#69D0F2",
+      "#438ED1",
+      "#315995",
+      "#556F9F",
+      "#374C79",
+      "#222E51",
+      "#11172E",
+      "#8594AA",
+      "#AEBBCD",
+      "#803954",
+      "#FF9C24",
+      "#FFE257",
+      "#FFF5CF"
+    ]
+  },
+  "bindPoseAxes": "Pivots and contact data in Blender meters (+Z up, -Y forward). GLB: +Y up, +Z forward.",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "layer": null,
+      "pivotMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "voxels": 0,
+      "triangles": 0
+    },
+    {
+      "name": "Body",
+      "parent": "Root",
+      "layer": "躯干与背部",
+      "pivotMeters": [
+        0.0,
+        0.0,
+        0.75
+      ],
+      "voxels": 240,
+      "triangles": 20
+    },
+    {
+      "name": "Torso",
+      "parent": "Body",
+      "layer": "躯干与背部",
+      "pivotMeters": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "voxels": 2856,
+      "triangles": 20
+    },
+    {
+      "name": "Chest",
+      "parent": "Torso",
+      "layer": "躯干与背部",
+      "pivotMeters": [
+        0.0,
+        0.0,
+        1.2
+      ],
+      "voxels": 19098,
+      "triangles": 188
+    },
+    {
+      "name": "LeftUpper",
+      "parent": "Body",
+      "layer": "左腿与脚掌",
+      "pivotMeters": [
+        -0.275,
+        0.0,
+        0.75
+      ],
+      "voxels": 638,
+      "triangles": 20
+    },
+    {
+      "name": "LeftLower",
+      "parent": "LeftUpper",
+      "layer": "左腿与脚掌",
+      "pivotMeters": [
+        -0.275,
+        -0.06,
+        0.45
+      ],
+      "voxels": 348,
+      "triangles": 46
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLower",
+      "layer": "左腿与脚掌",
+      "pivotMeters": [
+        -0.275,
+        0.0,
+        0.2
+      ],
+      "voxels": 440,
+      "triangles": 54
+    },
+    {
+      "name": "RightUpper",
+      "parent": "Body",
+      "layer": "右腿与脚掌",
+      "pivotMeters": [
+        0.275,
+        0.0,
+        0.75
+      ],
+      "voxels": 638,
+      "triangles": 20
+    },
+    {
+      "name": "RightLower",
+      "parent": "RightUpper",
+      "layer": "右腿与脚掌",
+      "pivotMeters": [
+        0.275,
+        -0.06,
+        0.45
+      ],
+      "voxels": 348,
+      "triangles": 46
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLower",
+      "layer": "右腿与脚掌",
+      "pivotMeters": [
+        0.275,
+        0.0,
+        0.2
+      ],
+      "voxels": 440,
+      "triangles": 54
+    },
+    {
+      "name": "LeftArm",
+      "parent": "Chest",
+      "layer": "左臂与手掌",
+      "pivotMeters": [
+        -1.0,
+        0.0,
+        2.0
+      ],
+      "voxels": 5306,
+      "triangles": 178
+    },
+    {
+      "name": "LeftForearm",
+      "parent": "LeftArm",
+      "layer": "左臂与手掌",
+      "pivotMeters": [
+        -1.2,
+        0.0,
+        1.25
+      ],
+      "voxels": 3416,
+      "triangles": 130
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForearm",
+      "layer": "左臂与手掌",
+      "pivotMeters": [
+        -1.2,
+        0.0,
+        0.55
+      ],
+      "voxels": 1919,
+      "triangles": 126
+    },
+    {
+      "name": "RightArm",
+      "parent": "Chest",
+      "layer": "右臂与手掌",
+      "pivotMeters": [
+        1.0,
+        0.0,
+        2.0
+      ],
+      "voxels": 5306,
+      "triangles": 192
+    },
+    {
+      "name": "RightForearm",
+      "parent": "RightArm",
+      "layer": "右臂与手掌",
+      "pivotMeters": [
+        1.2,
+        0.0,
+        1.25
+      ],
+      "voxels": 3416,
+      "triangles": 124
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForearm",
+      "layer": "右臂与手掌",
+      "pivotMeters": [
+        1.2,
+        0.0,
+        0.55
+      ],
+      "voxels": 1919,
+      "triangles": 126
+    },
+    {
+      "name": "Head",
+      "parent": "Chest",
+      "layer": "头部与下颌",
+      "pivotMeters": [
+        0.0,
+        -0.4,
+        1.9
+      ],
+      "voxels": 6656,
+      "triangles": 472
+    },
+    {
+      "name": "Jaw",
+      "parent": "Head",
+      "layer": "头部与下颌",
+      "pivotMeters": [
+        0.0,
+        -0.9,
+        1.65
+      ],
+      "voxels": 422,
+      "triangles": 132
+    },
+    {
+      "name": "LeftEye",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        -0.2,
+        -1.05,
+        1.9
+      ],
+      "voxels": 14,
+      "triangles": 38
+    },
+    {
+      "name": "LeftBrow",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        -0.1,
+        -1.05,
+        2.0
+      ],
+      "voxels": 24,
+      "triangles": 36
+    },
+    {
+      "name": "LeftEar",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        -0.45,
+        -0.8,
+        1.95
+      ],
+      "voxels": 112,
+      "triangles": 38
+    },
+    {
+      "name": "RightEye",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        0.2,
+        -1.05,
+        1.9
+      ],
+      "voxels": 14,
+      "triangles": 38
+    },
+    {
+      "name": "RightBrow",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        0.1,
+        -1.05,
+        2.0
+      ],
+      "voxels": 24,
+      "triangles": 36
+    },
+    {
+      "name": "RightEar",
+      "parent": "Head",
+      "layer": "眼眉与耳朵",
+      "pivotMeters": [
+        0.45,
+        -0.8,
+        1.95
+      ],
+      "voxels": 112,
+      "triangles": 38
+    }
+  ],
+  "motion": {
+    "fps": 24,
+    "walkStrideMeters": 0.96,
+    "runStrideMeters": 1.53,
+    "supportFractionSuggested": 0.56,
+    "stepLiftSuggested": 0.18,
+    "blendSecondsSuggested": 0.12,
+    "rootMotion": false,
+    "feet": {
+      "Left": {
+        "soleCenterM": [
+          -0.3,
+          -0.075,
+          -0.0
+        ],
+        "radiiM": [
+          0.25,
+          0.275
+        ],
+        "lengthsM": [
+          0.3059411708155671,
+          0.2570992026436488
+        ],
+        "gaits": {
+          "Walk": {
+            "contactFrame": 1,
+            "contactPhase": 0.0,
+            "stanceIntervals": 18,
+            "maxGroundErrorM": 1.6447156485355224e-07,
+            "plantedDriftM": 2.938508972816223e-07
+          },
+          "Run": {
+            "contactFrame": 1,
+            "contactPhase": 0.0,
+            "stanceIntervals": 9,
+            "maxGroundErrorM": 1.1920928636277074e-07,
+            "plantedDriftM": 3.250044766089921e-07
+          }
+        }
+      },
+      "Right": {
+        "soleCenterM": [
+          0.3,
+          -0.075,
+          -0.0
+        ],
+        "radiiM": [
+          0.25,
+          0.275
+        ],
+        "lengthsM": [
+          0.3059411708155671,
+          0.2570992026436488
+        ],
+        "gaits": {
+          "Walk": {
+            "contactFrame": 17,
+            "contactPhase": 0.5,
+            "stanceIntervals": 18,
+            "maxGroundErrorM": 1.0766089468816605e-07,
+            "plantedDriftM": 3.3162534224251417e-07
+          },
+          "Run": {
+            "contactFrame": 12,
+            "contactPhase": 0.5,
+            "stanceIntervals": 9,
+            "maxGroundErrorM": 7.841735829849929e-08,
+            "plantedDriftM": 2.7806581853750956e-07
+          }
+        }
+      }
+    },
+    "contactPoses": {
+      "Attack": {
+        "frame": 13,
+        "hands": {
+          "LeftHand": {
+            "floorM": 0.0,
+            "frontReachM": 1.8999,
+            "wristXYZM": [
+              -0.8175,
+              -1.4125,
+              0.45
+            ]
+          },
+          "RightHand": {
+            "floorM": 0.0,
+            "frontReachM": 1.8999,
+            "wristXYZM": [
+              0.8175,
+              -1.4125,
+              0.45
+            ]
+          }
+        }
+      },
+      "Scratch": {
+        "frame": 13,
+        "hands": {
+          "LeftHand": {
+            "floorM": 0.09907,
+            "frontReachM": -0.0007,
+            "wristXYZM": [
+              -1.68094,
+              0.48891,
+              0.58704
+            ]
+          },
+          "RightHand": {
+            "floorM": 1.197099,
+            "frontReachM": 2.6636,
+            "wristXYZM": [
+              0.36549,
+              -1.98959,
+              1.77456
+            ]
+          }
+        }
+      },
+      "Pounce": {
+        "frame": 23,
+        "hands": {
+          "LeftHand": {
+            "floorM": 1e-06,
+            "frontReachM": 1.8039,
+            "wristXYZM": [
+              -1.0,
+              -1.325,
+              0.45
+            ]
+          },
+          "RightHand": {
+            "floorM": 1e-06,
+            "frontReachM": 1.8039,
+            "wristXYZM": [
+              1.0,
+              -1.325,
+              0.45
+            ]
+          }
+        }
+      }
+    },
+    "actions": [
+      {
+        "name": "Idle",
+        "take": "Rig|Idle",
+        "motionId": 0,
+        "title": "待机 · 呼吸眨眼",
+        "duration": 3.0,
+        "blender": [
+          1,
+          73
+        ],
+        "fbxRelative": [
+          0,
+          72
+        ],
+        "loopSuggested": true,
+        "glb": "Animations/Idle.glb",
+        "video": "Animations/Idle.mp4",
+        "glbFrames": 73,
+        "videoFrames": 72,
+        "sourceVideoStartFrame": 0
+      },
+      {
+        "name": "Walk",
+        "take": "Rig|Walk",
+        "motionId": 1,
+        "title": "重步行走",
+        "duration": 1.333333,
+        "blender": [
+          1,
+          33
+        ],
+        "fbxRelative": [
+          0,
+          32
+        ],
+        "loopSuggested": true,
+        "glb": "Animations/Walk.glb",
+        "video": "Animations/Walk.mp4",
+        "glbFrames": 33,
+        "videoFrames": 32,
+        "sourceVideoStartFrame": 72
+      },
+      {
+        "name": "Run",
+        "take": "Rig|Run",
+        "motionId": 2,
+        "title": "俯身奔跑",
+        "duration": 0.916667,
+        "blender": [
+          1,
+          23
+        ],
+        "fbxRelative": [
+          0,
+          22
+        ],
+        "loopSuggested": true,
+        "glb": "Animations/Run.glb",
+        "video": "Animations/Run.mp4",
+        "glbFrames": 23,
+        "videoFrames": 22,
+        "sourceVideoStartFrame": 136
+      },
+      {
+        "name": "Alert",
+        "take": "Rig|Alert",
+        "motionId": 15,
+        "title": "仰头咆哮",
+        "duration": 2.166667,
+        "blender": [
+          1,
+          53
+        ],
+        "fbxRelative": [
+          0,
+          52
+        ],
+        "loopSuggested": false,
+        "glb": "Animations/Alert.glb",
+        "video": "Animations/Alert.mp4",
+        "glbFrames": 53,
+        "videoFrames": 52,
+        "sourceVideoStartFrame": 202
+      },
+      {
+        "name": "Attack",
+        "take": "Rig|Attack",
+        "motionId": 14,
+        "title": "双拳砸地",
+        "duration": 1.5,
+        "blender": [
+          1,
+          37
+        ],
+        "fbxRelative": [
+          0,
+          36
+        ],
+        "loopSuggested": false,
+        "glb": "Animations/Attack.glb",
+        "video": "Animations/Attack.mp4",
+        "glbFrames": 37,
+        "videoFrames": 36,
+        "sourceVideoStartFrame": 254,
+        "contactFrame": 13,
+        "contactSeconds": 0.5
+      },
+      {
+        "name": "Scratch",
+        "take": "Rig|Scratch",
+        "motionId": 10,
+        "title": "反手横扫",
+        "duration": 1.333333,
+        "blender": [
+          1,
+          33
+        ],
+        "fbxRelative": [
+          0,
+          32
+        ],
+        "loopSuggested": false,
+        "glb": "Animations/Scratch.glb",
+        "video": "Animations/Scratch.mp4",
+        "glbFrames": 33,
+        "videoFrames": 32,
+        "sourceVideoStartFrame": 362,
+        "contactFrame": 13,
+        "contactSeconds": 0.5
+      },
+      {
+        "name": "Pounce",
+        "take": "Rig|Pounce",
+        "motionId": 20,
+        "title": "跃起扑击",
+        "duration": 1.75,
+        "blender": [
+          1,
+          43
+        ],
+        "fbxRelative": [
+          0,
+          42
+        ],
+        "loopSuggested": false,
+        "glb": "Animations/Pounce.glb",
+        "video": "Animations/Pounce.mp4",
+        "glbFrames": 43,
+        "videoFrames": 42,
+        "sourceVideoStartFrame": 394,
+        "contactFrame": 23,
+        "contactSeconds": 0.916667
+      },
+      {
+        "name": "Hurt",
+        "take": "Rig|Hurt",
+        "motionId": 4,
+        "title": "受击后仰",
+        "duration": 0.583333,
+        "blender": [
+          1,
+          15
+        ],
+        "fbxRelative": [
+          0,
+          14
+        ],
+        "loopSuggested": false,
+        "glb": "Animations/Hurt.glb",
+        "video": "Animations/Hurt.mp4",
+        "glbFrames": 15,
+        "videoFrames": 14,
+        "sourceVideoStartFrame": 436
+      },
+      {
+        "name": "Feed",
+        "take": "Rig|Feed",
+        "motionId": 3,
+        "title": "捧食咀嚼",
+        "duration": 2.5,
+        "blender": [
+          1,
+          61
+        ],
+        "fbxRelative": [
+          0,
+          60
+        ],
+        "loopSuggested": true,
+        "glb": "Animations/Feed.glb",
+        "video": "Animations/Feed.mp4",
+        "glbFrames": 61,
+        "videoFrames": 60,
+        "sourceVideoStartFrame": 450
+      },
+      {
+        "name": "Nap",
+        "take": "Rig|Nap",
+        "motionId": 17,
+        "title": "伏地小憩",
+        "duration": 3.0,
+        "blender": [
+          1,
+          73
+        ],
+        "fbxRelative": [
+          0,
+          72
+        ],
+        "loopSuggested": true,
+        "glb": "Animations/Nap.glb",
+        "video": "Animations/Nap.mp4",
+        "glbFrames": 73,
+        "videoFrames": 72,
+        "sourceVideoStartFrame": 510
+      }
+    ]
+  },
+  "blenderPreviewTimeline": [
+    [
+      "Idle",
+      1,
+      73
+    ],
+    [
+      "Walk",
+      74,
+      106
+    ],
+    [
+      "Walk",
+      107,
+      139
+    ],
+    [
+      "Run",
+      140,
+      162
+    ],
+    [
+      "Run",
+      163,
+      185
+    ],
+    [
+      "Run",
+      186,
+      208
+    ],
+    [
+      "Alert",
+      209,
+      261
+    ],
+    [
+      "Attack",
+      262,
+      298
+    ],
+    [
+      "Attack",
+      299,
+      335
+    ],
+    [
+      "Scratch",
+      336,
+      368
+    ],
+    [
+      "Pounce",
+      369,
+      411
+    ],
+    [
+      "Hurt",
+      412,
+      426
+    ],
+    [
+      "Feed",
+      427,
+      487
+    ],
+    [
+      "Nap",
+      488,
+      560
+    ]
+  ]
+}

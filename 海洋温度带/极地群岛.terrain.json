@@ -1,0 +1,7 @@
+{
+  "title": "极地群岛",
+  "image": "极地群岛.png",
+  "description": "俯瞰雪岭、岛链和外海逐步破碎的冰缘。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=sky&sea=polar"
+}

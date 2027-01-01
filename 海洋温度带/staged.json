@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "海洋温度带",
+      "kind": "地形修改",
+      "category": "世界",
+      "profile": "terrain",
+      "mode": "series",
+      "summary": "同一段浅礁，五种海岸。潜入热带的珊瑚花园，点看高枝、海扇、层盘和矮丘的大小。切换海域，还能看到弯沙嘴、林岬、玄武岩柱和冰舌。",
+      "files": [
+        "海洋.terrain.json",
+        "暖温海洋.terrain.json",
+        "温带海洋.terrain.json",
+        "寒带海洋.terrain.json",
+        "极地海洋.terrain.json",
+        "浅滩珊瑚.terrain.json",
+        "珊瑚花园.terrain.json",
+        "浅滩俯看.terrain.json",
+        "暖海草床.terrain.json",
+        "温带海带.terrain.json",
+        "冷水鱼群.terrain.json",
+        "冰下水道.terrain.json",
+        "外礁深坡.terrain.json",
+        "极地群岛.terrain.json",
+        "原海面.terrain.json",
+        "内湾俯看.terrain.json",
+        "热带群岛.terrain.json",
+        "实景对照.html",
+        "接入说明.md",
+        "热带海洋.png",
+        "暖温海洋.png",
+        "温带海洋.png",
+        "寒带海洋.png",
+        "极地海洋.png",
+        "浅滩珊瑚.png",
+        "珊瑚花园.png",
+        "浅滩俯看.png",
+        "暖海草床.png",
+        "温带海带.png",
+        "冷水鱼群.png",
+        "冰下水道.png",
+        "外礁深坡.png",
+        "极地群岛.png",
+        "原海面.png",
+        "内湾俯看.png",
+        "热带群岛.png"
+      ],
+      "variants": [
+        {
+          "id": "tropical",
+          "title": "热带海洋",
+          "detail": "从珊瑚浅滩望向海拱。沿拱下的水路穿过山脊，能到达岛的背面。",
+          "file": "海洋.terrain.json"
+        },
+        {
+          "id": "warm",
+          "title": "暖温海洋",
+          "detail": "弯沙嘴围出一汪浅水。沿沙脊的外缘下潜，能看到成片的鳗草床。",
+          "file": "暖温海洋.terrain.json"
+        },
+        {
+          "id": "temperate",
+          "title": "温带海洋",
+          "detail": "针叶林沿板岩岬角伸向海湾，近岸礁石高低错落，水下是海带和沙槽。",
+          "file": "温带海洋.terrain.json"
+        },
+        {
+          "id": "cold",
+          "title": "寒带海洋",
+          "detail": "玄武岩残柱在岬角外高低错落。贴近水面可以望见从岩脚通往外海的水道。",
+          "file": "寒带海洋.terrain.json"
+        },
+        {
+          "id": "polar",
+          "title": "极地海洋",
+          "detail": "有裂隙的冰舌从雪坡伸向海湾，两侧露出花岗岩，水面浮冰之间留着水路。",
+          "file": "极地海洋.terrain.json"
+        },
+        {
+          "id": "reef",
+          "title": "浅滩珊瑚",
+          "detail": "沿沙槽下潜，右键或长按可区分枝状、扇形、盘状和团块珊瑚。",
+          "file": "浅滩珊瑚.terrain.json"
+        },
+        {
+          "id": "garden",
+          "title": "珊瑚花园",
+          "detail": "左前方的紫色层盘向内卷起，橙色耳片上方能看到镂空的海扇。34 款珊瑚按款式合批绘制，密集区实测和正式接入的容量估算见《接入说明》。",
+          "file": "珊瑚花园.terrain.json"
+        },
+        {
+          "id": "lagoon",
+          "title": "浅滩俯看",
+          "detail": "隔着水面看浅滩。高枝与矮丛围着沙槽成片生长，宽盘伸向开阔处。",
+          "file": "浅滩俯看.terrain.json"
+        },
+        {
+          "id": "grass",
+          "title": "暖海草床",
+          "detail": "同水深观察鳗草和水草丛，原有模型按 10 厘米生成。",
+          "file": "暖海草床.terrain.json"
+        },
+        {
+          "id": "kelp",
+          "title": "温带海带",
+          "detail": "海带扎根礁底，在浅水中留下开口。",
+          "file": "温带海带.terrain.json"
+        },
+        {
+          "id": "shoal",
+          "title": "冷水鱼群",
+          "detail": "礁间水道中的北极红点鲑。静态展示，保留生物 5 厘米原格。",
+          "file": "冷水鱼群.terrain.json"
+        },
+        {
+          "id": "underice",
+          "title": "冰下水道",
+          "detail": "从水下看浮冰底面、冰隙透光和红点鲑。",
+          "file": "冰下水道.terrain.json"
+        },
+        {
+          "id": "outer",
+          "title": "外礁深坡",
+          "detail": "在湾外的深水坡近看礁脊间的沙槽和珊瑚。",
+          "file": "外礁深坡.terrain.json"
+        },
+        {
+          "id": "isles",
+          "title": "极地群岛",
+          "detail": "俯瞰雪岭、岛链和外海逐步破碎的冰缘。",
+          "file": "极地群岛.terrain.json"
+        },
+        {
+          "id": "base",
+          "title": "原海面",
+          "detail": "热带海洋同一中心和机位，切换「原地形」前后对照。",
+          "file": "原海面.terrain.json"
+        },
+        {
+          "id": "cove",
+          "title": "内湾俯看",
+          "detail": "看两道浅礁之间的沙底，右键查看局部水深。",
+          "file": "内湾俯看.terrain.json"
+        },
+        {
+          "id": "shelf",
+          "title": "热带群岛",
+          "detail": "俯瞰岛礁间的浅海、水道和通往外海的深坡。",
+          "file": "热带群岛.terrain.json"
+        }
+      ],
+      "evidence": {
+        "design": [
+          "接入说明.md"
+        ],
+        "preview": [
+          "热带海洋.png",
+          "暖温海洋.png",
+          "温带海洋.png",
+          "寒带海洋.png",
+          "极地海洋.png",
+          "浅滩珊瑚.png",
+          "珊瑚花园.png",
+          "浅滩俯看.png",
+          "暖海草床.png",
+          "温带海带.png",
+          "冷水鱼群.png",
+          "冰下水道.png",
+          "外礁深坡.png",
+          "极地群岛.png",
+          "内湾俯看.png",
+          "热带群岛.png"
+        ],
+        "contrast": [
+          "原海面.png",
+          "热带海洋.png"
+        ],
+        "impact": [
+          "接入说明.md"
+        ],
+        "acceptance": [
+          "接入说明.md"
+        ]
+      },
+      "cover": "热带海洋.png"
+    }
+  ]
+}

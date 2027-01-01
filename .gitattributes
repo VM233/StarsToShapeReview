@@ -1,0 +1,13 @@
+* -text
+*.md text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.cs text eol=lf
+.gallery/** -text -delta
+.gallery/*.json text eol=lf
+*.mp4 -delta
+*.webm -delta
+*.png -delta
+*.jpg -delta

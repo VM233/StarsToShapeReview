@@ -1,0 +1,7 @@
+{
+  "title": "暖海草床",
+  "image": "暖海草床.png",
+  "description": "同水深观察鳗草和水草丛，原有模型按 10 厘米生成。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=warm"
+}

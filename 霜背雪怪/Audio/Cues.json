@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "sampleRate": 48000,
+  "channels": 1,
+  "bits": 16,
+  "frameBase": 1,
+  "fps": 24,
+  "unit": "meters",
+  "status": "proposal",
+  "audio": {
+    "Roar": {
+      "file": "Audio/Roar.wav",
+      "label": "领地警告",
+      "origin": "Head",
+      "trigger": "本轮警告进入张口阶段，仅播放一次",
+      "maxDistanceM": 24,
+      "samples": 75072
+    },
+    "Growl": {
+      "file": "Audio/Growl.wav",
+      "label": "压喉蓄力",
+      "origin": "Chest",
+      "trigger": "锁定扑击位置，取消时立即收声",
+      "maxDistanceM": 16,
+      "samples": 42864
+    },
+    "Snort": {
+      "file": "Audio/Snort.wav",
+      "label": "鼻息短喷",
+      "origin": "Head",
+      "trigger": "警告前压身、反手横扫起势",
+      "maxDistanceM": 12,
+      "samples": 20263
+    },
+    "Heave": {
+      "file": "Audio/Heave.wav",
+      "label": "抬臂发力",
+      "origin": "Chest",
+      "trigger": "举拳时一次",
+      "maxDistanceM": 14,
+      "samples": 26928
+    },
+    "Sweep": {
+      "file": "Audio/Sweep.wav",
+      "label": "手臂破风",
+      "origin": "RightHand",
+      "trigger": "仅反手横扫挥出时播放，无需命中",
+      "maxDistanceM": 9,
+      "samples": 16752
+    },
+    "Slam": {
+      "file": "Audio/Slam.wav",
+      "contact": "Slam",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "双拳砸地",
+      "origin": "Ground",
+      "trigger": "双拳实际触地一次，压雪声按两个接触点合并，未触地不播",
+      "maxDistanceM": 22,
+      "samples": 24312,
+      "components": [
+        "雪地重物落地",
+        "StepSnow1 压雪",
+        "StepSnow3 压雪"
+      ]
+    },
+    "Spring": {
+      "file": "Audio/Spring.wav",
+      "contact": "Step",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "后脚蹬雪",
+      "origin": "Ground",
+      "trigger": "起跳支撑解除时一次",
+      "maxDistanceM": 12,
+      "samples": 20415,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "Land": {
+      "file": "Audio/Land.wav",
+      "contact": "Land",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "扑击落地",
+      "origin": "Ground",
+      "trigger": "实际落地一次，替代同拍双脚步和双拳声",
+      "maxDistanceM": 22,
+      "samples": 32208,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "Hit": {
+      "file": "Audio/Hit.wav",
+      "label": "击中身体",
+      "origin": "Contact",
+      "trigger": "实际扣血时取代通用肉身受击层，按受击者去重",
+      "maxDistanceM": 12,
+      "samples": 14496
+    },
+    "Hurt": {
+      "file": "Audio/Hurt.wav",
+      "label": "受击短吼",
+      "origin": "Head",
+      "trigger": "雪怪实际受伤且存活，单次反应",
+      "maxDistanceM": 15,
+      "samples": 21840
+    },
+    "WalkL": {
+      "file": "Audio/WalkL.wav",
+      "contact": "Step",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "重步踩雪 · 左",
+      "origin": "LeftFoot",
+      "trigger": "雪地行走左脚着地",
+      "maxDistanceM": 8,
+      "samples": 21024,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "WalkR": {
+      "file": "Audio/WalkR.wav",
+      "contact": "Step",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "重步踩雪 · 右",
+      "origin": "RightFoot",
+      "trigger": "雪地行走右脚着地",
+      "maxDistanceM": 8,
+      "samples": 21024,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "RunL": {
+      "file": "Audio/RunL.wav",
+      "contact": "Step",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "奔跑踩雪 · 左",
+      "origin": "LeftFoot",
+      "trigger": "雪地奔跑左脚着地",
+      "maxDistanceM": 10,
+      "samples": 17232,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "RunR": {
+      "file": "Audio/RunR.wav",
+      "contact": "Step",
+      "material": "Snow",
+      "size": "Giant",
+      "label": "奔跑踩雪 · 右",
+      "origin": "RightFoot",
+      "trigger": "雪地奔跑右脚着地",
+      "maxDistanceM": 10,
+      "samples": 17232,
+      "components": [
+        "低频冲击",
+        "压雪采样",
+        "雪粒噪声"
+      ]
+    },
+    "Breath": {
+      "file": "Audio/Breath.wav",
+      "label": "站立换气",
+      "origin": "Head",
+      "trigger": "驻足呼吸，离开待机停止",
+      "maxDistanceM": 6,
+      "samples": 57776
+    },
+    "Chew": {
+      "file": "Audio/Chew.wav",
+      "label": "咬雪吞咽",
+      "origin": "Jaw",
+      "trigger": "实际捧到松雪后咬下，受惊停止",
+      "maxDistanceM": 6,
+      "samples": 51984
+    },
+    "Snore": {
+      "file": "Audio/Snore.wav",
+      "label": "伏地鼾声",
+      "origin": "Head",
+      "trigger": "睡着后按呼吸周期，醒来停止",
+      "maxDistanceM": 11,
+      "samples": 116928
+    }
+  },
+  "preview": {
+    "Idle": [
+      {
+        "cue": "Breath",
+        "frame": 4,
+        "sample": 6000,
+        "gainDB": -11,
+        "playbackRate": 1
+      },
+      {
+        "cue": "Breath",
+        "frame": 41,
+        "sample": 80000,
+        "gainDB": -14,
+        "playbackRate": 1.12
+      }
+    ],
+    "Walk": [
+      {
+        "cue": "WalkL",
+        "frame": 1,
+        "sample": 0,
+        "gainDB": -6,
+        "playbackRate": 1
+      },
+      {
+        "cue": "WalkR",
+        "frame": 17,
+        "sample": 32000,
+        "gainDB": -6,
+        "playbackRate": 1
+      }
+    ],
+    "Run": [
+      {
+        "cue": "RunL",
+        "frame": 1,
+        "sample": 0,
+        "gainDB": -3,
+        "playbackRate": 1
+      },
+      {
+        "cue": "RunR",
+        "frame": 12,
+        "sample": 22000,
+        "gainDB": -2,
+        "playbackRate": 1
+      }
+    ],
+    "Alert": [
+      {
+        "cue": "Snort",
+        "frame": 1,
+        "sample": 0,
+        "gainDB": -8,
+        "playbackRate": 1
+      },
+      {
+        "cue": "Roar",
+        "frame": 12,
+        "sample": 22000,
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Attack": [
+      {
+        "cue": "Heave",
+        "frame": 5,
+        "sample": 8000,
+        "gainDB": -6,
+        "playbackRate": 1
+      },
+      {
+        "cue": "Slam",
+        "frame": 13,
+        "sample": 24000,
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Scratch": [
+      {
+        "cue": "Snort",
+        "frame": 2,
+        "sample": 2000,
+        "gainDB": -5,
+        "playbackRate": 1.14
+      },
+      {
+        "cue": "Sweep",
+        "frame": 11,
+        "sample": 20000,
+        "gainDB": -2,
+        "playbackRate": 0.96
+      }
+    ],
+    "Pounce": [
+      {
+        "cue": "Growl",
+        "frame": 2,
+        "sample": 2000,
+        "gainDB": -4,
+        "playbackRate": 1.13
+      },
+      {
+        "cue": "Spring",
+        "frame": 13,
+        "sample": 24000,
+        "gainDB": -3,
+        "playbackRate": 1
+      },
+      {
+        "cue": "Land",
+        "frame": 23,
+        "sample": 44000,
+        "gainDB": 0,
+        "playbackRate": 1
+      }
+    ],
+    "Hurt": [
+      {
+        "cue": "Hurt",
+        "frame": 1,
+        "sample": 0,
+        "gainDB": -3,
+        "playbackRate": 1
+      }
+    ],
+    "Feed": [
+      {
+        "cue": "Chew",
+        "frame": 23,
+        "sample": 44000,
+        "gainDB": -5,
+        "playbackRate": 1
+      }
+    ],
+    "Nap": [
+      {
+        "cue": "Snore",
+        "frame": 3,
+        "sample": 4000,
+        "gainDB": -12,
+        "playbackRate": 1
+      }
+    ]
+  },
+  "onDamage": {
+    "cue": "Hit",
+    "gainDB": -1.5,
+    "requires": "healthLost > 0",
+    "oncePer": [
+      "attackId",
+      "victimId"
+    ],
+    "replace": "genericFleshImpact"
+  },
+  "reel": {
+    "audio": "Preview/FrostbackMix.wav",
+    "includesHitExample": "Scratch",
+    "startSamples": {
+      "Idle": 0,
+      "Walk": 144000,
+      "Run": 208000,
+      "Alert": 252000,
+      "Attack": 356000,
+      "Scratch": 428000,
+      "Pounce": 492000,
+      "Hurt": 576000,
+      "Feed": 604000,
+      "Nap": 724000
+    }
+  },
+  "showcase": {
+    "video": "Preview/Frostback.mp4",
+    "fromFrameZero": true,
+    "walkCycles": 2,
+    "runCycles": 3,
+    "halfSpeedAttackStart": 290,
+    "silentTurntableStart": 582,
+    "halfSpeedAttackEvents": [
+      {
+        "cue": "Heave",
+        "relativeSample": 16000,
+        "playbackRate": 1,
+        "gainDB": -6
+      },
+      {
+        "cue": "Slam",
+        "relativeSample": 48000,
+        "playbackRate": 1,
+        "gainDB": 0
+      }
+    ]
+  }
+}

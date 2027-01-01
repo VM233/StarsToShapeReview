@@ -1,0 +1,7 @@
+{
+  "title": "冰下水道",
+  "image": "冰下水道.png",
+  "description": "从水下看浮冰底面、冰隙透光和红点鲑。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=channel&sea=polar"
+}

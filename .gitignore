@@ -1,0 +1,30 @@
+# Local drafts, imported working materials and the recycle bin stay private.
+.*
+!/.gitignore
+!/.gitattributes
+!/.gallery/
+!/.project/
+工作素材/
+工作素材 · */
+__pycache__/
+node_modules/
+*.pyc
+*.blend[0-9]*
+*.sqlite*
+*.db*
+*.log
+*.tmp
+*.bak
+*.key
+*.pem
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.pdb
+*.pid
+*.lnk
+*.url
+Thumbs.db
+desktop.ini

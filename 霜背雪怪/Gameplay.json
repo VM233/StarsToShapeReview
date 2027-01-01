@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "status": "local-proposal",
+  "species": "core:frostback",
+  "nameKey": "creature_frostback",
+  "family": "animal",
+  "disposition": "territorial",
+  "localization": {
+    "ui.creature_frostback": {
+      "zh-CN": "霜背雪怪",
+      "en": "Frostback Yeti",
+      "ja": "霜背の雪男"
+    },
+    "frostback_spawn_egg.name": {
+      "zh-CN": "霜背雪怪刷怪蛋",
+      "en": "Frostback Yeti Spawn Egg",
+      "ja": "霜背の雪男のスポーンエッグ"
+    },
+    "ui.sound_frostback_slam": {
+      "zh-CN": "雪怪砸地",
+      "en": "Yeti slams the ground",
+      "ja": "雪男の地面叩き"
+    },
+    "ui.sound_frostback_sweep": {
+      "zh-CN": "雪怪横扫",
+      "en": "Yeti swings",
+      "ja": "雪男の薙ぎ払い"
+    },
+    "ui.sound_frostback_leap": {
+      "zh-CN": "雪怪起跳",
+      "en": "Yeti leaps",
+      "ja": "雪男の跳躍"
+    },
+    "ui.sound_frostback_land": {
+      "zh-CN": "雪怪落地",
+      "en": "Yeti lands",
+      "ja": "雪男の着地"
+    },
+    "ui.sound_frostback_roar": {
+      "zh-CN": "雪怪吼叫",
+      "en": "Yeti roars",
+      "ja": "雪男の咆哮"
+    },
+    "ui.sound_frostback_growl": {
+      "zh-CN": "雪怪低吼",
+      "en": "Yeti growls",
+      "ja": "雪男の唸り声"
+    },
+    "ui.sound_frostback_snore": {
+      "zh-CN": "雪怪打鼾",
+      "en": "Yeti snores",
+      "ja": "雪男のいびき"
+    }
+  },
+  "habitat": {
+    "nativeSites": {
+      "primary": {"id": "den", "name": "卧兽谷"},
+      "rare": {"id": "relic", "name": "巨兽遗骸谷"}
+    },
+    "surface": "Snow",
+    "temperature": "below_local_snow_limit",
+    "herdMinimum": 1,
+    "herdMaximum": 1,
+    "spawnWeight": 1,
+    "homeRangeM": 8,
+    "otherHomeSeparationM": 24,
+    "clearRestM": [
+      3.8,
+      2.9
+    ],
+    "clearAlertM": [
+      5.3,
+      2.9
+    ],
+    "clearRunM": [
+      4,
+      2.9
+    ],
+    "walkMps": 0.72,
+    "chaseMps": 2.5,
+    "alertDepthM": [
+      1.2,
+      1.7
+    ],
+    "daily": {
+      "feedPeriodS": 2.5,
+      "restS": [
+        6,
+        15
+      ],
+      "feedReachM": 1.45
+    }
+  },
+  "perception": {
+    "sightM": 10,
+    "halfAngleDeg": 70,
+    "footstepM": 12,
+    "sneakM": 3,
+    "turnS": 0.4,
+    "warningS": 2.2,
+    "engageM": 6,
+    "relaxM": 8,
+    "pursueM": 14,
+    "leashM": 16,
+    "outOfSightS": 2,
+    "memoryS": 12
+  },
+  "combat": {
+    "hp": 36,
+    "armor": 0,
+    "hurtS": 0.6,
+    "aim": "fixed_ground_point",
+    "targets": "survival",
+    "moves": {
+      "Attack": {
+        "label": "双拳砸地",
+        "maxStartM": 2.15,
+        "contactS": 0.5,
+        "recoveryS": 1,
+        "damage": 14,
+        "centersXZ": [
+          [
+            -0.75,
+            1.65
+          ],
+          [
+            0.75,
+            1.65
+          ]
+        ],
+        "radiusM": 0.65,
+        "heightM": [
+          0,
+          1.3
+        ],
+        "clearHeightM": 3.9,
+        "clearWidthM": 4.2,
+        "clearDepthM": [
+          1,
+          2.3
+        ]
+      },
+      "Scratch": {
+        "label": "反手横扫",
+        "maxStartM": 3.15,
+        "contactS": 0.5,
+        "recoveryS": 0.8,
+        "damage": 10,
+        "arcDeg": [
+          -55,
+          85
+        ],
+        "nearM": 1.15,
+        "farM": 2.66,
+        "heightM": [
+          1.15,
+          1.95
+        ],
+        "clearRightM": 3.1,
+        "clearLeftM": 2.4,
+        "clearHeightM": 2.9,
+        "clearDepthM": [
+          1.7,
+          2.7
+        ]
+      },
+      "Pounce": {
+        "label": "跃起扑击",
+        "maxStartM": 6,
+        "launchS": 0.5,
+        "contactS": 0.9,
+        "recoveryS": 0.9,
+        "cooldownS": 6,
+        "damage": 16,
+        "rootShortM": 1.6,
+        "radiusM": 1.2,
+        "heightM": [
+          0,
+          1.3
+        ],
+        "clearHeightM": 3.3,
+        "clearWidthM": 4,
+        "clearDepthM": [
+          0.7,
+          2.5
+        ]
+      }
+    }
+  },
+  "remains": {
+    "separateBones": false,
+    "rewards": [
+      {
+        "item": "raw_hide",
+        "parts": 1,
+        "methods": 5,
+        "chance": 10000,
+        "weight": 1,
+        "minimum": 2,
+        "maximum": 2,
+        "perVoxel": false
+      }
+    ]
+  },
+  "comparison": {
+    "player": {
+      "maxHealth": 100,
+      "bodyRadius": 0.49,
+      "bodyHeight": 1.8,
+      "crouchHeight": 1.55,
+      "walkMps": 4.5,
+      "sprintMps": 7,
+      "crouchMps": 1.35
+    },
+    "dagger": {
+      "dressingSeconds": 1,
+      "reachM": 1.05,
+      "recoveryS": 0.25
+    },
+    "pickup": {
+      "delayS": 0.5,
+      "flightS": 0.32,
+      "radiusM": 3,
+      "stackLimit": 64
+    },
+    "tan_leather": {
+      "raw_hide": 2,
+      "plant_fiber": 1,
+      "leather": 2
+    },
+    "make_leather_feet": {
+      "leather": 3
+    }
+  },
+  "soundCaptionKeys": {
+    "Roar": "ui.sound_frostback_roar",
+    "Growl": "ui.sound_frostback_growl",
+    "Snore": "ui.sound_frostback_snore",
+    "Slam": "ui.sound_frostback_slam",
+    "Scratch.Sweep": "ui.sound_frostback_sweep",
+    "Spring": "ui.sound_frostback_leap",
+    "Land": "ui.sound_frostback_land",
+    "WalkL": "ui.sound_animal_step",
+    "WalkR": "ui.sound_animal_step",
+    "RunL": "ui.sound_animal_step",
+    "RunR": "ui.sound_animal_step"
+  },
+  "registration": {
+    "eggItem": "frostback_spawn_egg",
+    "cues": "Audio/Cues.json",
+    "geometry": "Frostback.json",
+    "exercise": "Encounter.py",
+    "localOnly": true
+  }
+}

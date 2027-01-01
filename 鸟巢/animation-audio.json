@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "行为/Bird.poses.json",
+      "cues": [
+        {
+          "frame": 7,
+          "label": "收翼下拍",
+          "sound": "@CombatAudio/Wingbeat0.wav",
+          "gain": 0.48,
+          "rate": 1
+        },
+        {
+          "frame": 21,
+          "label": "落稳 · 枝巢",
+          "sound": "NestTwig1.wav",
+          "gain": 0.18,
+          "rate": 1
+        }
+      ],
+      "clip": "NestReturn"
+    },
+    {
+      "path": "归巢休息.mp4",
+      "cues": [
+        {
+          "frame": 8,
+          "label": "收翼下拍",
+          "sound": "@CombatAudio/Wingbeat0.wav",
+          "gain": 0.48,
+          "rate": 1
+        },
+        {
+          "frame": 26,
+          "label": "落稳 · 枝巢",
+          "sound": "NestTwig1.wav",
+          "gain": 0.18,
+          "rate": 1
+        }
+      ],
+      "fps": 30,
+      "frames": 270,
+      "recorded": false
+    },
+    {
+      "path": "单鸟休息.mp4",
+      "cues": [
+        {
+          "frame": 8,
+          "label": "收翼下拍",
+          "sound": "@CombatAudio/Wingbeat0.wav",
+          "gain": 0.48,
+          "rate": 1
+        },
+        {
+          "frame": 26,
+          "label": "落稳 · 枝巢",
+          "sound": "NestTwig1.wav",
+          "gain": 0.18,
+          "rate": 1
+        }
+      ],
+      "fps": 30,
+      "frames": 270,
+      "recorded": false
+    },
+    {
+      "path": "巢边声效试听.mp4",
+      "cues": [
+        {
+          "frame": 8,
+          "end": 12,
+          "label": "收翼下拍",
+          "source": "@CombatAudio/Wingbeat0.wav",
+          "gainDB": -6.375,
+          "rate": 1
+        },
+        {
+          "frame": 26,
+          "end": 29,
+          "label": "落稳 · 枝巢",
+          "source": "NestTwig1.wav",
+          "gainDB": -14.895,
+          "rate": 1
+        }
+      ],
+      "fps": 30,
+      "frames": 90,
+      "recorded": true
+    }
+  ]
+}

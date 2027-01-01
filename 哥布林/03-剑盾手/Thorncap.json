@@ -1,0 +1,378 @@
+{
+  "name": "Thorncap",
+  "zh": "剑盾手",
+  "heightCells": 42,
+  "heightMeters": 2.1,
+  "equipment": "木短剑和圆木盾",
+  "attack": "迈步突刺",
+  "walkStrideMeters": 1.12,
+  "runStrideMeters": 1.84,
+  "actions": [
+    {
+      "name": "Idle",
+      "take": "Rig|Idle",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "marker": "Blink",
+      "eventFrame": 39,
+      "label": "待机",
+      "file": "动作/Thorncap_Idle.glb"
+    },
+    {
+      "name": "Walk",
+      "take": "Rig|Walk",
+      "first": 1,
+      "last": 25,
+      "loop": true,
+      "seconds": 1.0,
+      "label": "行走",
+      "file": "动作/Thorncap_Walk.glb"
+    },
+    {
+      "name": "Run",
+      "take": "Rig|Run",
+      "first": 1,
+      "last": 17,
+      "loop": true,
+      "seconds": 0.666667,
+      "label": "奔跑",
+      "file": "动作/Thorncap_Run.glb"
+    },
+    {
+      "name": "Attack",
+      "take": "Rig|Attack",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "marker": "Impact",
+      "eventFrame": 13,
+      "eventSeconds": 0.5,
+      "label": "迈步突刺",
+      "file": "动作/Thorncap_Attack.glb"
+    },
+    {
+      "name": "Alert",
+      "take": "Rig|Alert",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "label": "警戒",
+      "file": "动作/Thorncap_Alert.glb"
+    },
+    {
+      "name": "Hurt",
+      "take": "Rig|Hurt",
+      "first": 1,
+      "last": 13,
+      "loop": false,
+      "seconds": 0.5,
+      "label": "受击",
+      "file": "动作/Thorncap_Hurt.glb"
+    },
+    {
+      "name": "Feed",
+      "take": "Rig|Feed",
+      "first": 1,
+      "last": 49,
+      "loop": true,
+      "seconds": 2.0,
+      "label": "进食",
+      "file": "动作/Thorncap_Feed.glb"
+    },
+    {
+      "name": "Nap",
+      "take": "Rig|Nap",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "label": "小憩",
+      "file": "动作/Thorncap_Nap.glb"
+    }
+  ],
+  "bindPivotsInCells": {
+    "Root": [
+      0,
+      0,
+      0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      13.0
+    ],
+    "Torso": [
+      0.0,
+      0.0,
+      15.0
+    ],
+    "Tabard": [
+      0.0,
+      -7.0,
+      12.0
+    ],
+    "Head": [
+      0.0,
+      -3.0,
+      25.0
+    ],
+    "Jaw": [
+      0.0,
+      -9.0,
+      27.0
+    ],
+    "BrowRight": [
+      -1.0,
+      -13.0,
+      33.0
+    ],
+    "EyeRight": [
+      -4.0,
+      -13.0,
+      31.5
+    ],
+    "EarRight": [
+      -9.0,
+      -5.0,
+      33.0
+    ],
+    "BrowLeft": [
+      1.0,
+      -13.0,
+      33.0
+    ],
+    "EyeLeft": [
+      4.0,
+      -13.0,
+      31.5
+    ],
+    "EarLeft": [
+      9.0,
+      -5.0,
+      33.0
+    ],
+    "RightUpper": [
+      -5,
+      0,
+      13.0
+    ],
+    "RightLower": [
+      -5,
+      -1.5,
+      8.0
+    ],
+    "RightFoot": [
+      -5,
+      0,
+      3.0
+    ],
+    "ArmRight": [
+      -11,
+      0,
+      23
+    ],
+    "ForearmRight": [
+      -13.0,
+      0.0,
+      16.0
+    ],
+    "HandRight": [
+      -13.0,
+      0.0,
+      11.0
+    ],
+    "LeftUpper": [
+      5,
+      0,
+      13.0
+    ],
+    "LeftLower": [
+      5,
+      -1.5,
+      8.0
+    ],
+    "LeftFoot": [
+      5,
+      0,
+      3.0
+    ],
+    "ArmLeft": [
+      11,
+      0,
+      23
+    ],
+    "ForearmLeft": [
+      13.0,
+      0.0,
+      16.0
+    ],
+    "HandLeft": [
+      13.0,
+      0.0,
+      11.0
+    ],
+    "Woodblade": [
+      13,
+      0,
+      8.5
+    ],
+    "HitPoint": [
+      13,
+      -22,
+      8.5
+    ],
+    "Buckler": [
+      -13,
+      0,
+      8.5
+    ],
+    "GuardPoint": [
+      -21,
+      -1,
+      11
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Torso": "Body",
+    "Tabard": "Body",
+    "Head": "Torso",
+    "Jaw": "Head",
+    "BrowRight": "Head",
+    "EyeRight": "Head",
+    "EarRight": "Head",
+    "BrowLeft": "Head",
+    "EyeLeft": "Head",
+    "EarLeft": "Head",
+    "RightUpper": "Body",
+    "RightLower": "RightUpper",
+    "RightFoot": "RightLower",
+    "ArmRight": "Torso",
+    "ForearmRight": "ArmRight",
+    "HandRight": "ForearmRight",
+    "LeftUpper": "Body",
+    "LeftLower": "LeftUpper",
+    "LeftFoot": "LeftLower",
+    "ArmLeft": "Torso",
+    "ForearmLeft": "ArmLeft",
+    "HandLeft": "ForearmLeft",
+    "Woodblade": "HandLeft",
+    "HitPoint": "Woodblade",
+    "Buckler": "HandRight",
+    "GuardPoint": "Buckler"
+  },
+  "cellMeters": 0.05,
+  "rate": 24,
+  "axes": {
+    "vox": "Z up / -Y front",
+    "blend": "Z up / -Y front",
+    "glb": "Y up / +Z front"
+  },
+  "palette": [
+    "#231E24",
+    "#424D29",
+    "#6A7D3D",
+    "#84964D",
+    "#A6B467",
+    "#283747",
+    "#455564",
+    "#DEAB64",
+    "#5D3A30",
+    "#784E39",
+    "#AB6C3C",
+    "#EBC13C",
+    "#FFEBBB",
+    "#E7552C"
+  ],
+  "model": {
+    "blend": "Thorncap.blend",
+    "fbx": "Thorncap.fbx",
+    "glb": "Thorncap.glb",
+    "vox": "Thorncap.vox"
+  },
+  "rig": "Thorncap_Rig.glb",
+  "vox": {
+    "name": "Thorncap",
+    "label": "剑盾手",
+    "cells": 13226,
+    "bareCells": 12478,
+    "height": 42,
+    "origin": [
+      0,
+      -8,
+      21
+    ],
+    "grid": [
+      52,
+      29,
+      42
+    ],
+    "weapons": [
+      {
+        "name": "Woodblade",
+        "bones": [
+          "Woodblade"
+        ],
+        "grip": [
+          13,
+          0,
+          8.5
+        ],
+        "pivot": [
+          13,
+          -8,
+          8
+        ],
+        "grid": [
+          4,
+          28,
+          9
+        ],
+        "cells": 300,
+        "file": "分件/Thorncap_Woodblade.vox",
+        "heldBy": "HandLeft"
+      },
+      {
+        "name": "Buckler",
+        "bones": [
+          "Buckler"
+        ],
+        "grip": [
+          -13,
+          0,
+          8.5
+        ],
+        "pivot": [
+          -18,
+          -1,
+          11
+        ],
+        "grid": [
+          6,
+          16,
+          16
+        ],
+        "cells": 488,
+        "file": "分件/Thorncap_Buckler.vox",
+        "heldBy": "HandRight"
+      }
+    ],
+    "bodyGrid": [
+      52,
+      25,
+      42
+    ],
+    "bodyOrigin": [
+      0,
+      -6,
+      21
+    ],
+    "bodyFile": "分件/Thorncap_Body.vox",
+    "flatFile": "分件/Thorncap_Flat.vox"
+  }
+}

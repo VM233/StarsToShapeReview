@@ -1,0 +1,7 @@
+{
+  "title": "原海面",
+  "image": "原海面.png",
+  "description": "热带海洋同一中心和机位，切换「原地形」前后对照。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=tropical&base=1"
+}

@@ -1,0 +1,953 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "行为/BorderCollie.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeMid.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/BorderCollie.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/BorderCollie.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/BorderCollie.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/BorderCollie.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/BorderColliePup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/BorderColliePup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/BorderColliePup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/BorderColliePup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/BorderColliePup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/Corgi.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeMid.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/Corgi.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/Corgi.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/Corgi.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/Corgi.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/CorgiPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/CorgiPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/CorgiPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/CorgiPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/CorgiPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/Doberman.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLow.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/Doberman.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/Doberman.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/Doberman.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/Doberman.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/DobermanPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/DobermanPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/DobermanPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/DobermanPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/DobermanPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/GermanShepherd.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLow.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/GermanShepherd.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/GermanShepherd.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/GermanShepherd.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/GermanShepherd.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/GermanShepherdPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/GermanShepherdPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/GermanShepherdPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/GermanShepherdPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/GermanShepherdPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/Husky.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeMid.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/Husky.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/Husky.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/Husky.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/Husky.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/HuskyPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/HuskyPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/HuskyPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/HuskyPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/HuskyPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/Labrador.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeMid.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/Labrador.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/Labrador.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/Labrador.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/Labrador.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/LabradorPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/LabradorPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/LabradorPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/LabradorPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/LabradorPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/TibetanMastiff.poses.json",
+      "cues": [
+        {
+          "frame": 9,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLow.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/TibetanMastiff.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/TibetanMastiff.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCall.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/TibetanMastiff.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/Injured.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/TibetanMastiff.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "行为/TibetanMastiffPup.poses.json",
+      "cues": [
+        {
+          "frame": 5,
+          "label": "短吠示警",
+          "sound": "音效/NoticeLight.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Bark"
+    },
+    {
+      "path": "行为/TibetanMastiffPup.poses.json",
+      "cues": [
+        {
+          "frame": 3,
+          "label": "甩落水珠",
+          "sound": "音效/ShakeOff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "ShakeDry"
+    },
+    {
+      "path": "行为/TibetanMastiffPup.poses.json",
+      "cues": [
+        {
+          "frame": 11,
+          "label": "落水求救",
+          "sound": "音效/WaterCallPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Struggle"
+    },
+    {
+      "path": "行为/TibetanMastiffPup.poses.json",
+      "cues": [
+        {
+          "frame": 13,
+          "label": "受伤轻哼",
+          "sound": "音效/InjuredPup.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Whine"
+    },
+    {
+      "path": "行为/TibetanMastiffPup.poses.json",
+      "cues": [
+        {
+          "frame": 16,
+          "label": "掌心鼻息",
+          "sound": "音效/PalmSnuff.wav",
+          "gain": 1,
+          "rate": 1
+        }
+      ],
+      "clip": "Nuzzle"
+    },
+    {
+      "path": "动画/动作演示.mp4",
+      "cues": [
+        {
+          "frame": 245,
+          "end": 253,
+          "label": "短吠示警",
+          "source": "音效/NoticeLow.wav"
+        },
+        {
+          "frame": 593,
+          "end": 627,
+          "label": "甩落水珠",
+          "source": "音效/ShakeOff.wav"
+        },
+        {
+          "frame": 645,
+          "end": 654,
+          "label": "幼犬求救",
+          "source": "音效/WaterCallPup.wav"
+        },
+        {
+          "frame": 952,
+          "end": 966,
+          "label": "受伤轻哼",
+          "source": "音效/Injured.wav"
+        },
+        {
+          "frame": 1286,
+          "end": 1296,
+          "label": "掌心鼻息",
+          "source": "音效/PalmSnuff.wav"
+        }
+      ],
+      "fps": 30,
+      "frames": 1345,
+      "recorded": true
+    }
+  ]
+}

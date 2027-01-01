@@ -1,0 +1,342 @@
+{
+  "name": "Ashpike",
+  "zh": "长矛兵",
+  "heightCells": 48,
+  "heightMeters": 2.4,
+  "equipment": "硬木长矛",
+  "attack": "压矛前刺",
+  "walkStrideMeters": 1.38,
+  "runStrideMeters": 2.18,
+  "actions": [
+    {
+      "name": "Idle",
+      "take": "Rig|Idle",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "marker": "Blink",
+      "eventFrame": 39,
+      "label": "待机",
+      "file": "动作/Ashpike_Idle.glb"
+    },
+    {
+      "name": "Walk",
+      "take": "Rig|Walk",
+      "first": 1,
+      "last": 25,
+      "loop": true,
+      "seconds": 1.0,
+      "label": "行走",
+      "file": "动作/Ashpike_Walk.glb"
+    },
+    {
+      "name": "Run",
+      "take": "Rig|Run",
+      "first": 1,
+      "last": 17,
+      "loop": true,
+      "seconds": 0.666667,
+      "label": "奔跑",
+      "file": "动作/Ashpike_Run.glb"
+    },
+    {
+      "name": "Attack",
+      "take": "Rig|Attack",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "marker": "Impact",
+      "eventFrame": 13,
+      "eventSeconds": 0.5,
+      "label": "压矛前刺",
+      "file": "动作/Ashpike_Attack.glb"
+    },
+    {
+      "name": "Alert",
+      "take": "Rig|Alert",
+      "first": 1,
+      "last": 33,
+      "loop": false,
+      "seconds": 1.333333,
+      "label": "警戒",
+      "file": "动作/Ashpike_Alert.glb"
+    },
+    {
+      "name": "Hurt",
+      "take": "Rig|Hurt",
+      "first": 1,
+      "last": 13,
+      "loop": false,
+      "seconds": 0.5,
+      "label": "受击",
+      "file": "动作/Ashpike_Hurt.glb"
+    },
+    {
+      "name": "Feed",
+      "take": "Rig|Feed",
+      "first": 1,
+      "last": 49,
+      "loop": true,
+      "seconds": 2.0,
+      "label": "进食",
+      "file": "动作/Ashpike_Feed.glb"
+    },
+    {
+      "name": "Nap",
+      "take": "Rig|Nap",
+      "first": 1,
+      "last": 73,
+      "loop": true,
+      "seconds": 3.0,
+      "label": "小憩",
+      "file": "动作/Ashpike_Nap.glb"
+    }
+  ],
+  "bindPivotsInCells": {
+    "Root": [
+      0,
+      0,
+      0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      17.0
+    ],
+    "Torso": [
+      0.0,
+      0.0,
+      19.0
+    ],
+    "Tabard": [
+      0.0,
+      -6.0,
+      15.6
+    ],
+    "Head": [
+      0.0,
+      -3.0,
+      31.0
+    ],
+    "Jaw": [
+      0.0,
+      -9.0,
+      33.0
+    ],
+    "BrowRight": [
+      -1.0,
+      -13.0,
+      39.0
+    ],
+    "EyeRight": [
+      -4.0,
+      -13.0,
+      37.5
+    ],
+    "EarRight": [
+      -8.333333333333334,
+      -5.0,
+      39.0
+    ],
+    "BrowLeft": [
+      1.0,
+      -13.0,
+      39.0
+    ],
+    "EyeLeft": [
+      4.0,
+      -13.0,
+      37.5
+    ],
+    "EarLeft": [
+      8.333333333333334,
+      -5.0,
+      39.0
+    ],
+    "RightUpper": [
+      -4.5,
+      0,
+      17.0
+    ],
+    "RightLower": [
+      -4.5,
+      -1.5,
+      10.0
+    ],
+    "RightFoot": [
+      -4.5,
+      0,
+      3.0
+    ],
+    "ArmRight": [
+      -10,
+      0,
+      29
+    ],
+    "ForearmRight": [
+      -12.0,
+      0.0,
+      20.0
+    ],
+    "HandRight": [
+      -12.0,
+      0.0,
+      14.0
+    ],
+    "LeftUpper": [
+      4.5,
+      0,
+      17.0
+    ],
+    "LeftLower": [
+      4.5,
+      -1.5,
+      10.0
+    ],
+    "LeftFoot": [
+      4.5,
+      0,
+      3.0
+    ],
+    "ArmLeft": [
+      10,
+      0,
+      29
+    ],
+    "ForearmLeft": [
+      12,
+      0,
+      20
+    ],
+    "HandLeft": [
+      13,
+      -7,
+      20
+    ],
+    "HardwoodSpear": [
+      13,
+      -10,
+      20
+    ],
+    "HitPoint": [
+      13.0,
+      -10.0,
+      51.0
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Torso": "Body",
+    "Tabard": "Body",
+    "Head": "Torso",
+    "Jaw": "Head",
+    "BrowRight": "Head",
+    "EyeRight": "Head",
+    "EarRight": "Head",
+    "BrowLeft": "Head",
+    "EyeLeft": "Head",
+    "EarLeft": "Head",
+    "RightUpper": "Body",
+    "RightLower": "RightUpper",
+    "RightFoot": "RightLower",
+    "ArmRight": "Torso",
+    "ForearmRight": "ArmRight",
+    "HandRight": "ForearmRight",
+    "LeftUpper": "Body",
+    "LeftLower": "LeftUpper",
+    "LeftFoot": "LeftLower",
+    "ArmLeft": "Torso",
+    "ForearmLeft": "ArmLeft",
+    "HandLeft": "ForearmLeft",
+    "HardwoodSpear": "HandLeft",
+    "HitPoint": "HardwoodSpear"
+  },
+  "cellMeters": 0.05,
+  "rate": 24,
+  "axes": {
+    "vox": "Z up / -Y front",
+    "blend": "Z up / -Y front",
+    "glb": "Y up / +Z front"
+  },
+  "palette": [
+    "#231E24",
+    "#424D29",
+    "#6A7D3D",
+    "#84964D",
+    "#A6B467",
+    "#283747",
+    "#455564",
+    "#DEAB64",
+    "#5D3A30",
+    "#784E39",
+    "#AB6C3C",
+    "#EBC13C",
+    "#FFEBBB",
+    "#E7552C"
+  ],
+  "model": {
+    "blend": "Ashpike.blend",
+    "fbx": "Ashpike.fbx",
+    "glb": "Ashpike.glb",
+    "vox": "Ashpike.vox"
+  },
+  "rig": "Ashpike_Rig.glb",
+  "vox": {
+    "name": "Ashpike",
+    "label": "长矛兵",
+    "cells": 11870,
+    "bareCells": 11594,
+    "height": 48,
+    "origin": [
+      0,
+      -6,
+      25
+    ],
+    "grid": [
+      48,
+      24,
+      51
+    ],
+    "weapons": [
+      {
+        "name": "HardwoodSpear",
+        "bones": [
+          "HardwoodSpear"
+        ],
+        "grip": [
+          13,
+          -10,
+          20
+        ],
+        "pivot": [
+          13,
+          -10,
+          27
+        ],
+        "grid": [
+          4,
+          4,
+          48
+        ],
+        "cells": 300,
+        "file": "分件/Ashpike_HardwoodSpear.vox",
+        "heldBy": "HandLeft"
+      }
+    ],
+    "bodyGrid": [
+      48,
+      24,
+      48
+    ],
+    "bodyOrigin": [
+      0,
+      -6,
+      24
+    ],
+    "bodyFile": "分件/Ashpike_Body.vox",
+    "flatFile": "分件/Ashpike_Flat.vox"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "冷水鱼群",
+  "image": "冷水鱼群.png",
+  "description": "礁间水道中的北极红点鲑。静态展示，保留生物 5 厘米原格。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=channel&sea=cold"
+}

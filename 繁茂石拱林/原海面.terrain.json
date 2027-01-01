@@ -1,0 +1,7 @@
+{
+  "title": "繁茂石拱林 · 原海面",
+  "description": "同一世界、种子和机位。点「原地形」切回石拱林。",
+  "terrain": "/terrain/relief.html?site=verdant-stacks&region=2&seed=42&shot=gate&base=1",
+  "world": "苔湖群岛",
+  "image": "原海面.png"
+}

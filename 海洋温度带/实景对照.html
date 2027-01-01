@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海洋温度带 · 同机位对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#effffa26;--text:#f7f5e9;--gold:#ffcb79;--muted:#abbbb9}
+body{margin:0;background:#101817;color:var(--text);font:15px/1.45 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(95vw,max(780px,calc((100dvh - 270px)*1.7778)),1670px);margin:0 auto;padding:clamp(12px,2vh,22px) 0 18px}
+header,nav,.toggle,button,a,.legend,.details,.more{display:flex;align-items:center}
+header,.details{justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,p{margin:0}
+h1{font-size:clamp(21px,2vw,29px);font-weight:630;line-height:1.24;letter-spacing:.04em}
+header p,.details p{color:var(--muted);font-size:13px}
+header p{margin-top:.3em}
+button,a{font:inherit;color:inherit;border:none;border-radius:7px;cursor:pointer;text-decoration:none;gap:7px;padding:.57rem .85rem;background:none;justify-content:center;white-space:nowrap}
+a{background:var(--gold);color:#142522;font-weight:680}
+a:hover{background:#ffe6b6}
+button:hover{background:#ffffff12}
+button:focus-visible,a:focus-visible,.stage:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+nav{gap:12px}
+.toggle{border:1px solid var(--line);border-radius:10px;padding:3px;gap:1px}
+.toggle button{padding:.34rem .78rem}
+.toggle [aria-pressed=true]{background:#35564f;color:#f4fffc}
+.stage{position:relative;border-radius:12px;aspect-ratio:16/9;background:#203430;margin:1rem 0 .65rem;overflow:hidden;--at:46%;isolation:isolate}
+.stage img,.stage input,.veil,.legend{position:absolute;inset:0;width:100%;height:100%;margin:0;user-select:none;-webkit-user-drag:none}
+.veil{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.stage input{cursor:ew-resize;opacity:0;z-index:3}
+.legend{pointer-events:none;justify-content:space-between;align-items:flex-start;padding:1.1rem}
+.legend span{display:block;background:#0b1c1dd9;color:white;border-radius:7px;padding:.46rem .8rem;font-size:14px;font-weight:650;letter-spacing:.05em}
+.seam{position:absolute;left:var(--at);top:0;height:100%;width:2px;background:#ffffffe8;box-shadow:0 0 7px #10232656}
+.seam:before{content:'‹　›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:white;color:#122f32;box-shadow:0 1px 10px #05242660;border-radius:100%;font:bold 18px/42px system-ui;text-align:center;width:42px}
+.stage:not(.split) :is(.veil,input,.legend span:first-child,.seam){display:none}
+.stage:not(.split) .legend{justify-content:flex-start}
+.details{margin-bottom:.75rem}
+#caption{font-size:14px;color:#dddeda}
+.more{flex-wrap:wrap}
+.more button{padding:.22rem .6rem;color:var(--muted);font-size:13px}
+.more button[aria-pressed=true]{color:var(--gold)}
+#bands{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#bands button{display:flex;gap:0;position:relative;overflow:hidden;border:2px solid transparent;border-radius:9px;padding:0;aspect-ratio:2.42;background:#1f3232}
+#bands img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8}
+#bands span{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:.5rem;text-align:left;padding:1rem .75rem .5rem;font-size:14px;font-weight:620;color:white;background:linear-gradient(transparent,#081313dc)}
+#bands span:before{content:"";width:.55rem;height:.55rem;background:var(--band);border-radius:50%}
+#bands button:is(:hover,[aria-pressed=true]) img{opacity:1}
+#bands button[aria-pressed=true]{border-color:var(--gold)}
+#bands button[aria-pressed=true] span{color:var(--gold)}
+@media(max-width:740px){
+ main{width:94vw}nav{width:100%;justify-content:space-between;gap:4px}button,a,.toggle button{font-size:13px;padding:.4rem .59rem}
+ #bands{gap:4px}#bands button{aspect-ratio:.9}#bands span{font-size:12px;justify-content:center;padding:.7rem 0 .3rem}#bands span:before{display:none}
+ .details{gap:6px}.more button{padding-left:0;margin-right:.4rem}.legend{padding:7px}.legend span{font-size:11px;padding:4px 7px}
+ .seam:before{font-size:15px;line-height:32px;width:32px}
+}
+</style>
+<main>
+<header>
+  <div><h1>海洋温度带</h1><p>苔湖群岛　·　种子 42　·　待接入</p></div>
+  <nav><div class="toggle" role="group" aria-label="对照方式">
+    <button id="bay">海面</button><button id="dive">水下</button><button id="split">同机位对照</button>
+  </div><a id="live" target="_blank" rel="noopener">进入地形测试　↗</a></nav>
+</header>
+<div id="stage" class="stage">
+  <img id="right" alt="">
+  <div class="veil"><img id="left" alt=""></div>
+  <div class="legend"><span></span><span></span></div>
+  <div class="seam"></div>
+  <input type="range" id="slide" min="0" max="100" value="46" aria-label="左右拖动比较两处海域">
+</div>
+<div class="details">
+ <p id="caption"></p>
+ <div class="more"><button data-scene="15">珊瑚花园</button><button data-scene="16">浅滩俯看</button><button data-scene="13">内湾俯看</button><button data-scene="10">外礁深坡</button><button data-scene="14">热带群岛</button><button data-scene="11">极地群岛</button><button data-scene="12">原海面</button></div>
+</div>
+<div id="bands" aria-label="海域选择"></div>
+</main>
+<script>
+const scenes=[["热带海洋","从珊瑚浅滩望向海拱。沿拱下的水路穿过山脊，能到达岛的背面。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=tropical"],["暖温海洋","弯沙嘴围出一汪浅水。沿沙脊的外缘下潜，能看到成片的鳗草床。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=warm"],["温带海洋","针叶林沿板岩岬角伸向海湾，近岸礁石高低错落，水下是海带和沙槽。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=temperate"],["寒带海洋","玄武岩残柱在岬角外高低错落。贴近水面可以望见从岩脚通往外海的水道。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=cold"],["极地海洋","有裂隙的冰舌从雪坡伸向海湾，两侧露出花岗岩，水面浮冰之间留着水路。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=polar"],["浅滩珊瑚","沿沙槽下潜，右键或长按可区分枝状、扇形、盘状和团块珊瑚。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=tropical"],["暖海草床","同水深观察鳗草和水草丛，原有模型按 10 厘米生成。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=warm"],["温带海带","海带扎根礁底，在浅水中留下开口。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=temperate"],["冷水鱼群","礁间水道中的北极红点鲑。静态展示，保留生物 5 厘米原格。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=channel&sea=cold"],["冰下水道","从水下看浮冰底面、冰隙透光和红点鲑。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=channel&sea=polar"],["外礁深坡","在湾外的深水坡近看礁脊间的沙槽和珊瑚。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=deep&sea=tropical"],["极地群岛","俯瞰雪岭、岛链和外海逐步破碎的冰缘。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=sky&sea=polar"],["原海面","热带海洋同一中心和机位，切换「原地形」前后对照。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=tropical&base=1"],["内湾俯看","看两道浅礁之间的沙底，右键查看局部水深。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=cove&sea=tropical"],["热带群岛","俯瞰岛礁间的浅海、水道和通往外海的深坡。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=sky&sea=tropical"],["珊瑚花园","从浅礁边近看。左前方的紫色层盘向内卷起，橙色耳片上方能看到镂空的海扇。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=garden&sea=tropical"],["浅滩俯看","隔着水面看浅滩。高枝与矮丛围着沙槽成片生长，宽盘伸向开阔处。","http://127.0.0.1:17836/#terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=lagoon&sea=tropical"]]
+const colors=["#ffcd75","#45d6ba","#378cc9","#7190d0","#c7efff"]
+const get=id=>document.getElementById(id)
+const modes=['bay','dive','split']
+const thumbs=[]
+let mode='split',index=4
+const src=i=>scenes[i][0]+'.png'
+const tag=(b,v)=>b.setAttribute('aria-pressed',String(v))
+function show(){
+ const split=mode==='split',scene=mode==='extra'?index:mode==='dive'?5+index:index
+ const [title,detail,href]=scenes[scene]
+ const opposite=index===0?4:0
+ get('stage').classList.toggle('split',split)
+ get('left').src=src(opposite)
+ get('left').alt=scenes[opposite][0]
+ get('right').src=src(scene)
+ get('right').alt=title
+ document.querySelector('.legend span:first-child').textContent=scenes[opposite][0]
+ document.querySelector('.legend span:last-child').textContent=title
+ get('caption').textContent=split?'拖动分隔线比较两处海湾。下方可切换右侧海域。':detail
+ get('live').href=href
+ get('live').title='打开'+title+'的三维机位'
+ for(const id of modes)tag(get(id),mode===id)
+ for(const b of document.querySelectorAll('[data-scene]'))tag(b,Number(b.dataset.scene)===scene)
+ thumbs.forEach((b,i)=>{
+  tag(b,i===index&&mode!=='extra')
+  const name=src(mode==='dive'?i+5:i)
+  if(b.firstChild.getAttribute('src')!==name)b.firstChild.src=name
+ })
+}
+colors.forEach((color,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img alt=""><span></span>'
+ b.lastChild.textContent=scenes[i][0]
+ b.style.setProperty('--band',color)
+ b.onclick=()=>{if(mode==='extra')mode='bay';index=i;show()}
+ thumbs.push(b)
+ get('bands').append(b)
+})
+for(const id of modes)get(id).onclick=()=>{if(mode==='extra')index=index===11?4:0;mode=id;show()}
+for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{mode='extra';index=Number(b.dataset.scene);show()}
+get('slide').oninput=e=>get('stage').style.setProperty('--at',e.target.value+'%')
+show()
+</script>
+</html>

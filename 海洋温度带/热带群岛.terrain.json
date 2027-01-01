@@ -1,0 +1,7 @@
+{
+  "title": "热带群岛",
+  "image": "热带群岛.png",
+  "description": "俯瞰岛礁间的浅海、水道和通往外海的深坡。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=sky&sea=tropical"
+}

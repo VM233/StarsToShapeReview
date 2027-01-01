@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "campfire",
+      "title": "篝火 · 柴捆与放置火塘",
+      "category": "工作台",
+      "profile": "building",
+      "kind": "替换模型",
+      "mode": "series",
+      "summary": "云杉与白桦。安山岩沿地图格围成火塘，短柴交叠在暗炭上。",
+      "files": [
+        "云杉篝火 · 放置.vox",
+        "云杉篝火 · 物品.vox",
+        "白桦篝火 · 放置.vox",
+        "白桦篝火 · 物品.vox",
+        "接入说明.md",
+        "篝火对照.svg",
+        "围石格位.svg"
+      ],
+      "sources": [
+        "围石.地形.bytes",
+        "云杉篝火 · 放置.bytes",
+        "云杉篝火 · 物品.bytes",
+        "白桦篝火 · 放置.bytes",
+        "白桦篝火 · 物品.bytes",
+        "云杉篝火 · 放置.装配.json",
+        "白桦篝火 · 放置.装配.json"
+      ],
+      "variants": [
+        {
+          "id": "spruce_campfire-world",
+          "title": "云杉 · 火塘",
+          "file": "云杉篝火 · 放置.vox",
+          "detail": "10 cm 地形格围石，短劈柴低搭交叉"
+        },
+        {
+          "id": "spruce_campfire-item",
+          "title": "云杉 · 柴捆",
+          "file": "云杉篝火 · 物品.vox",
+          "detail": "5 cm 格，手持、掉落与图标共用"
+        },
+        {
+          "id": "birch_campfire-world",
+          "title": "白桦 · 火塘",
+          "file": "白桦篝火 · 放置.vox",
+          "detail": "10 cm 地形格围石，短劈柴低搭交叉"
+        },
+        {
+          "id": "birch_campfire-item",
+          "title": "白桦 · 柴捆",
+          "file": "白桦篝火 · 物品.vox",
+          "detail": "5 cm 格，手持、掉落与图标共用"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "spruce_campfire",
+          "item": "云杉篝火 · 物品.vox",
+          "placed": "云杉篝火 · 放置.vox"
+        },
+        {
+          "id": "birch_campfire",
+          "item": "白桦篝火 · 物品.vox",
+          "placed": "白桦篝火 · 放置.vox"
+        }
+      ],
+      "cover": "篝火对照.svg",
+      "evidence": {
+        "icon": [
+          "云杉篝火 · 物品.vox",
+          "白桦篝火 · 物品.vox"
+        ],
+        "placed": [
+          "云杉篝火 · 放置.vox",
+          "白桦篝火 · 放置.vox"
+        ]
+      }
+    },
+    {
+      "id": "foundry",
+      "title": "熔炼炉 · 物品模型",
+      "category": "工作台",
+      "profile": "building",
+      "kind": "替换模型",
+      "mode": "series",
+      "summary": "保留铸台与流嘴，沿用正式安装模型。",
+      "files": [
+        "熔炼炉 · 物品.vox",
+        "接入说明.md"
+      ],
+      "sources": [
+        "熔炼炉 · 物品.bytes"
+      ],
+      "variants": [
+        {
+          "id": "foundry-item",
+          "title": "熔炼炉 · 物品",
+          "file": "熔炼炉 · 物品.vox",
+          "detail": "5 cm 格，手持、掉落与图标共用"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "foundry",
+          "item": "熔炼炉 · 物品.vox",
+          "placed": {
+            "registered": "foundry"
+          }
+        }
+      ],
+      "cover": "熔炼炉 · 物品.vox",
+      "evidence": {
+        "icon": [
+          "熔炼炉 · 物品.vox"
+        ]
+      }
+    },
+    {
+      "id": "furnace",
+      "title": "熔炉 · 物品模型",
+      "category": "工作台",
+      "profile": "building",
+      "kind": "替换模型",
+      "mode": "series",
+      "summary": "双口冷炉与短烟囱，沿用正式安装模型。",
+      "files": [
+        "熔炉 · 物品.vox",
+        "接入说明.md"
+      ],
+      "sources": [
+        "熔炉 · 物品.bytes"
+      ],
+      "variants": [
+        {
+          "id": "furnace-item",
+          "title": "熔炉 · 物品",
+          "file": "熔炉 · 物品.vox",
+          "detail": "5 cm 格，手持、掉落与图标共用"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "furnace",
+          "item": "熔炉 · 物品.vox",
+          "placed": {
+            "registered": "furnace"
+          }
+        }
+      ],
+      "cover": "熔炉 · 物品.vox",
+      "evidence": {
+        "icon": [
+          "熔炉 · 物品.vox"
+        ]
+      }
+    }
+  ]
+}

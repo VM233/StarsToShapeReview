@@ -1,0 +1,7 @@
+{
+  "title": "内湾俯看",
+  "image": "内湾俯看.png",
+  "description": "看两道浅礁之间的沙底，右键查看局部水深。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=cove&sea=tropical"
+}

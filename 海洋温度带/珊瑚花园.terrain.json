@@ -1,0 +1,7 @@
+{
+  "title": "珊瑚花园",
+  "image": "珊瑚花园.png",
+  "description": "从浅礁边近看。左前方的紫色层盘向内卷起，橙色耳片上方能看到镂空的海扇。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=garden&sea=tropical"
+}

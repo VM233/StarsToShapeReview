@@ -1,0 +1,7 @@
+{
+  "title": "寒带海洋",
+  "image": "寒带海洋.png",
+  "description": "玄武岩残柱在岬角外高低错落。贴近水面可以望见从岩脚通往外海的水道。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=bay&sea=cold"
+}

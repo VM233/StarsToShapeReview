@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "whole": false,
+      "reason": "主杆、斜脊和拉桩按材料格搭建。张紧的棚面、入口皮帘和两件卧具分别处理。",
+      "function": "轮哨时让出通道，给换下来的斥候留一处背风位。",
+      "response": "承重杆失效时不能继续占用。皮帘和卧具各自核对，无须连同棚体清掉。",
+      "preview": "预览.html",
+      "children": [
+        {
+          "name": "缝皮棚面",
+          "layers": [
+            "缝皮棚面"
+          ],
+          "connection": "偏脊向两侧地桩拉紧",
+          "detachable": true,
+          "function": "挡雨。补皮、针脚和搭缝随整片皮面。",
+          "response": "张紧时保持轮廓。松桩才失去遮蔽，不作自由悬布。"
+        },
+        {
+          "name": "挡风皮帘",
+          "layers": [
+            "挡风皮帘"
+          ],
+          "connection": "门侧卷束",
+          "detachable": true,
+          "function": "遮风，卷起后给背负装备者让路。",
+          "response": "当前扎起，束带跟帘。解开须复核入口，未制作开合动作。"
+        },
+        {
+          "name": "草席",
+          "layers": [
+            "草席"
+          ],
+          "connection": "棚内地面",
+          "detachable": true,
+          "function": "标记一处可坐卧的位置。",
+          "response": "席位被占时等待。搬走后取消这处休息位。"
+        },
+        {
+          "name": "皮卷",
+          "layers": [
+            "皮卷"
+          ],
+          "connection": "贴着草席一端",
+          "detachable": true,
+          "function": "卷起未铺的兽皮。",
+          "response": "可独自搬走，卷束随行，不占另一张床位。"
+        }
+      ],
+      "file": "模型/01-尖耳皮棚.vox",
+      "name": "尖耳皮棚",
+      "materials": {
+        "偏脊与拉桩": {
+          "#283747": "深蓝布",
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#455564": "深蓝布",
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#D8A764": "绳索"
+        },
+        "缝皮棚面": {
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "皮革",
+          "#8C5E41": "皮革",
+          "#936344": "皮革",
+          "#94705F": "生兽皮",
+          "#9C796B": "生兽皮",
+          "#A07751": "皮革",
+          "#A16D4B": "皮革",
+          "#A17D4B": "绳索",
+          "#AC8270": "生兽皮",
+          "#B68D62": "皮革",
+          "#C6986A": "皮革",
+          "#CBB795": "羊毛",
+          "#D3A36A": "皮革",
+          "#D8A764": "绳索"
+        },
+        "挡风皮帘": {
+          "#8C5E41": "皮革",
+          "#936344": "皮革",
+          "#A16D4B": "皮革",
+          "#B68D62": "皮革",
+          "#C6986A": "皮革",
+          "#CBB795": "羊毛",
+          "#D3A36A": "皮革"
+        },
+        "草席": {
+          "#AA6128": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#B67C37": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#C58D3C": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#D29740": {
+            "name": "干草",
+            "texture": "Hay"
+          }
+        },
+        "皮卷": {
+          "#94705F": "生兽皮",
+          "#A16D4B": "皮革",
+          "#A17D4B": "绳索",
+          "#AC8270": "生兽皮",
+          "#B98B79": "生兽皮",
+          "#D8A764": "绳索"
+        }
+      },
+      "sha256": "1f876a72d390a1f35898037acd8dbf8c231275a5ad2f4e0f067d812a22bd8ded",
+      "sources": {
+        "模型/01-尖耳皮棚.blend": "ba2687321d121ca9cf82a13996cca5d23d9da5b909d5e0795c93aed9819a6dbd"
+      }
+    },
+    {
+      "whole": false,
+      "reason": "残干、横担、台板、护板和吊绳按材料格保留。独木梯负责攀登，风旗作为一整片布受风。",
+      "function": "从路口登台望风，换岗时按同一条梯退下。",
+      "response": "台板失去落脚点或断梯时改在地面守望。取下风旗后绳环留在断枝上，哨位照常使用。",
+      "preview": "预览.html",
+      "children": [
+        {
+          "name": "独木梯",
+          "layers": [
+            "独木梯"
+          ],
+          "connection": "前缘接台板，梯脚落地",
+          "detachable": true,
+          "function": "四个脚窝组成一条攀登路线。",
+          "response": "中段断开就停在地面。行为页可对照完整与断梯。",
+          "preview": "预览.html"
+        },
+        {
+          "name": "风旗",
+          "layers": [
+            "风旗布面"
+          ],
+          "connection": "上沿穿过三道绳环，靠枝的布边压紧",
+          "detachable": true,
+          "function": "下摆指示来风。两片浅色补纹和撕开的尾端属于同一面旗。",
+          "response": "上沿固定，布面受风摆起，收风后回落。取下就停止模拟，不改变警戒状态。",
+          "motion": {
+            "type": "cloth",
+            "axis": "z",
+            "pins": [
+              [
+                33,
+                42,
+                26
+              ],
+              [
+                39,
+                42,
+                29
+              ],
+              [
+                43,
+                42,
+                27
+              ]
+            ],
+            "support": "风旗吊绳",
+            "freeBelow": 37
+          }
+        }
+      ],
+      "focus": "风旗",
+      "file": "模型/02-树杈哨台.vox",
+      "name": "树杈哨台",
+      "materials": {
+        "残干与横担": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#C6986A": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#D8A764": "绳索"
+        },
+        "劈板台面": {
+          "#41281B": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#442B1D": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#472D1E": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#4A2E1F": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#51311A": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#523422": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#593A24": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#5D3C26": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#613F28": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          }
+        },
+        "独木梯": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#51311A": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#936344": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A16D4B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          }
+        },
+        "护板": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#41281B": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#442B1D": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#472D1E": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#4A2E1F": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#523422": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#593A24": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#5D381D": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#5D3C26": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#613F28": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#A07751": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#D8A764": "绳索"
+        },
+        "风旗吊绳": {
+          "#B68D55": "绳索"
+        },
+        "风旗布面": {
+          "#283747": "深蓝布",
+          "#455564": "深蓝布",
+          "#CBB795": "羊毛",
+          "#E2D4C9": "羊毛"
+        }
+      },
+      "sha256": "b453f2412e7edf3c4630a128a99af8e14c3f32555ef56c0bfef860987faed4fe",
+      "sources": {
+        "模型/02-树杈哨台.blend": "9fd98bc14f509fc560086a591c0e93cb822eee1f315602947a77e0015bb1a365"
+      }
+    },
+    {
+      "whole": false,
+      "reason": "斜架与拉绳逐格支承绷皮。兽皮和活动腰绳相连，盾坯可另取。",
+      "function": "把湿皮撑开晾晒，萨满可检查松紧。",
+      "response": "手能触到完整绳头才拉紧一次。绳头断开便停手，架体不跟着晃。",
+      "preview": "预览.html",
+      "children": [
+        {
+          "name": "张开的兽皮",
+          "layers": [
+            "张开的兽皮"
+          ],
+          "connection": "沿边缘九道绳眼拉住",
+          "detachable": true,
+          "function": "由绳眼把湿皮拉平。",
+          "response": "多点张紧，不随环境风自由摆动。卸皮后取消拉绳目标。",
+          "children": [
+            {
+              "name": "右侧腰绳",
+              "layers": [
+                "右侧腰绳"
+              ],
+              "connection": "右腰绳眼牵至手边",
+              "detachable": true,
+              "function": "收紧绳结，提供右手接触点。",
+              "response": "拉动只作用于绳头。松手回落，绳断不再播放抓握。",
+              "preview": "预览.html"
+            }
+          ]
+        },
+        {
+          "name": "盾坯",
+          "layers": [
+            "盾坯"
+          ],
+          "connection": "斜靠左侧支脚",
+          "detachable": true,
+          "function": "临时摆放待加工的盾坯。",
+          "response": "能独自取走，支架与绷皮保持不动。"
+        }
+      ],
+      "file": "模型/03-绷皮架.vox",
+      "name": "绷皮架",
+      "materials": {
+        "斜架与拉绳": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#D8A764": "绳索",
+          "#E4B16A": "绳索"
+        },
+        "张开的兽皮": {
+          "#784E39": "生兽皮",
+          "#806152": "生兽皮",
+          "#8C5E41": "生兽皮",
+          "#9C796B": "生兽皮",
+          "#A07751": "生兽皮",
+          "#A16D4B": "生兽皮",
+          "#A4906F": "羊毛",
+          "#AC8270": "生兽皮",
+          "#CBB795": "羊毛",
+          "#E2D4C9": "羊毛"
+        },
+        "右侧腰绳": {
+          "#A17D4B": "绳索",
+          "#D8A764": "绳索",
+          "#E4B16A": "绳索"
+        },
+        "盾坯": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#51311A": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#B68D62": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          }
+        }
+      },
+      "sha256": "ed13758d27d230d9c3a3611453faaae29e637a95529d158d7beb138d1cd8e3c8",
+      "sources": {
+        "模型/03-绷皮架.blend": "a37c809a9f0c7e1709a06d6d188ea636ceb7aa91db01cf8dd4562436533feee5"
+      }
+    },
+    {
+      "whole": false,
+      "reason": "矮桩、编墙、覆草和压杆均按材料格搭建。门侧编篱与卧铺可分别撤走。",
+      "function": "让轮休者退入棚内，在卧草前坐下。",
+      "response": "入口或铺位被占时留在棚外。遮蔽和能否躺下分别判断。",
+      "preview": "预览.html",
+      "children": [
+        {
+          "name": "迎风编篱",
+          "layers": [
+            "迎风编篱"
+          ],
+          "connection": "门旁两端的地桩",
+          "detachable": true,
+          "function": "遮住通道的一侧，让休息处背风。",
+          "response": "篱条、短桩和绑绳同拆。移开只重查门侧净空。"
+        },
+        {
+          "name": "卧草与枕边",
+          "layers": [
+            "卧草与枕边"
+          ],
+          "connection": "草顶下，编墙内侧",
+          "detachable": true,
+          "function": "一处睡位，卧草和枕边一起承接躺卧。",
+          "response": "占用时后来者在外等。撤掉卧草便不能睡下。",
+          "preview": "预览.html"
+        }
+      ],
+      "file": "模型/04-厚草窝棚.vox",
+      "name": "厚草窝棚",
+      "materials": {
+        "矮桩与编墙": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#51311A": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#593A24": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#5D381D": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#D8A764": "绳索"
+        },
+        "迎风编篱": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#936344": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A07751": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#A17D4B": "绳索",
+          "#AB6C3C": "云杉切面",
+          "#B68D55": "绳索",
+          "#D8A764": "绳索"
+        },
+        "覆草与压杆": {
+          "#3C2513": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#4F3321": {
+            "name": "云杉木",
+            "texture": "SprucePlank"
+          },
+          "#643F27": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#6E462B": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#784E39": "云杉树皮",
+          "#8C5E41": {
+            "name": "云杉原木",
+            "texture": "Wood"
+          },
+          "#8F4E23": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#A17D4B": "绳索",
+          "#AA6128": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#AB6C3C": "云杉切面",
+          "#B67C37": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#B68D55": "绳索",
+          "#C58D3C": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#D29740": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#D8A764": "绳索",
+          "#D8A94F": {
+            "name": "干草",
+            "texture": "Hay"
+          }
+        },
+        "卧草与枕边": {
+          "#8F4E23": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#AA6128": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#B67C37": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#C58D3C": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#D29740": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#D8A94F": {
+            "name": "干草",
+            "texture": "Hay"
+          },
+          "#E1B052": {
+            "name": "干草",
+            "texture": "Hay"
+          }
+        }
+      },
+      "sha256": "ae5ea4952d7972ab5c6d09dd0c6142ce7ffebf6c71f4276b5983999c254fc960",
+      "sources": {
+        "模型/04-厚草窝棚.blend": "4c966878f5cb97cbdc171a8fecbd212b404904621c39de566ab7d977da5571f2"
+      }
+    }
+  ]
+}

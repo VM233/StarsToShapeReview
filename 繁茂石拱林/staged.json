@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "繁茂石拱林",
+      "kind": "地形修改",
+      "category": "世界",
+      "profile": "terrain",
+      "mode": "series",
+      "summary": "苔湖群岛 · 种子 42。近 400 米的石峰下，主拱旁藏着一条低水路。到东湾从双岔水口穿进山腹，能看到天光穿过垂藤落在浅礁上。",
+      "cover": "迎海主拱.png",
+      "files": [
+        "迎海.terrain.json",
+        "原海面.terrain.json",
+        "水面穿行.terrain.json",
+        "海峡正面.terrain.json",
+        "贴水支洞.terrain.json",
+        "高洞远眺.terrain.json",
+        "仰望垂藤.terrain.json",
+        "外拱岩肩.terrain.json",
+        "花坡望海.terrain.json",
+        "草坡近看.terrain.json",
+        "浅滩珊瑚.terrain.json",
+        "水下礁盘.terrain.json",
+        "海峡背面.terrain.json",
+        "岩顶天窗.terrain.json",
+        "双岔水口.terrain.json",
+        "潮汐岩厅.terrain.json",
+        "天井俯瞰.terrain.json",
+        "低拱穿行.terrain.json",
+        "浅礁内湾.terrain.json",
+        "群岛俯瞰.terrain.json",
+        "实景对照.html",
+        "接入说明.md",
+        "迎海主拱.png",
+        "原海面.png",
+        "水面穿行.png",
+        "海峡正面.png",
+        "贴水支洞.png",
+        "高洞远眺.png",
+        "仰望垂藤.png",
+        "外拱岩肩.png",
+        "花坡望海.png",
+        "草坡近看.png",
+        "浅滩珊瑚.png",
+        "水下礁盘.png",
+        "海峡背面.png",
+        "岩顶天窗.png",
+        "双岔水口.png",
+        "潮汐岩厅.png",
+        "天井俯瞰.png",
+        "低拱穿行.png",
+        "浅礁内湾.png",
+        "群岛俯瞰.png"
+      ],
+      "variants": [
+        {
+          "id": "gate",
+          "title": "迎海主拱",
+          "file": "迎海.terrain.json",
+          "detail": "偏峰从主拱右侧拔起。沿着海面看穿主拱，右上方的高洞通往另一片山谷。"
+        },
+        {
+          "id": "base",
+          "title": "原海面",
+          "file": "原海面.terrain.json",
+          "detail": "同一世界、种子和机位。点「原地形」切回石拱林。"
+        },
+        {
+          "id": "pass",
+          "title": "水面穿行",
+          "file": "水面穿行.terrain.json",
+          "detail": "离水面 1.75 米。朝两岸树林之间的主拱前进，能望见后方的侧峰。"
+        },
+        {
+          "id": "crown",
+          "title": "海峡正面",
+          "file": "海峡正面.terrain.json",
+          "detail": "沿主航道看，侧崖挑出几层岩棚，悬藤后还能看到远处的石桥。"
+        },
+        {
+          "id": "tunnel",
+          "title": "贴水支洞",
+          "file": "贴水支洞.terrain.json",
+          "detail": "右崖下另有一条水路。绕过岔口的岩柱，就能穿到山背后。"
+        },
+        {
+          "id": "window",
+          "title": "高洞远眺",
+          "file": "高洞远眺.terrain.json",
+          "detail": "海拔 211 米。对岸尖峰从高洞中露出，脚下的岩层隔开了另一条水道。"
+        },
+        {
+          "id": "ceiling",
+          "title": "仰望垂藤",
+          "file": "仰望垂藤.terrain.json",
+          "detail": "悬藤从主拱顶垂落，往外可以望见海岬、浅礁和远拱。"
+        },
+        {
+          "id": "spur",
+          "title": "外拱岩肩",
+          "file": "外拱岩肩.terrain.json",
+          "detail": "沿外拱看石灰岩肩。迎风的岩肋露出灰白石面，苔藓和蕨草留在凹槽里，藤蔓垂向海峡。"
+        },
+        {
+          "id": "fore",
+          "title": "花坡望海",
+          "file": "花坡望海.terrain.json",
+          "detail": "花坡和树冠贴着近崖，往上能望见主拱的下缘。"
+        },
+        {
+          "id": "ridge",
+          "title": "草坡近看",
+          "file": "草坡近看.terrain.json",
+          "detail": "近看 10 厘米原格。绿色的苔石下是石灰岩，蕨草与紫花长在崖边。"
+        },
+        {
+          "id": "reef",
+          "title": "浅滩珊瑚",
+          "file": "浅滩珊瑚.terrain.json",
+          "detail": "贴近海面看水下的沙坡。珊瑚和水草沿礁石散布，往前是主航道。"
+        },
+        {
+          "id": "dive",
+          "title": "水下礁盘",
+          "file": "水下礁盘.terrain.json",
+          "detail": "海面下 66 厘米。向上能看见珊瑚和水草在水面的倒影。"
+        },
+        {
+          "id": "back",
+          "title": "海峡背面",
+          "file": "海峡背面.terrain.json",
+          "detail": "从山背后回望海门，迎光的远拱露在两岸之间。"
+        },
+        {
+          "id": "shaft",
+          "title": "岩顶天窗",
+          "file": "岩顶天窗.terrain.json",
+          "detail": "从深井里仰望天空，四壁的藤蔓从光下垂到阴影里。"
+        },
+        {
+          "id": "mouth",
+          "title": "双岔水口",
+          "file": "双岔水口.terrain.json",
+          "detail": "从东湾看过去，突出的岩脊把入口分成两支。沿水面绕到岩脊后方，两条水道会在山腹汇合。"
+        },
+        {
+          "id": "hall",
+          "title": "潮汐岩厅",
+          "file": "潮汐岩厅.terrain.json",
+          "detail": "两道水口绕着岩柱交汇，天井下能看到被阳光照亮的浅礁。顺着左边的天光可以回到湾口。"
+        },
+        {
+          "id": "sunwell",
+          "title": "天井俯瞰",
+          "file": "天井俯瞰.terrain.json",
+          "detail": "从开裂的岩顶俯看，光线沿垂藤落到洞底，深色岩壁之间露出一片清透的浅水。"
+        },
+        {
+          "id": "split",
+          "title": "低拱穿行",
+          "file": "低拱穿行.terrain.json",
+          "detail": "贴近水面钻过主拱一旁的低洞，绕开长满垂藤的岩脚，前方又是开阔的海峡。"
+        },
+        {
+          "id": "lagoon",
+          "title": "浅礁内湾",
+          "file": "浅礁内湾.terrain.json",
+          "detail": "峰脚之间的浅礁连成一片，沙槽绕过岩柱，向外海逐渐加深。"
+        },
+        {
+          "id": "chain",
+          "title": "群岛俯瞰",
+          "file": "群岛俯瞰.terrain.json",
+          "detail": "从海面上方 1,120 米俯瞰整片群岛，顺着近处的宽水道能找到主拱和后方的内海。"
+        }
+      ],
+      "evidence": {
+        "design": [
+          "接入说明.md"
+        ],
+        "preview": [
+          "迎海主拱.png",
+          "水面穿行.png",
+          "海峡正面.png",
+          "贴水支洞.png",
+          "高洞远眺.png",
+          "仰望垂藤.png",
+          "外拱岩肩.png",
+          "花坡望海.png",
+          "草坡近看.png",
+          "浅滩珊瑚.png",
+          "水下礁盘.png",
+          "海峡背面.png",
+          "岩顶天窗.png",
+          "浅礁内湾.png",
+          "群岛俯瞰.png"
+        ],
+        "contrast": [
+          "原海面.png",
+          "迎海主拱.png"
+        ],
+        "impact": [
+          "接入说明.md"
+        ],
+        "acceptance": [
+          "接入说明.md"
+        ]
+      }
+    }
+  ]
+}

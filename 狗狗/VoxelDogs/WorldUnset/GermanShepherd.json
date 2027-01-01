@@ -1,0 +1,305 @@
+{
+  "species": "GermanShepherd",
+  "suggestedId": "core:german_shepherd",
+  "suggestedNameKey": "creature_german_shepherd",
+  "label": "德国牧羊犬",
+  "walkStride": 0.71,
+  "runStride": 1.68,
+  "backHeight": 0.85,
+  "sharedCore": "f53bf023cf6f34038949250849bb050c5f1b94ea",
+  "cellMeters": 0.05,
+  "axes": "Blender +Z up, -Y forward",
+  "bindCells": [
+    12,
+    38,
+    26
+  ],
+  "staticVoxelCount": 2346,
+  "colorsSRGB": [
+    "#141316",
+    "#382D29",
+    "#201F22",
+    "#302E2F",
+    "#403B39",
+    "#504A47",
+    "#84502D",
+    "#A16134",
+    "#B97B43",
+    "#D29154",
+    "#E8A865",
+    "#984735",
+    "#E78668"
+  ],
+  "boneCount": 28,
+  "weightedBones": 26,
+  "sourceVertices": 1205,
+  "glbVertices": 3328,
+  "triangles": 1766,
+  "fps": 24,
+  "feet": [
+    {
+      "foot": "FrontLeftFoot",
+      "bindCenterXYZ": [
+        -0.175,
+        -0.325,
+        0.0
+      ],
+      "contact": {
+        "Walk": 0.25,
+        "Run": 0.0
+      },
+      "estimatedUnityFurthest": {
+        "Walk": 0.20833333333333334,
+        "Run": 0.8125
+      },
+      "plantedDriftMeters": {
+        "Walk": 1.1803194210902035e-07,
+        "Run": 1.9321727429133517e-07
+      }
+    },
+    {
+      "foot": "BackLeftFoot",
+      "bindCenterXYZ": [
+        -0.175,
+        0.275,
+        0.0
+      ],
+      "contact": {
+        "Walk": 0.0,
+        "Run": 0.5625
+      },
+      "estimatedUnityFurthest": {
+        "Walk": 0.9583333333333334,
+        "Run": 0.5
+      },
+      "plantedDriftMeters": {
+        "Walk": 2.0493520462572246e-07,
+        "Run": 1.5773344838598824e-07
+      }
+    },
+    {
+      "foot": "FrontRightFoot",
+      "bindCenterXYZ": [
+        0.175,
+        -0.325,
+        0.0
+      ],
+      "contact": {
+        "Walk": 0.75,
+        "Run": 0.0625
+      },
+      "estimatedUnityFurthest": {
+        "Walk": 0.7083333333333334,
+        "Run": 0.875
+      },
+      "plantedDriftMeters": {
+        "Walk": 1.436037321278505e-07,
+        "Run": 2.8226408155251903e-07
+      }
+    },
+    {
+      "foot": "BackRightFoot",
+      "bindCenterXYZ": [
+        0.175,
+        0.275,
+        0.0
+      ],
+      "contact": {
+        "Walk": 0.5,
+        "Run": 0.5
+      },
+      "estimatedUnityFurthest": {
+        "Walk": 0.4583333333333333,
+        "Run": 0.4375
+      },
+      "plantedDriftMeters": {
+        "Walk": 1.4325914268753515e-07,
+        "Run": 2.1421466922522114e-07
+      }
+    }
+  ],
+  "muzzleMeters": {
+    "Attack": {
+      "frame": 13,
+      "muzzleFront": 1.3574,
+      "lowestCornerXZGroundRange": 1.245,
+      "minHeight": 0.6473
+    },
+    "Feed": {
+      "frame": 25,
+      "muzzleFront": 0.9354,
+      "lowestCornerXZGroundRange": 0.851,
+      "minHeight": 0.0131
+    }
+  },
+  "actions": [
+    {
+      "motionId": 0,
+      "take": "Rig|Idle",
+      "name": "Idle",
+      "label": "歪头待机",
+      "blenderRange": [
+        1,
+        73
+      ],
+      "seconds": 3.0,
+      "loop": true
+    },
+    {
+      "motionId": 1,
+      "take": "Rig|Walk",
+      "name": "Walk",
+      "label": "行走",
+      "blenderRange": [
+        1,
+        25
+      ],
+      "seconds": 1.0,
+      "loop": true
+    },
+    {
+      "motionId": 2,
+      "take": "Rig|Run",
+      "name": "Run",
+      "label": "奔跑",
+      "blenderRange": [
+        1,
+        17
+      ],
+      "seconds": 0.6666666666666666,
+      "loop": true
+    },
+    {
+      "motionId": 15,
+      "take": "Rig|Alert",
+      "name": "Alert",
+      "label": "竖耳警戒",
+      "blenderRange": [
+        1,
+        25
+      ],
+      "seconds": 1.0,
+      "loop": false
+    },
+    {
+      "motionId": 14,
+      "take": "Rig|Attack",
+      "name": "Attack",
+      "label": "扑咬",
+      "blenderRange": [
+        1,
+        25
+      ],
+      "seconds": 1.0,
+      "loop": false
+    },
+    {
+      "motionId": 4,
+      "take": "Rig|Hurt",
+      "name": "Hurt",
+      "label": "受击",
+      "blenderRange": [
+        1,
+        11
+      ],
+      "seconds": 0.4166666666666667,
+      "loop": false
+    },
+    {
+      "motionId": 9,
+      "take": "Rig|Sniff",
+      "name": "Sniff",
+      "label": "循迹嗅探",
+      "blenderRange": [
+        1,
+        49
+      ],
+      "seconds": 2.0,
+      "loop": true
+    },
+    {
+      "motionId": 3,
+      "take": "Rig|Feed",
+      "name": "Feed",
+      "label": "进食",
+      "blenderRange": [
+        1,
+        49
+      ],
+      "seconds": 2.0,
+      "loop": true
+    },
+    {
+      "motionId": 16,
+      "take": "Rig|Groom",
+      "name": "Groom",
+      "label": "坐下舔爪",
+      "blenderRange": [
+        1,
+        73
+      ],
+      "seconds": 3.0,
+      "loop": true
+    },
+    {
+      "motionId": 20,
+      "take": "Rig|Pounce",
+      "name": "Pounce",
+      "label": "邀玩扑跳",
+      "blenderRange": [
+        1,
+        37
+      ],
+      "seconds": 1.5,
+      "loop": true
+    },
+    {
+      "motionId": 13,
+      "take": "Rig|Wallow",
+      "name": "Wallow",
+      "label": "蹭地抖毛",
+      "blenderRange": [
+        1,
+        65
+      ],
+      "seconds": 2.6666666666666665,
+      "loop": true
+    },
+    {
+      "motionId": 7,
+      "take": "Rig|Swim",
+      "name": "Swim",
+      "label": "游泳",
+      "blenderRange": [
+        1,
+        25
+      ],
+      "seconds": 1.0,
+      "loop": true
+    },
+    {
+      "motionId": 17,
+      "take": "Rig|Nap",
+      "name": "Nap",
+      "label": "伏地小睡",
+      "blenderRange": [
+        1,
+        73
+      ],
+      "seconds": 3.0,
+      "loop": true
+    }
+  ],
+  "verification": {
+    "exporter": "Tools/ExportCreatureArt.py",
+    "sampler": "Tools/ItemPreview/creature_mesh.py via in-memory Species entry",
+    "unityEditorVerified": false,
+    "registered": false,
+    "posesPerFile": 547,
+    "maxCornerDeltaMeters": {
+      "blend": 2.5355093091761205e-07,
+      "fbx": 1.0174483122682432e-06,
+      "glb": 5.873141951049861e-07
+    }
+  }
+}

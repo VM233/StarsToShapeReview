@@ -1,0 +1,7 @@
+{
+  "title": "外礁深坡",
+  "image": "外礁深坡.png",
+  "description": "在湾外的深水坡近看礁脊间的沙槽和珊瑚。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=deep&sea=tropical"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "浅滩珊瑚",
+  "image": "浅滩珊瑚.png",
+  "description": "沿沙槽下潜，右键或长按可区分枝状、扇形、盘状和团块珊瑚。",
+  "world": "苔湖群岛",
+  "terrain": "/terrain/relief.html?site=ocean-belts&region=2&seed=42&shot=dive&sea=tropical"
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "沙漠 · 赤沙峡谷",
+      "category": "世界",
+      "profile": "terrain",
+      "kind": "群系与地形",
+      "mode": "series",
+      "summary": "砂岩长岭沿沙丘错开，山口干沟分汊汇入盐湖。先看「沙海远望」，再切到「赤沙千岭」俯瞰整片砂岩带。方块对照保留 12 张美术原稿和两种砂岩变种。",
+      "variants": [],
+      "files": [
+        "A.terrain.json",
+        "方块选型.html",
+        "绿洲对照.jpg",
+        "方块对照.jpg",
+        "砂岩变种.jpg",
+        "岸带01全景.jpg",
+        "岸带01近景.jpg",
+        "A实景.jpg",
+        "A沙纹.jpg",
+        "A岩层.jpg",
+        "A砾沟.jpg",
+        "A盐壳.jpg",
+        "沙丘外沿.jpg",
+        "原地形.jpg",
+        "接入说明.md",
+        "美术原稿/风积沙.png",
+        "美术原稿/黄砂岩.png",
+        "美术原稿/黄砂岩石砖.png",
+        "美术原稿/黄砂岩砌石.png",
+        "美术原稿/黄砂岩覆苔.png",
+        "美术原稿/赤砂岩.png",
+        "美术原稿/赤砂岩石砖.png",
+        "美术原稿/赤砂岩砌石.png",
+        "美术原稿/赤砂岩覆苔.png",
+        "美术原稿/戈壁砾层.png",
+        "美术原稿/龟裂土.png",
+        "美术原稿/盐壳.png",
+        "物品/A/oasis_turf.vox",
+        "物品/A/dune_sand.vox",
+        "物品/A/desert_gravel.vox",
+        "物品/A/cracked_earth.vox",
+        "物品/A/salt_crust.vox",
+        "物品/A/sandstone.vox",
+        "物品/A/sandstone_brick.vox",
+        "物品/A/sandstone_masonry.vox",
+        "物品/A/sandstone_moss.vox",
+        "物品/A/red_sandstone.vox",
+        "物品/A/red_sandstone_brick.vox",
+        "物品/A/red_sandstone_masonry.vox",
+        "物品/A/red_sandstone_moss.vox"
+      ],
+      "sources": [
+        "样区.txt",
+        "风积沙.txt",
+        "砂岩.txt",
+        "层岩地貌.txt",
+        "物品/A/oasis_turf.bytes",
+        "纹理/A/oasis_turf.json",
+        "物品/A/dune_sand.bytes",
+        "纹理/A/dune_sand.json",
+        "物品/A/desert_gravel.bytes",
+        "纹理/A/desert_gravel.json",
+        "物品/A/cracked_earth.bytes",
+        "纹理/A/cracked_earth.json",
+        "物品/A/salt_crust.bytes",
+        "纹理/A/salt_crust.json",
+        "物品/A/sandstone.bytes",
+        "纹理/A/sandstone.json",
+        "物品/A/sandstone_brick.bytes",
+        "纹理/A/sandstone_brick.json",
+        "物品/A/sandstone_masonry.bytes",
+        "纹理/A/sandstone_masonry.json",
+        "物品/A/sandstone_moss.bytes",
+        "纹理/A/sandstone_moss.json",
+        "物品/A/red_sandstone.bytes",
+        "纹理/A/red_sandstone.json",
+        "物品/A/red_sandstone_brick.bytes",
+        "纹理/A/red_sandstone_brick.json",
+        "物品/A/red_sandstone_masonry.bytes",
+        "纹理/A/red_sandstone_masonry.json",
+        "物品/A/red_sandstone_moss.bytes",
+        "纹理/A/red_sandstone_moss.json"
+      ],
+      "labels": {
+        "美术原稿/风积沙.png": "风积沙 · 美术原稿",
+        "美术原稿/黄砂岩.png": "黄砂岩 · 美术原稿",
+        "美术原稿/黄砂岩石砖.png": "黄砂岩石砖 · 美术原稿",
+        "美术原稿/黄砂岩砌石.png": "黄砂岩砌石 · 美术原稿",
+        "美术原稿/黄砂岩覆苔.png": "黄砂岩覆苔 · 美术原稿",
+        "美术原稿/赤砂岩.png": "赤砂岩 · 美术原稿",
+        "美术原稿/赤砂岩石砖.png": "赤砂岩石砖 · 美术原稿",
+        "美术原稿/赤砂岩砌石.png": "赤砂岩砌石 · 美术原稿",
+        "美术原稿/赤砂岩覆苔.png": "赤砂岩覆苔 · 美术原稿",
+        "美术原稿/戈壁砾层.png": "戈壁砾层 · 美术原稿",
+        "美术原稿/龟裂土.png": "龟裂土 · 美术原稿",
+        "美术原稿/盐壳.png": "盐壳 · 美术原稿",
+        "物品/A/oasis_turf.vox": "绿洲草土 · 枯草黄",
+        "物品/A/dune_sand.vox": "风积沙",
+        "物品/A/desert_gravel.vox": "戈壁砾层",
+        "物品/A/cracked_earth.vox": "龟裂土",
+        "物品/A/salt_crust.vox": "盐壳",
+        "物品/A/sandstone.vox": "黄砂岩",
+        "物品/A/sandstone_brick.vox": "黄砂岩 · 石砖",
+        "物品/A/sandstone_masonry.vox": "黄砂岩 · 砌石",
+        "物品/A/sandstone_moss.vox": "黄砂岩 · 覆苔",
+        "物品/A/red_sandstone.vox": "赤砂岩",
+        "物品/A/red_sandstone_brick.vox": "赤砂岩 · 石砖",
+        "物品/A/red_sandstone_masonry.vox": "赤砂岩 · 砌石",
+        "物品/A/red_sandstone_moss.vox": "赤砂岩 · 覆苔",
+        "方块选型.html": "地表与砂岩 · 可旋转样块",
+        "岸带01全景.jpg": "绿洲岸带",
+        "岸带01近景.jpg": "岸边近看",
+        "A实景.jpg": "沙海远望",
+        "A沙纹.jpg": "风纹近看",
+        "A岩层.jpg": "岩层近看",
+        "A砾沟.jpg": "砾漠干沟",
+        "A盐壳.jpg": "盐壳近看",
+        "沙丘外沿.jpg": "沙丘外沿 · 散石与原地表",
+        "原地形.jpg": "原地形 · 沙海远望同机位"
+      },
+      "blockMaterials": [
+        {
+          "id": "dune_sand",
+          "name": "风积沙",
+          "kind": "surface"
+        },
+        {
+          "id": "sandstone",
+          "name": "黄砂岩",
+          "kind": "rock",
+          "moss": {
+            "mode": "conditional",
+            "substrate": "胶结牢固的砂粒面",
+            "site": "背阴的渗水石肩",
+            "avoid": "干燥掉沙的断面"
+          }
+        },
+        {
+          "id": "red_sandstone",
+          "name": "赤砂岩",
+          "kind": "rock",
+          "moss": {
+            "mode": "conditional",
+            "substrate": "稳定的红色砂岩层面",
+            "site": "阴湿的层间水缝",
+            "avoid": "曝晒的台地顶"
+          }
+        },
+        {
+          "id": "desert_gravel",
+          "name": "戈壁砾层",
+          "kind": "surface"
+        },
+        {
+          "id": "cracked_earth",
+          "name": "龟裂土",
+          "kind": "surface"
+        },
+        {
+          "id": "salt_crust",
+          "name": "盐壳",
+          "kind": "surface"
+        },
+        {
+          "id": "oasis_turf",
+          "name": "绿洲草土 · 枯草黄",
+          "kind": "surface"
+        }
+      ],
+      "evidence": {
+        "design": [
+          "接入说明.md"
+        ],
+        "preview": [
+          "方块选型.html",
+          "绿洲对照.jpg",
+          "方块对照.jpg",
+          "砂岩变种.jpg"
+        ],
+        "contrast": [
+          "岸带01全景.jpg",
+          "岸带01近景.jpg",
+          "A实景.jpg",
+          "A沙纹.jpg",
+          "A岩层.jpg",
+          "A砾沟.jpg",
+          "A盐壳.jpg",
+          "沙丘外沿.jpg",
+          "原地形.jpg"
+        ],
+        "impact": [
+          "接入说明.md"
+        ],
+        "acceptance": [
+          "接入说明.md"
+        ]
+      },
+      "cover": "A实景.jpg"
+    }
+  ]
+}

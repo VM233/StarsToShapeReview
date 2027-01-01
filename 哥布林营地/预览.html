@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>棘帽哥布林营地 · 世界未定</title>
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="probe-preview.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="playMark" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="pauseMark" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+  <symbol id="repeatMark" viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M19 6H8a5 5 0 0 0-5 5m6 11-4-4 4-4m-4 4h11a5 5 0 0 0 5-5"/></symbol>
+  <symbol id="prevMark" viewBox="0 0 24 24"><path d="M5 5v14M19 5v14L8 12Z"/></symbol>
+  <symbol id="nextMark" viewBox="0 0 24 24"><path d="M19 5v14M5 5v14l11-7Z"/></symbol>
+  <symbol id="soundMark" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+  <symbol id="muteMark" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="moveMark" viewBox="0 0 24 24"><path d="m9 6 5-2 4 5 4 1M14 5l-4 8 5 3-2 6M10 13l-5 4H2"/><circle cx="17" cy="2.5" r="1.5"/></symbol>
+  <symbol id="crest" viewBox="0 0 32 34"><path fill="currentColor" d="M14 1h4v3h3v6h-3v9h3v-5h4V9h5v7h-3v5h-4v4h-4v4h-2v4h-2v-4h-2v-4H9v-4H5v-5H2V9h5v5h4v5h3v-9h-3V4h3z"/></symbol>
+  <symbol id="center" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6m0 18h6v-6M3 15v6h6M3 3l6 6m12 12-6-6"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+  <symbol id="shelter" viewBox="0 0 24 24"><path d="M2 19h20L10 3m4 0L2 19m7 0 3-6 3 6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="boxicon" viewBox="0 0 24 24"><path d="M3 10v10h18V7l-3-3H6L3 7v3h7m4 0h7M7 4v6m10-6v6m-7-2h4v5h-4z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+</svg>
+<header>
+  <div class="identity"><svg class="logo"><use href="#crest"/></svg><div><strong>棘帽营地</strong><small>世界未定 · 模型审查</small></div></div>
+  <nav id="sites" aria-label="选择营地或单座建筑"><button id="camp" aria-pressed="false">全营</button></nav>
+  <div class="window"><button id="compare" aria-haspopup="dialog">四款对照</button><button id="present" class="icon" title="收起或展开面板" aria-label="收起或展开面板" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+  <button id="fullscreen" class="icon" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button></div>
+</header>
+<main>
+  <div id="column">
+  <section id="stage" aria-label="营地三维模型">
+    <div id="ground"></div>
+    <canvas id="world" aria-label="拖动旋转，滚轮缩放，按住 Shift 拖动平移" tabindex="0"></canvas>
+    <svg id="routes" aria-hidden="true"></svg>
+    <div id="loading" role="status">正在展开营地…</div>
+    <div id="gladeTools" class="perspective glass" aria-label="全营视图" hidden>
+      <button id="birdEye" aria-pressed="false"><svg><use href="#map"/></svg>俯视</button>
+      <button id="woods" aria-pressed="true">林木</button>
+      <button id="crew" aria-pressed="true">哥布林</button>
+      <button id="flagTour" title="到哨台看风旗挂点和试风">风旗</button>
+      <button id="tour" title="查看换哨、登台、收绳和轮休"><svg><use href="#moveMark"/></svg>看行为</button>
+    </div>
+    <div id="siteTools" class="perspective glass" aria-label="观察方式">
+      <button id="overview" aria-pressed="true"><svg><use href="#cube"/></svg>主体</button>
+      <button id="motion" aria-pressed="false"><svg><use href="#moveMark"/></svg>行为</button>
+      <button id="road" aria-pressed="false"><svg><use href="#shelter"/></svg>路边</button>
+      <button id="aerial" aria-pressed="false"><svg><use href="#map"/></svg>路线</button>
+    </div>
+    <div id="lighting" class="glass"><button id="gladeBreeze" title="风旗试风" aria-label="全营风旗试风" hidden><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h9a3 3 0 1 1-3 3"/></svg><span>风</span></button><button id="lumi" title="显示或隐藏玩家 Lumi（身高 1.70 米）" aria-label="玩家参照" aria-pressed="true" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 19v-4m12 4v-4M5 16v-4l4-3h6l4 3v4M9 12v9m6-9v9"/></svg><span>玩家</span></button><button id="raw" title="切换到无光照的体素底色" aria-pressed="false"><svg><use href="#sun"/></svg><span>自然光</span></button></div>
+    <div class="legend glass" hidden><span>主路</span><span>篱口</span><span>绕箱</span></div>
+    <div id="hint" class="glass" hidden></div>
+    <div class="scale"><div id="meter"></div><span></span></div>
+    <div class="controls glass">
+      <button id="minus" class="icon" title="缩小" aria-label="缩小">−</button>
+      <button id="percent" title="恢复初始缩放">100%</button>
+      <button id="plus" class="icon" title="放大" aria-label="放大">＋</button>
+      <b></b><button id="reset" class="icon" title="复位视角和图层" aria-label="复位视角和图层"><svg><use href="#center"/></svg></button>
+    </div>
+    <div id="cellBar" class="glass">
+      <div id="cellPath" role="group" aria-label="部件层级" aria-live="polite"></div>
+      <button id="cellLid" hidden aria-pressed="false">开盖</button>
+      <button id="cellSolo" hidden aria-pressed="false">单看</button>
+      <button id="cellInfo" aria-pressed="false" title="点按体素查看材质，也可以直接右键或长按">查材质</button>
+    </div>
+    <div id="gestures">点选部件或材料格　右键查材质　拖动旋转</div>
+  </section>
+  <div id="transport" aria-label="动画与声音时间轴" hidden>
+    <div class="playrow">
+      <button id="play" title="播放或暂停（空格）"><svg><use href="#playMark"/></svg><span>播放</span></button>
+      <button id="prevFrame" aria-label="上一帧" title="上一帧（逗号）"><svg><use href="#prevMark"/></svg></button>
+      <button id="nextFrame" aria-label="下一帧" title="下一帧（句号）"><svg><use href="#nextMark"/></svg></button>
+      <output id="counter"></output>
+      <span id="cueText"></span>
+      <button id="sound" title="开关声音" aria-label="声音" aria-pressed="true"><svg><use href="#soundMark"/></svg></button>
+      <button id="rate" title="播放速度">1×</button>
+      <button id="repeat" title="循环播放" aria-label="循环播放" aria-pressed="false"><svg><use href="#repeatMark"/></svg></button>
+    </div>
+    <div id="score">
+      <div id="ruler"></div><input type="range" min="0" step="1" value="0" aria-label="逐帧定位" id="seek">
+      <div id="soundBars"></div><i id="needle"></i>
+    </div>
+  </div>
+  </div>
+  <aside id="story" aria-label="行为预演" hidden>
+    <div id="sceneTitle"><span></span><button id="inside" hidden aria-pressed="false" title="从离地 2.1 米处剖开棚顶，查看门口和铺位">看棚内</button><button id="closeUp" aria-pressed="false"><svg><use href="#focus"/></svg><span>看近景</span></button></div>
+    <div id="cases" aria-label="切换条件"></div>
+    <section id="now">
+      <div class="relation"><span id="ordinal"></span><b id="decision"></b></div>
+      <p id="why"></p>
+      <div id="roles"></div>
+    </section>
+    <div id="graphCaption"><h2>状态与转移</h2><span>点选定位</span></div>
+    <div id="path"></div>
+  </aside>
+  <aside id="details">
+    <div class="intro">
+      <div class="eyebrow"><i></i><span id="serial"></span></div>
+      <h1 id="name"></h1>
+      <p id="subtitle"></p>
+      <button id="sheet" aria-expanded="false" aria-controls="options">细节与图层<svg><use href="#up"/></svg></button>
+    </div>
+    <div id="options">
+      <div class="facts"><small>主体尺寸</small><strong id="size"></strong><small>每格 10 cm</small></div>
+      <section class="sideblock">
+        <h2>细节近看</h2><div class="picks" id="focuses"></div>
+        <button id="lid" aria-pressed="false"><svg><use href="#boxicon"/></svg><span>打开木箱</span><small>94°</small></button>
+      </section>
+      <section id="windControls" class="sideblock" hidden>
+        <h2>断枝风旗<button id="windFocus">看挂点</button></h2>
+        <div class="gust">
+          <button id="windToggle" aria-pressed="false">试风</button>
+          <button id="windFlip" aria-pressed="false">反向</button>
+          <button id="windReset">复位</button>
+        </div>
+        <label class="pressure"><span>风力</span><input id="windPower" type="range" min="0" max="100" value="62" step="1"><output for="windPower">62%</output></label>
+        <p>三道吊绳固定在断枝上，浅色补纹随旗尾摆动。</p>
+      </section>
+      <section class="sideblock">
+        <h2>可见图层<button id="restore">全部显示</button></h2>
+        <div class="layers" id="parts"></div>
+      </section>
+      <p id="guards"></p>
+    </div>
+  </aside>
+</main>
+<dialog id="sheetView" aria-labelledby="compareTitle">
+  <div class="sheethead"><strong id="compareTitle">棘帽哥布林营地</strong><span>选一处打开三维模型</span>
+    <button id="sameScale" aria-controls="grid" aria-pressed="false">两棚同尺</button><button id="closeCompare" class="icon" aria-label="关闭对照">×</button></div>
+  <div id="grid"></div>
+</dialog>
+<noscript>三维预览需要启用 JavaScript。也可以在模型目录打开分层 VOX 或 Blender 源工程。</noscript>
+<script src="camp-data.js"></script>
+<script src="cloth-preview.js"></script>
+<script src="probe-preview.js"></script>
+<script src="stage.js"></script>
+<script src="visitor-data.js"></script>
+<script src="actors.js"></script>
+<script src="passerby.js"></script>
+<script src="rehearsal.js"></script>
+<script src="motion.js"></script>
+<script src="inspect.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

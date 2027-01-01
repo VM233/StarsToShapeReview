@@ -1,0 +1,7 @@
+{
+  "title": "繁茂石拱林 · 贴水支洞",
+  "description": "右崖下另有一条水路。绕过岔口的岩柱，就能穿到山背后。",
+  "terrain": "/terrain/relief.html?site=verdant-stacks&region=2&seed=42&shot=tunnel",
+  "world": "苔湖群岛",
+  "image": "贴水支洞.png"
+}

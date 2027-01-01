@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "path": "Animations/Idle.mp4",
+      "cues": [
+        {
+          "frame": 4,
+          "end": 32,
+          "label": "站立换气",
+          "source": "Audio/Breath.wav",
+          "gainDB": -11,
+          "rate": 1
+        },
+        {
+          "frame": 41,
+          "end": 66,
+          "label": "站立换气",
+          "source": "Audio/Breath.wav",
+          "gainDB": -14,
+          "rate": 1.12
+        }
+      ],
+      "fps": 24,
+      "frames": 72,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Walk.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "end": 11,
+          "label": "重步踩雪 · 左",
+          "source": "Audio/WalkL.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 17,
+          "end": 27,
+          "label": "重步踩雪 · 右",
+          "source": "Audio/WalkR.wav",
+          "gainDB": -6,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 32,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Run.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "end": 9,
+          "label": "奔跑踩雪 · 左",
+          "source": "Audio/RunL.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 12,
+          "end": 20,
+          "label": "奔跑踩雪 · 右",
+          "source": "Audio/RunR.wav",
+          "gainDB": -2,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 22,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Alert.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "end": 11,
+          "label": "鼻息短喷",
+          "source": "Audio/Snort.wav",
+          "gainDB": -8,
+          "rate": 1
+        },
+        {
+          "frame": 12,
+          "end": 49,
+          "label": "领地警告",
+          "source": "Audio/Roar.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 52,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Attack.mp4",
+      "cues": [
+        {
+          "frame": 5,
+          "end": 18,
+          "label": "抬臂发力",
+          "source": "Audio/Heave.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 13,
+          "end": 25,
+          "label": "双拳砸地",
+          "source": "Audio/Slam.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 36,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Scratch.mp4",
+      "cues": [
+        {
+          "frame": 2,
+          "end": 10,
+          "label": "鼻息短喷",
+          "source": "Audio/Snort.wav",
+          "gainDB": -5,
+          "rate": 1.14
+        },
+        {
+          "frame": 11,
+          "end": 19,
+          "label": "手臂破风",
+          "source": "Audio/Sweep.wav",
+          "gainDB": -2,
+          "rate": 0.96
+        }
+      ],
+      "fps": 24,
+      "frames": 32,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Pounce.mp4",
+      "cues": [
+        {
+          "frame": 2,
+          "end": 20,
+          "label": "压喉蓄力",
+          "source": "Audio/Growl.wav",
+          "gainDB": -4,
+          "rate": 1.13
+        },
+        {
+          "frame": 13,
+          "end": 23,
+          "label": "后脚蹬雪",
+          "source": "Audio/Spring.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 23,
+          "end": 39,
+          "label": "扑击落地",
+          "source": "Audio/Land.wav",
+          "gainDB": 0,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 42,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Hurt.mp4",
+      "cues": [
+        {
+          "frame": 1,
+          "end": 11,
+          "label": "受击短吼",
+          "source": "Audio/Hurt.wav",
+          "gainDB": -3,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 14,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Feed.mp4",
+      "cues": [
+        {
+          "frame": 23,
+          "end": 48,
+          "label": "咬雪吞咽",
+          "source": "Audio/Chew.wav",
+          "gainDB": -5,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 60,
+      "recorded": true
+    },
+    {
+      "path": "Animations/Nap.mp4",
+      "cues": [
+        {
+          "frame": 3,
+          "end": 61,
+          "label": "伏地鼾声",
+          "source": "Audio/Snore.wav",
+          "gainDB": -12,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 72,
+      "recorded": true
+    },
+    {
+      "path": "Preview/Frostback.mp4",
+      "cues": [
+        {
+          "frame": 4,
+          "end": 32,
+          "label": "站立换气",
+          "source": "Audio/Breath.wav",
+          "gainDB": -11,
+          "rate": 1
+        },
+        {
+          "frame": 41,
+          "end": 66,
+          "label": "站立换气",
+          "source": "Audio/Breath.wav",
+          "gainDB": -14,
+          "rate": 1.12
+        },
+        {
+          "frame": 73,
+          "end": 83,
+          "label": "重步踩雪 · 左",
+          "source": "Audio/WalkL.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 89,
+          "end": 99,
+          "label": "重步踩雪 · 右",
+          "source": "Audio/WalkR.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 105,
+          "end": 115,
+          "label": "重步踩雪 · 左",
+          "source": "Audio/WalkL.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 121,
+          "end": 131,
+          "label": "重步踩雪 · 右",
+          "source": "Audio/WalkR.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 137,
+          "end": 145,
+          "label": "奔跑踩雪 · 左",
+          "source": "Audio/RunL.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 148,
+          "end": 156,
+          "label": "奔跑踩雪 · 右",
+          "source": "Audio/RunR.wav",
+          "gainDB": -2,
+          "rate": 1
+        },
+        {
+          "frame": 159,
+          "end": 167,
+          "label": "奔跑踩雪 · 左",
+          "source": "Audio/RunL.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 170,
+          "end": 178,
+          "label": "奔跑踩雪 · 右",
+          "source": "Audio/RunR.wav",
+          "gainDB": -2,
+          "rate": 1
+        },
+        {
+          "frame": 181,
+          "end": 189,
+          "label": "奔跑踩雪 · 左",
+          "source": "Audio/RunL.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 192,
+          "end": 200,
+          "label": "奔跑踩雪 · 右",
+          "source": "Audio/RunR.wav",
+          "gainDB": -2,
+          "rate": 1
+        },
+        {
+          "frame": 203,
+          "end": 213,
+          "label": "鼻息短喷",
+          "source": "Audio/Snort.wav",
+          "gainDB": -8,
+          "rate": 1
+        },
+        {
+          "frame": 214,
+          "end": 251,
+          "label": "领地警告",
+          "source": "Audio/Roar.wav",
+          "gainDB": 0,
+          "rate": 1
+        },
+        {
+          "frame": 259,
+          "end": 272,
+          "label": "抬臂发力",
+          "source": "Audio/Heave.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 267,
+          "end": 279,
+          "label": "双拳砸地",
+          "source": "Audio/Slam.wav",
+          "gainDB": 0,
+          "rate": 1
+        },
+        {
+          "frame": 299,
+          "end": 312,
+          "label": "慢放 · 抬臂发力",
+          "source": "Audio/Heave.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 315,
+          "end": 327,
+          "label": "慢放 · 双拳砸地",
+          "source": "Audio/Slam.wav",
+          "gainDB": 0,
+          "rate": 1
+        },
+        {
+          "frame": 364,
+          "end": 372,
+          "label": "鼻息短喷",
+          "source": "Audio/Snort.wav",
+          "gainDB": -5,
+          "rate": 1.14
+        },
+        {
+          "frame": 373,
+          "end": 381,
+          "label": "手臂破风",
+          "source": "Audio/Sweep.wav",
+          "gainDB": -2,
+          "rate": 0.96
+        },
+        {
+          "frame": 396,
+          "end": 414,
+          "label": "压喉蓄力",
+          "source": "Audio/Growl.wav",
+          "gainDB": -4,
+          "rate": 1.13
+        },
+        {
+          "frame": 407,
+          "end": 417,
+          "label": "后脚蹬雪",
+          "source": "Audio/Spring.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 417,
+          "end": 433,
+          "label": "扑击落地",
+          "source": "Audio/Land.wav",
+          "gainDB": 0,
+          "rate": 1
+        },
+        {
+          "frame": 437,
+          "end": 447,
+          "label": "受击短吼",
+          "source": "Audio/Hurt.wav",
+          "gainDB": -3,
+          "rate": 1
+        },
+        {
+          "frame": 473,
+          "end": 498,
+          "label": "咬雪吞咽",
+          "source": "Audio/Chew.wav",
+          "gainDB": -5,
+          "rate": 1
+        },
+        {
+          "frame": 513,
+          "end": 571,
+          "label": "伏地鼾声",
+          "source": "Audio/Snore.wav",
+          "gainDB": -12,
+          "rate": 1
+        }
+      ],
+      "fps": 24,
+      "frames": 726,
+      "recorded": true
+    }
+  ]
+}
