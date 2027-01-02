@@ -1,8 +1,8 @@
 {
   "title": "倒悬琥珀林",
   "world": "雾杉盆地",
-  "terrain": "/terrain/relief.html?site=amber-grove&region=0&seed=42&shot=hall",
-  "description": "沿碎岩坡穿过低矮岩口，进入枯木倒悬的大岩厅。仰看粗根探入岩层，从林下看高拱和树冠，飞近寻找透出暖光的琥珀。用种子 42 选「树心近看」，右键发光的裂口试挖，再看熄灭的木腔与树下的掉落。",
+  "terrain": "/terrain/?site=amber-grove&region=0&seed=42&shot=hall",
+  "description": "在雾杉盆地的山坡寻找岩口。沿碎岩坡进入地下林厅，仰看扎入岩层的枯树。用「地点」里的「找树心」定位含心树，右键发光裂口试挖，再到树下拾取琥珀。",
   "relief": {
     "version": 1,
     "land": {
@@ -155,40 +155,16 @@
           ]
         }
       ],
-      "planting": [
-        {
-          "name": "林缘乔木",
-          "model": "tree",
-          "forms": [
-            0,
-            2,
-            9,
-            10,
-            11
-          ],
-          "zone": 1,
-          "step": 61,
-          "rate": 0.73,
-          "min": 0,
-          "max": 300
-        },
-        {
-          "name": "坡地草丛",
-          "model": "ground",
-          "forms": [
-            0,
-            2,
-            4,
-            6,
-            9
-          ],
-          "zone": 1,
-          "step": 9,
-          "rate": 0.68,
-          "min": 0,
-          "max": 300
-        }
-      ]
+      "generation": {
+        "divisions": 6,
+        "materials": [
+          26,
+          2
+        ],
+        "bed": 26,
+        "minimumCover": 200
+      },
+      "planting": []
     },
     "shots": [
       {
@@ -249,7 +225,8 @@
           1.5500000000000003,
           -0.23
         ],
-        "fov": 53
+        "fov": 53,
+        "focus": "deposit"
       },
       {
         "id": "ledge",
@@ -283,18 +260,33 @@
       },
       {
         "id": "ridge",
-        "name": "地表对照",
+        "name": "地表洞口",
         "eye": [
           18,
-          17,
-          -32
+          28,
+          -36
         ],
         "target": [
           0,
           4,
-          -6
+          -9
         ],
         "fov": 60
+      },
+      {
+        "id": "valley",
+        "name": "周围山谷",
+        "eye": [
+          -40,
+          72,
+          -110
+        ],
+        "target": [
+          0,
+          5,
+          -8
+        ],
+        "fov": 57
       }
     ]
   },

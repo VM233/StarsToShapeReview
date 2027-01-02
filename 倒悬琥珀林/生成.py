@@ -9,7 +9,7 @@ import numpy as np
 from 树形 import HERE, STOCK, EMISSION, models, palette
 
 TITLE = HERE.name
-URL = '/terrain/relief.html?site=amber-grove&region=0&seed=42'
+URL = '/terrain/?site=amber-grove&region=0&seed=42'
 FIELD = '岩厅.terrain.json'
 GUIDE = '接入方案.md'
 N, WINDOW = 600, 480
@@ -50,7 +50,8 @@ def viewpoints(roof, floor):
         ('heart','树心近看',[.36,h-1.88,-2.23],[.05,h-1.65,-.23],53),
         ('ledge','树冠之间',[-13.5,-5.3,8.2],[2,-3.1,0],69),
         ('mouth','入口回望',walk(0,-5),[0,3.2,-19],68),
-        ('ridge','地表对照',[18,17,-32],[0,4,-6],60)]
+        ('ridge','地表洞口',[18,28,-36],[0,4,-9],60),
+        ('valley','周围山谷',[-40,72,-110],[0,5,-8],57)]
 
 
 def dump(path, data):
@@ -201,7 +202,7 @@ def hall(plants):
     textures = b''.join(texture(row[2],i) for i,row in enumerate(SURFACES))
     views = viewpoints(roof,floor)
     for key,_,(x,y,z),_,_ in views:
-        if key!='ridge':
+        if key not in ('ridge','valley'):
             a,b = int(x*10)+N//2,int(z*10)+N//2
             assert air[b,a] and floor[b,a]+5<10*y<roof[b,a]-5, key
     return b''.join(part.tobytes() for part in parts)+textures+b'[]', views
@@ -221,14 +222,16 @@ def generate():
         materials=[r[0] for r in SURFACES],zones=ZONES,
         openings=dict(x=cut,z=cut,width=WINDOW,height=WINDOW,lining=4),cavePlants=cave,
         looks=[dict(id='A',name='岩屑与枯木',bases=[f'{r[2][0]:06x}' for r in SURFACES])],
-        planting=[dict(name='林缘乔木',model='tree',forms=[0,2,9,10,11],zone=1,step=61,rate=.73,min=0,max=300),
-                  dict(name='坡地草丛',model='ground',forms=[0,2,4,6,9],zone=1,step=9,rate=.68,min=0,max=300)])
+        generation=dict(divisions=6,materials=[26,2],bed=26,minimumCover=200),planting=[])
     register(units, land, views)
 
 
 def register(units, land, views):
     shots = [dict(id=i,name=n,eye=eye,target=target,fov=fov) for i,n,eye,target,fov in views]
-    desc = '沿碎岩坡穿过低矮岩口，进入枯木倒悬的大岩厅。仰看粗根探入岩层，从林下看高拱和树冠，飞近寻找透出暖光的琥珀。用种子 42 选「树心近看」，右键发光的裂口试挖，再看熄灭的木腔与树下的掉落。'
+    for shot in shots:
+        if shot['id']=='heart':
+            shot['focus']='deposit'
+    desc = '在雾杉盆地的山坡寻找岩口。沿碎岩坡进入地下林厅，仰看扎入岩层的枯树。用「地点」里的「找树心」定位含心树，右键发光裂口试挖，再到树下拾取琥珀。'
     site = dict(title=TITLE,world='雾杉盆地',terrain=URL+'&shot=hall',description=desc,
                 relief=dict(version=1,land=land,shots=shots))
     def shots_on_disk(*names):
