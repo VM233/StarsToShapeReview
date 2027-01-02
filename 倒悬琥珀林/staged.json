@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "title": "倒悬琥珀林",
+      "category": "世界",
+      "profile": "terrain",
+      "kind": "群系与地形",
+      "summary": "沿林坡进入岩厅，仰看扣住石顶的根与下垂的叶帘。种子 42 选「树心近看」，右键蜜黄色裂口试挖，再到树下拾取琥珀。",
+      "mode": "series",
+      "cover": "林厅全貌.jpg",
+      "files": [
+        "岩厅.terrain.json",
+        "接入方案.md",
+        "林厅全貌.jpg",
+        "树心近看.jpg",
+        "地表试验.jpg",
+        "地表原貌.jpg",
+        "展枝倒悬树.vox",
+        "展枝倒悬树·含心.vox",
+        "偏冠倒悬树.vox",
+        "偏冠倒悬树·含心.vox",
+        "长帘倒悬树.vox",
+        "长帘倒悬树·含心.vox",
+        "琥珀.vox",
+        "青岩蕨.vox",
+        "嫩岩蕨.vox"
+      ],
+      "sources": [
+        "洞内植被.txt",
+        "洞室地表.txt"
+      ],
+      "labels": {
+        "岩厅.terrain.json": "进入林厅 · 可试挖"
+      },
+      "variants": [
+        {
+          "id": "hall",
+          "title": "进入林厅 · 可试挖",
+          "file": "岩厅.terrain.json",
+          "detail": "沿林坡进入岩厅，仰看扣住石顶的根与下垂的叶帘。种子 42 选「树心近看」，右键蜜黄色裂口试挖，再到树下拾取琥珀。"
+        },
+        {
+          "id": "展枝倒悬树.vox",
+          "title": "展枝倒悬树",
+          "file": "展枝倒悬树.vox",
+          "detail": "支撑断裂时复核连接。仅有木芯，不能采出琥珀。"
+        },
+        {
+          "id": "展枝倒悬树·含心.vox",
+          "title": "展枝倒悬树·含心",
+          "file": "展枝倒悬树·含心.vox",
+          "detail": "支撑断裂时复核连接。只有树心单独产琥珀。"
+        },
+        {
+          "id": "偏冠倒悬树.vox",
+          "title": "偏冠倒悬树",
+          "file": "偏冠倒悬树.vox",
+          "detail": "支撑断裂时复核连接。仅有木芯，不能采出琥珀。"
+        },
+        {
+          "id": "偏冠倒悬树·含心.vox",
+          "title": "偏冠倒悬树·含心",
+          "file": "偏冠倒悬树·含心.vox",
+          "detail": "支撑断裂时复核连接。只有树心单独产琥珀。"
+        },
+        {
+          "id": "长帘倒悬树.vox",
+          "title": "长帘倒悬树",
+          "file": "长帘倒悬树.vox",
+          "detail": "支撑断裂时复核连接。仅有木芯，不能采出琥珀。"
+        },
+        {
+          "id": "长帘倒悬树·含心.vox",
+          "title": "长帘倒悬树·含心",
+          "file": "长帘倒悬树·含心.vox",
+          "detail": "支撑断裂时复核连接。只有树心单独产琥珀。"
+        },
+        {
+          "id": "琥珀.vox",
+          "title": "琥珀",
+          "file": "琥珀.vox",
+          "detail": "拾取后整块从地面移除。"
+        },
+        {
+          "id": "青岩蕨.vox",
+          "title": "青岩蕨",
+          "file": "青岩蕨.vox",
+          "detail": "失去根下支撑时移除，不掉琥珀。"
+        },
+        {
+          "id": "嫩岩蕨.vox",
+          "title": "嫩岩蕨",
+          "file": "嫩岩蕨.vox",
+          "detail": "失去根下支撑时移除，不掉琥珀。"
+        }
+      ],
+      "blockMaterials": [
+        {
+          "id": "cave_moss",
+          "kind": "surface",
+          "name": "潮湿苔床"
+        },
+        {
+          "id": "leaf_mould",
+          "kind": "surface",
+          "name": "褐叶腐殖土"
+        }
+      ],
+      "checks": [
+        {
+          "id": "ceiling",
+          "title": "倒悬树与顶根",
+          "detail": "检查三种轮廓、抱岩根、干内树心与拆下后的木质。"
+        },
+        {
+          "id": "extraction",
+          "title": "采掘与掉落",
+          "detail": "普通树不掉琥珀。含心树只掉一次，落地可拾取。"
+        }
+      ],
+      "evidence": {
+        "location": [
+          "岩厅.terrain.json"
+        ],
+        "impact": [
+          "接入方案.md"
+        ],
+        "acceptance": [
+          "接入方案.md"
+        ],
+        "contrast": [
+          "地表试验.jpg",
+          "地表原貌.jpg"
+        ],
+        "ceiling": [
+          "展枝倒悬树.vox",
+          "展枝倒悬树·含心.vox",
+          "偏冠倒悬树.vox",
+          "偏冠倒悬树·含心.vox",
+          "长帘倒悬树.vox",
+          "长帘倒悬树·含心.vox"
+        ],
+        "extraction": [
+          "岩厅.terrain.json",
+          "琥珀.vox"
+        ]
+      }
+    }
+  ]
+}
