@@ -36815,6 +36815,93 @@
           "poster": "cbfdaaf4825b56f1b1e1f96a28e4328a68565180cd3a8d5b3b33e2b28b1b1d3f"
         }
       ]
+    },
+    "world-types": {
+      "updated": 1798858973535,
+      "partial": false,
+      "media": [
+        {
+          "id": "df683bf9f2628480f280ec8e",
+          "updated": 1798858973535,
+          "label": "spiral-42-en",
+          "mime": "image/png",
+          "details": {},
+          "content": "f871e7f2387b8c3d4dc27a44e9aebbbcfc9a723c1580b300a14d61a6dd5cd10b",
+          "poster": "fd587f8079506b53ce25196f8d755e28a91b0f0363c15242004eec067e05f843"
+        },
+        {
+          "id": "0b734d6e42f88134707cd289",
+          "updated": 1798858973535,
+          "label": "spiral-42-ja",
+          "mime": "image/png",
+          "details": {},
+          "content": "47ce319ad2892ea683615336a69dcbd13665d3922f63a0b46e21d462885334ef",
+          "poster": "0bbbdd50a4e913b168ac96843159b5a595dbba004bb841d1e0cf69bfd5eadfe2"
+        },
+        {
+          "id": "6825d6a9f7f83359d0af0b39",
+          "updated": 1798858973535,
+          "label": "spiral-42-zh-CN",
+          "mime": "image/png",
+          "details": {},
+          "content": "175294a89d9895903c596dcfff8499cf8e9db6141fd4806b46d6f6676a091218",
+          "poster": "8448b7d7a9b08361dd2eef4b681ea8acb362b105414d65ba426c7532092f0153"
+        },
+        {
+          "id": "e28e78089be2c1e366394e55",
+          "updated": 1798858973535,
+          "label": "spiral-mistwood",
+          "mime": "image/png",
+          "details": {},
+          "content": "11f91af27fa5ca14e244c605f0454c1e421ac02e31b06f05ac628e7db5d56c73",
+          "poster": "f1efce797a2b924447b2d5a39bbacb54ac90cdb4e75e699bb056c2581a12898f"
+        },
+        {
+          "id": "05b03f2f428403083d945767",
+          "updated": 1798858973535,
+          "label": "spiral-options",
+          "mime": "image/png",
+          "details": {},
+          "content": "e2f42b5dd2841e7c90dcb1a6127d572218154cf4ffbc61e80f24e30870cec94c",
+          "poster": "986bcc9a3e58f2b59791db7621a76804102e874354a89933cf7d5e90777f96a3"
+        },
+        {
+          "id": "317c0538b30b137d7249188a",
+          "updated": 1798858973535,
+          "label": "spiral-resumed",
+          "mime": "image/png",
+          "details": {},
+          "content": "88cb8eaefd0b1f6241d5fd9036a2986f7172365a4ff94a0987a0f9ff147a9baa",
+          "poster": "8d62983f07c3cf46738e217f55c255f686fc61440dae48ef25f60d9287c316e4"
+        },
+        {
+          "id": "7c7118a6ef25c5ad79c91b1f",
+          "updated": 1798858973535,
+          "label": "spiral-save",
+          "mime": "image/png",
+          "details": {},
+          "content": "44e3a3b30b7569461f703b89af9c41faf5fae79819b60c273f23c0109e118671",
+          "poster": "45a8c76623449ca9587961f777c5165d0bdbc42f5fcc36a67a29f74fd13faf8b"
+        },
+        {
+          "id": "bb898cea80f7cae5548ebf87",
+          "updated": 1798858973535,
+          "label": "spiral-travel",
+          "mime": "image/png",
+          "details": {},
+          "content": "70b97a8273b00f66a94f408ecc047cbf791b1413c600fd9faf5c86a5de1ea49b",
+          "poster": "9505e078e1099ff7887efe712d496227c7102ba01889be26c963d9ab7bc151f1"
+        },
+        {
+          "id": "d23654c0887d456c154ff20c",
+          "updated": 1798858973535,
+          "label": "standard-42",
+          "mime": "image/png",
+          "details": {},
+          "content": "bf137412d3abe89ff22c6f8e62f61b5abbb1e90c31f00825d614f800a07f7c37",
+          "poster": "432462ef27c3c996b9757d188f5881acdc23f6b9043a403aa9cd12720a30c4a6"
+        }
+      ]
     }
   }
 }
