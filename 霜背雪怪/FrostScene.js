@@ -4,7 +4,7 @@ function frostScene(canvas, data) {
   const gl = canvas.getContext('webgl2',{alpha:false,antialias:true,stencil:true});
   if(!gl)throw Error('此设备没有 WebGL 2。可切换到视频查看投掷与爆炸。');
   const {fps,dig,leap,land,release,contact,end,radius,duration,pulse}=data;
-  const {sin,cos,PI,min,max,abs,pow,sqrt}=Math, tau=2*PI;
+  const {sin,cos,PI,min,max,abs,sqrt}=Math, tau=2*PI;
   const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
   const poses=unpack(data.poses,Float32Array),grips=unpack(data.grips,Float32Array);
   const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
@@ -53,8 +53,7 @@ function frostScene(canvas, data) {
       gl_Position=vec4(xy,clamp(project(pos).z,-.999,.999),1.);
     }`,`
     in vec3 pos;
-    uniform vec3 pivot,ball;
-    uniform float age, radius, beat, falloff, shine, fracture, imprint;
+    uniform vec3 pivot;
     out vec4 color;
     float hash(vec2 p){
       vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
@@ -62,41 +61,17 @@ function frostScene(canvas, data) {
       return fract((p3.x+p3.y)*p3.z);
     }
     void main(){
+      // Ten-centimetre snow and exposed slate. No animated decals.
       vec2 tile=floor(pos.xz*10.);
-      vec2 p=(tile+.5)*.1;
-      float snow=hash(floor(tile*.2))*.55+hash(tile)*.25+hash(floor(tile*.05))*.2;
-      float ambient=exp(-.025*dot(p-pivot.xz,p-pivot.xz));
-      vec3 c=mix(vec3(.056,.106,.182),vec3(.265,.389,.519),ambient*(.81+.26*snow));
-      float nearBody=length(p*vec2(.55,1.));
-      c*=1.-.38*exp(-1.6*nearBody*nearBody);
-      vec2 q=p-vec2(0.,8.);
-      float r=length(q),angle=atan(q.y,q.x);
-      vec2 b=p-ball.xz;
-      c+=vec3(.00,.35,.44)*shine*exp(-dot(b,b)*1.15)/(1.+ball.y*ball.y);
-      vec2 torn=p-vec2(0.,1.89);
-      float dist=length(torn);
-      if(dist<1.9 && imprint>0.){
-        float cracks=abs(sin(atan(torn.y,torn.x)*5.+floor(dist*5.)*.23+snow*.6));
-        c*=1.-.65*imprint*(1.-smoothstep(.45,.88,dist+snow*.12));
-        c+=vec3(.12,.69,.96)*fracture*(1.-smoothstep(.38,1.76,dist))*
-           ((1.-smoothstep(.08,.28,cracks))+.32+exp(-8.*abs(dist-.79)));
-      }
-      if(age>=0. && falloff>0.){
-        float wave=radius*(1.-exp(-age*9.));
-        float edge=r+.125*(snow-.5);
-        float rim=exp(-18.*abs(edge-wave));
-        float sector=mod(angle+.523599,1.047198)-.523599;
-        vec2 branch=vec2(cos(sector),abs(sin(sector)))*r;
-        float forks=abs(mod(branch.x-branch.y*.78+.33,.66)-.33);
-        float vein=1.-smoothstep(.012,.122,min(branch.y,max(forks,branch.y-.42)));
-        float spread=1.-smoothstep(wave-.09,wave+.04,edge);
-        vec3 ice=mix(vec3(.027,.224,.436),vec3(.173,.732,.843),.28+snow*.42+.18*cos(11.*r+angle*3.));
-        ice+=vec3(.46,.47,.45)*(vein*.75+pow(r/radius,4.)*.16);
-        c=mix(c,ice,spread*falloff);
-        float ripple=exp(-9.*abs(r-beat*radius*2.))*(1.-smoothstep(.39,.59,beat));
-        c+=falloff*(vec3(.66,.9,1.)*(rim*.76+ripple*.49)+vec3(.26,.69,1.)*exp(-r*r*.26-age*5.));
-      }
-      color=vec4(c,1.);
+      float bed=hash(floor(tile*.125));
+      float chips=hash(floor((tile+2.)*.333));
+      float grain=hash(tile);
+      float snow=bed*.37+chips*.45+grain*.18;
+      vec3 c=mix(vec3(.23,.30,.38),vec3(.34,.42,.49),snow);
+      if(snow>.78)c+=vec3(.056,.064,.067);
+      vec2 d=(tile+.5)*.1-pivot.xz;
+      float depth=dot(d,d);
+      color=vec4(mix(vec3(.071,.11,.16),c,1./(1.+.021*depth)),1.);
     }`);
   const solid=program(projection+`
     layout(location=0) in vec3 v;
@@ -109,13 +84,16 @@ function frostScene(canvas, data) {
     layout(location=7) in vec4 ink;
     uniform mat4 skin[24],object;
     uniform bool rig,shadow;
+    uniform float iceOpacity;
     out vec3 normal,position;
     flat out vec4 paint;
+    flat out float grazing;
     mat3 rotate(vec3 a){
       vec3 s=sin(a),c=cos(a);
       return mat3(c.z,s.z,0,-s.z,c.z,0,0,0,1)*mat3(c.y,0,-s.y,0,1,0,s.y,0,c.y)*mat3(1,0,0,0,c.x,s.x,0,-s.x,c.x);
     }
     void main(){
+      grazing=0.;
       if(rig){
         mat4 bone=skin[int(joint)];
         position=(bone*vec4(v*.05,1)).xyz;
@@ -126,48 +104,45 @@ function frostScene(canvas, data) {
         position=(object*vec4(offset+rot*(v*size),1)).xyz;
         normal=mat3(object)*rot*n;
         paint=ink;
+        if(iceOpacity>0.){
+          vec3 radial=mat3(object)*normalize(offset);
+          grazing=1.-smoothstep(.08,.60,abs(dot(eye,radial)));
+        }
       }
       if(shadow)position=vec3(position.x+position.y*.49,.004,position.z-position.y*.36);
       gl_Position=project(position);
     }`,`
     in vec3 normal,position;
     flat in vec4 paint;
-    uniform vec3 ball;
-    uniform float shine,flash;
+    flat in float grazing;
+    uniform float iceOpacity;
     uniform bool shadow;
+    uniform vec3 eye;
     out vec4 color;
     void main(){
-      if(shadow){color=vec4(.028,.067,.139,.45);return;}
+      if(shadow){color=vec4(.048,.089,.143,iceOpacity>0.?.20:.42);return;}
       vec3 l=normalize(vec3(-.49,1.,.36));
       vec3 n=normalize(normal);
       float diffuse=max(0.,dot(l,n));
       float rim=max(0.,dot(normalize(vec3(.66,.49,-.75)),n));
       float side=max(0.,dot(normalize(vec3(1.,.37,.56)),n));
+      if(iceOpacity>0.){
+        // A single flat tint per face. The ground and hands are already in
+        // the colour buffer. Milky cracks transmit less than clear ice.
+        float milk=smoothstep(.66,.88,paint.r);
+        float edge=pow(1.-clamp(dot(eye,n),0.,1.),5.);
+        vec3 sky=mix(vec3(.58,.79,.95),vec3(.96,1.,1.),max(0.,n.y));
+        vec3 c=paint.rgb*(vec3(.63,.78,.91)+.48*diffuse+.14*side);
+        c=mix(c,sky,.024+.045*edge+.40*grazing);
+        float a=mix(iceOpacity,.85,max(milk,grazing));
+        color=vec4(min(c,vec3(1.)),a);
+        return;
+      }
       float ao=mix(.68,1.,smoothstep(0.,.56,position.y));
       vec3 base=paint.rgb*(vec3(.55,.65,.8)+vec3(.57,.54,.43)*diffuse+vec3(.14,.13,.16)*side);
       base+=vec3(.17,.28,.35)*rim*rim;
-      vec3 delta=ball-position;
-      float light=shine*max(dot(n,normalize(delta)),0.)/(.32+dot(delta,delta));
-      base+=vec3(.02,.42,.49)*light;
-      base+=vec3(.22,.55,.75)*flash/(1.+length(position.xz-vec2(0.,8.)));
-      base+=paint.a*vec3(.45,.76,.96);
       base=min(base,vec3(.86))+.14*(1.-exp(-max(base-.86,vec3(0.))*5.));
-      color=vec4(base*ao,1.);
-    }`);
-  const halo=program(projection+`
-    out vec2 uv;
-    uniform vec3 center;
-    uniform float extent;
-    void main(){
-      uv=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
-      gl_Position=project(center+extent*(uv.x*right+uv.y*up));
-    }`,`
-    in vec2 uv;
-    uniform float strength;
-    out vec4 color;
-    void main(){
-      float d=dot(uv,uv);
-      color=vec4(vec3(.16,.76,1.)*strength*max(0.,exp(-d*5.)-.007),1.);
+      color=vec4(base*mix(ao,1.,paint.a),1.);
     }`);
   function input(slot,size,array,type,normalized=false,divisor=0,stride=0,offset=0){
     if(array){
@@ -207,8 +182,8 @@ function frostScene(canvas, data) {
     for(let i=0;i<4;i++)input(4+i,i===3?4:3,null,gl.FLOAT,false,1,52,i*12);
     return {
       reset(){used=0},
-      add(x,y,z,w,h,d,r,g,b,light=0,ax=0,ay=0,az=0){
-        rows.set([x,y,z,w,h,d,ax,ay,az,r,g,b,light],used++*13);
+      add(x,y,z,w,h,d,r,g,b,exposure=0,ax=0,ay=0,az=0){
+        rows.set([x,y,z,w,h,d,ax,ay,az,r,g,b,exposure],used++*13);
       },
       upload(){
         gl.bindBuffer(gl.ARRAY_BUFFER,buf);
@@ -222,99 +197,188 @@ function frostScene(canvas, data) {
       }
     };
   }
-  const bomb=batch(data.ice.length),chips=batch(640);
-  for(const [x,y,z,r,g,b] of data.ice)bomb.add(x*.05,y*.05,z*.05,.05,.05,.05,r/255,g/255,b/255);
-  bomb.upload();
   const noise=i=>{const v=sin(i*57.721+1.971)*9014.713;return v-Math.floor(v)};
-  function frost(k,age,p){
-    // Two knuckles meet the snow at the same time. The extraction throws
-    // coarse clods upwards. The landing throws powder out along the ground.
-    for(const [at,x0,z0,n,power] of [[dig,1.12,1.54,54,3.3],[16,.5,2.05,80,5.6],
-        [leap,.28,.05,38,2.6],[land,1.16,2.24,64,3.6]]){
+  const rock=[.20,.30,.39],blue=[.32,.57,.73],ice=[.54,.78,.88],rime=[.77,.91,.95],snow=[.95,.98,.97];
+  const chips=batch(850);
+  function solidIce(cells,origin){
+    const mesh=batch(cells.length);
+    for(const [x,y,z,r,g,b] of cells){
+      mesh.add(x*.05-origin[0],y*.05-origin[1],z*.05-origin[2],.05,.05,.05,r/255,g/255,b/255,.70);
+    }
+    mesh.upload();
+    return mesh;
+  }
+  const bomb=solidIce(data.ice,[0,0,0]);
+  // The fracture boundaries were cut through the full VOX, including its
+  // interior. Each fragment keeps its own pivot and rigid spin until impact.
+  const shards=data.shards.map((cells,i)=>{
+    const [x,y,z]=[0,1,2].map(axis=>cells.reduce((s,v)=>s+v[axis],0)*.05/cells.length);
+    const mesh=solidIce(cells,[x,y,z]),pose=I.slice();
+    const speed=2.3+noise(i+64)*3.8;
+    const vx=x*speed,vy=1.25+y*2.2+noise(i)*2.65,vz=z*speed+.65;
+    const pitch=(noise(i+8)-.5)*15,turn=(noise(i+27)-.5)*9;
+    return age=>{
+      const t=age;
+      const height=target[1]+y+vy*t-4.905*t*t;
+      if(height<.11)return;
+      const c=cos(pitch*t),s=sin(pitch*t),u=cos(turn*t),v=sin(turn*t);
+      pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x+vx*(t+.028),height,target[2]+z+vz*(t+.028),1]);
+      mesh.draw(pose);
+    };
+  });
+
+  function block(x,y,z,size,rgb,spin=0,yaw=0,roll=0){
+    chips.add(x,y,z,size,size,size,...rgb,.75,spin,yaw,roll);
+  }
+  // Discrete clods, sampled from their point of release. Reverse playback
+  // and a seek into the middle of a pulse never depend on prior frames.
+  function scatter(t,x0,y0,z0,n,power,speed,seed,broken=false){
+    if(t<0||t>1.5)return;
+    for(let i=0;i<n;i++){
+      const id=seed+i,a=tau*noise(id),r=.12+noise(id+103)*.21+t*speed*(.3+.7*noise(id+24));
+      const size=i%9===0?.15:i%3===0?.10:.05;
+      const y=y0+size*.5+power*t*(.2+.8*noise(id+51))-4.905*t*t;
+      if(y<size*.5)continue;
+      const x=x0+r*cos(a),z=z0+r*sin(a);
+      const color=broken&&i%3!==0?(i%2?ice:blue):i%4?rime:snow;
+      block(x,y,z,size,color,t*6,a,t*3);
+    }
+  }
+  // Two knuckle prints shear a slab in front of the feet. The deep marks
+  // remain flat. Lifted pieces collect along the two broken edges only.
+  const pit=[];
+  for(let i=-15;i<15;i++)for(let j=-9;j<11;j++){
+    const x=i+.5,z=j+.5,id=i+30*j,grain=noise(id);
+    const seam=abs(x-.4*z+Math.floor(z/4))<1.1||abs(z+.22*x-2)<1;
+    const print=abs(abs(x)-10.5)+.84*abs(z+3.5)<5+grain;
+    const rim=abs(x)+.67*abs(z)<11+grain&&abs(z+.28*x)>5.6;
+    if(!print&&!seam&&!rim)continue;
+    const h=!print&&rim&&grain>.23?(grain>.8?2:1):0;
+    pit.push({x:x*.1,z:2+z*.1,h,rgb:h?(grain>.73?snow:ice):print?rock:blue});
+  }
+  function extraction(k){
+    if(k>=dig&&k<land+12){
+      for(const {x,z,h,rgb} of pit){
+        if(k>=land+5+h*3)continue;
+        const height=max(.01,.1*min(h,k-dig+1));
+        chips.add(x,height/2,z,.1,height,.1,...rgb,.65);
+      }
+    }
+    for(const [at,x,z,n,power,speed] of [[dig,1.12,1.54,20,2.4,1.9],[16,.52,2.17,38,4,1.75],
+        [leap,.46,.05,12,1.7,1.6],[land,1.16,2.24,32,2.7,2.6]]){
       const t=(k-at)/fps;
-      if(t<0||t>1.15)continue;
-      for(let i=0;i<n;i++){
-        const a=i*2.4,r=.16+t*(.65+noise(i)*2.8),w=(.034+.093*noise(i+7))*(1-.42*t);
-        const y=.048+t*power*(.25+.75*noise(i+9))-5.3*t*t;
-        const cold=at===16&&i%3===0;
-        if(y>0)chips.add((i%2?x0:-x0)+r*cos(a),y,z0+r*sin(a),
-          w,w*(cold?2:1),w*1.35,cold ? .15 : .67,.85,.96,.17,t*6,a,t*4);
+      scatter(t,x,.012,z,n,power,speed,at*40,at===16);
+      scatter(t,-x,.012,z,n,power,speed,at*40+60,at===16);
+    }
+    // A few flakes shear off the underside as the arms reverse, then a
+    // short trail breaks away from specific source cells during flight.
+    if(k<20||k>=contact+10)return;
+    for(let at=20;at<contact;at++){
+      const t=(k-at)/fps;
+      if(t<0||t>.36)continue;
+      const fast=at>=release;
+      if(!fast&&at!==21&&at!==23&&at!==36&&at!==39)continue;
+      const p=center(at);
+      for(let i=0;i<(fast?5:3);i++){
+        const id=at*17+i;
+        const [x,y,z]=data.ice[Math.floor(noise(id)*data.ice.length)];
+        const a=fast?tau*(at-release)/(contact-release):0;
+        const px=p[0]+x*(.05+.07*t);
+        const py=p[1]+(cos(a)*y-sin(a)*z)*.05-.6*t-4.905*t*t;
+        const pz=p[2]+(sin(a)*y+cos(a)*z)*.05+(fast?5.4:0)*t;
+        if(py>.05)block(px,py,pz,i===0&&t<.2?.1:.05,i%3?rime:ice,t*7,at);
       }
     }
-    if(k>=dig&&k<release){
-      const s=(k-dig)/(release-dig);
-      for(let i=0;i<42;i++){
-        const t=(noise(i)+2*s)%1,a=i*2.4+t*4.5+s*4;
-        const r=.64+.6*(1-t),w=.024+.05*t;
-        const y=p[1]+(t-.5)*1.6;
-        if(y>.02)chips.add(p[0]+cos(a)*r,y,p[2]+sin(a)*r,w,w,w,.44,.9,1,.42,a,s);
+  }
+
+  // A cross-section sweeps outwards as it tapers, like the overhanging
+  // glacier spurs in the world. Consecutive sections overlap by a full cell.
+  // Positions, lean and widths are on the ten-centimetre ground lattice.
+  const spurs=[
+    [-8,-8,-7,-3,16,3.7],[-8,-8,-2,-8,11,2.6],[-9,-6,-7, 2,7,2.2],
+    [ 3,-6, 2,-8,20,4.1],[ 4,-6, 7,-4,13,3.1],[ 0,-6,-3,-6,8,2.2],
+    [12, 2, 6, 1,12,3.3],[13, 4, 3, 4,7,2.1],
+    [-6, 9,-4, 6, 9,3.2],[-8, 8,-6, 2,5,2.1],[ 3,13,2,5,6,2.1]
+  ];
+  const limit=Math.ceil(radius*10),fieldCells=[],crystals=new Map();
+  const cellId=(x,z)=>(x+limit)*limit*2+z+limit;
+  for(const [x0,z0,dx,dz,h,w] of spurs){
+    for(let y=0;y<h;y++){
+      const t=y/h,width=max(1.02,w*(1-t*t));
+      const ax=x0+Math.round(dx*t),az=z0+Math.round(dz*t);
+      for(let u=-4;u<=4;u++)for(let v=-4;v<=4;v++){
+        const a=abs(u),b=abs(v),edge=max(a,b,.72*(a+b));
+        if(edge>=width||y===h-1&&a+b>0)continue;
+        const i=ax+u,j=az+v,id=cellId(i,j);
+        const key=id*32+y;
+        // Blue on the fracture plane, pale on the torn edge. The same
+        // lateral facet continues from one step to the next.
+        const rgb=t>.91||u+v<-width*.96?snow:t>.76||u-v>width*.53?rime:
+          u+v>=width*.70?[.38,.68,.84]:t<.38?blue:ice;
+        crystals.set(key,{x:(i+.5)*.1,z:8+(j+.5)*.1,y,h,rgb,
+          delay:.008*sqrt(x0*x0+z0*z0)+.05});
       }
     }
-    if(k>=release&&age<.34){
-      for(let i=0;i<54;i++){
-        const dt=i/54*.34,at=k-dt*fps;
-        if(at<release||at>=contact)continue;
-        const v=center(at),a=i*2.387,r=.22+.66*dt+.30*noise(i),w=.118*(1-dt/.34);
-        chips.add(v[0]+r*cos(a),v[1]+r*sin(a),v[2],w,w,w*(1+noise(i)*2.7),.24,.68,.98,.53,a,a*.3);
-      }
+  }
+  const columns=batch(2*(2*limit)**2+crystals.size);
+  // The thin sheet marks the entire affected area. Only individual slab
+  // edges trap snow. A continuous raised border would read as a wall.
+  const plates=Array.from({length:43},(_,i)=>[(noise(150+i)-.5)*2*limit,(noise(520+i)-.5)*2*limit]);
+  const shadows=new Set();
+  for(const {x,y,z} of crystals.values()){
+    shadows.add(cellId(Math.floor(x*10+y*.41),Math.floor((z-8)*10-y*.32)));
+  }
+  for(let i=-limit;i<limit;i++)for(let j=-limit;j<limit;j++){
+    const x=i+.5,z=j+.5,d=sqrt(x*x+z*z),id=cellId(i,j);
+    const grain=noise(id+401),rough=noise(47*Math.floor(i/3)+Math.floor(j/3)+82);
+    const margin=radius*10-d;
+    if(margin<0)continue;
+    let nearest=Infinity,next=Infinity,plate=0;
+    for(let s=0;s<plates.length;s++){
+      const [a,b]=plates[s],value=(x-a)**2+(z-b)**2;
+      if(value<nearest){next=nearest;nearest=value;plate=s}
+      else if(value<next)next=value;
     }
+    const seam=sqrt(next)-sqrt(nearest),split=seam<.76;
+    const drift=margin<rough*5+1&&noise(plate+14)>.47&&seam>.64;
+    const step=drift?1+(rough>.71?1:0):margin<1.2+rough*3||split?0:noise(plate+771)>.58?1:0;
+    const rgb=drift?(grain>.48?snow:rime):split?[.22,.42,.60]:seam<1.32?rime:
+      [[.36,.63,.78],[.36,.57,.71],[.53,.77,.87],[.29,.53,.71]][plate%4];
+    fieldCells.push({x:x*.1,z:8+z*.1,step,split,drift,rgb,id,grain,shaded:shadows.has(id),
+      delay:.007*d+.036*rough+.025*noise(plate),
+      thaw:duration-.48+.22*noise(plate+7)+.15*rough+.11*grain});
+  }
+  function freeze(age){
     if(age<0||age>=duration)return;
-    if(age<1.5){
-      // The core opens first. Heavier, two-tone fragments fall inside the frost ring.
-      for(let i=0;i<12;i++){
-        const a=i*2.4,r=.31+age*(2.65+1.29*noise(i)),ax=age*(3.8+noise(i+2)*6),az=age*7;
-        const y=.51+.57*noise(i+2)+age*(1.3+2.3*noise(i+7))-9.3*age*age;
-        const w=.17+.16*noise(i+31);
-        if(y<w*.65)continue;
-        const x=r*cos(a),z=8+r*sin(a);
-        chips.add(x,y,z,w,w*1.3,w*.87,.06,.48,.89,.11,ax,0,az);
-        const cap=.76*w;
-        chips.add(x-cap*cos(ax)*sin(az),y+cap*cos(ax)*cos(az),z+cap*sin(ax),
-          w*.83,w*.25,w*.82,.53,.88,.99,.18,ax,0,az);
-      }
-      // Chunks fly on independent parabolas. They disappear on first ground contact.
-      for(let i=0;i<84;i++){
-        const a=i*2.3999,t=age,heavy=i%5===0;
-        const r=(.1+(heavy?1:1.5)*t+noise(i+100)*t*3.2);
-        const w=(heavy ? .12 : .033)+noise(i)*.065;
-        const y=.27+(1.4+4.6*noise(i+83))*t-5.7*t*t;
-        if(y<w)continue;
-        chips.add(cos(a)*r,y,8+sin(a)*r,w,w*(heavy?1.84:1),w,.16+.62*noise(i+2),.72,.99,.22,a+6*t,a-t*4,t*7);
+    const time=age+1/fps;
+    scatter(time,0,.074,8,145,5.7,5.1,820,true);
+    // The leading fragments kick snow sideways at the contact plane.
+    for(const [x,z] of [[-.55,8],[.55,8],[0,8.58],[0,7.42]])
+      scatter(time,x,.012,z,24,2.8,4.3,504+Math.round(300*x+50*z));
+    for(const {x,z,step,split,drift,rgb,delay,id,grain,shaded,thaw} of fieldCells){
+      const t=time-delay,beat=age%pulse+1/fps-delay;
+      if(t<0||age>=thaw)continue;
+      const crest=beat>=0&&beat<.16;
+      const lift=crest&&(split||drift)?1:0;
+      const top=max(.012,.1*(step+lift));
+      const base=split&&crest?rime:rgb;
+      const shade=shaded&&t>.24&&age<duration-.39?.71:1;
+      columns.add(x,top/2,z,.1,top,.1,base[0]*shade,base[1]*shade,base[2]*shade,.6);
+      if(beat>=0&&beat<.6&&(split||drift)&&grain>.86){
+        const y=top+.05+beat*(1.2+1.65*noise(id+4))-4.905*beat*beat;
+        if(y>top+.04)block(x,y,z,grain>.96?.10:.05,snow,beat*4,grain*3);
       }
     }
-    const beat=age%pulse;
-    // Wet-blue bases, ice blades and white caps erupt in uneven clusters.
-    for(let i=0;i<22;i++){
-      const a=i*tau/22+.167*noise(i+1),r=radius*(.69+.24*noise(i+5));
-      const t=age-.045-r*.047-.075*noise(i),fade=ramp(duration-.64+noise(i)*.24,duration,age);
-      if(t<0||fade>=1)continue;
-      const peak=ramp(0,.19,t)*(1-ramp(.2,.75,t)),rise=ramp(0,.16,t);
-      const h=(.11+.36*noise(i+12)+peak*(.24+1.18*noise(i+26)))*(1-fade)*rise;
-      const flash=(.22+peak*.18)*pow(1-clamp(beat/.6),2);
-      const x=r*cos(a),z=8+r*sin(a);
-      for(let j=0;j<3;j++){
-        const b=a+(j-1)*.67,size=j===1?.196:.108,height=h*(j===1?1:.56);
-        const tilt=.2+noise(i+j)*.38,c=cos(tilt),s=sin(tilt);
-        const bx=x+(j-1)*.19*sin(a),bz=z-(j-1)*.19*cos(a);
-        for(let l=0;l<3;l++){
-          const low=[0,.37,.84][l],high=[.37,.84,1][l],d=(low+high)*.5*height;
-          const w=size*(1-l*.19);
-          chips.add(bx+cos(b)*s*d,c*d,bz+sin(b)*s*d,w,(high-low)*height+.01,w,
-            [.05,.15,.64][l],[.35,.68,.95][l],[.65,.98,1][l],flash,0,-b,-tilt);
-        }
-      }
-    }
-    for(let i=0;i<44;i++){
-      const t=beat/pulse,a=i*2.4+.7*t,r=radius*(.82+.15*noise(i+99))*ramp(0,.63,t);
-      const w=.08*sin(t*PI);
-      chips.add(r*cos(a),.07+sin(t*PI)*(.08+noise(i)*.49),8+r*sin(a),w,.036,w*1.75,
-        .22,.79,1,.25,t*3,-a,0);
-    }
-    for(let i=0;i<88;i++){
-      const v=noise(i+2),a=i*2.4+age*.37,t=(noise(i)+age*.85)%1;
-      const r=radius*sqrt(v),w=(.025+noise(i+1)*.055)*sin(t*PI);
-      if(age*.85<t||age>duration-.8*(1-t))continue;
-      chips.add(r*cos(a),.06+t*(.45+.57*noise(i)),8+r*sin(a),w,w,w,.69,.96,1,.43,a,t*4);
+    for(const {x,z,y,h,rgb,delay} of crystals.values()){
+      const t=time-delay;
+      if(t<0)continue;
+      const beat=t%pulse;
+      const build=ramp(0,.22,t);
+      const heave=ramp(0,.12,beat)*(1-ramp(.15,.55,beat));
+      const full=t<pulse?1-.31*ramp(.44,.87,t):.69+.26*heave;
+      const rise=Math.round(h*build*full*ramp(duration,duration-.51,age));
+      const level=y+rise-h;
+      if(level>=0)columns.add(x,(level+.5)*.1,z,.1,.1,.1,...rgb,.47);
     }
   }
   function draw(k,camera,angles,zoom,fx){
@@ -344,26 +408,21 @@ function frostScene(canvas, data) {
       for(const [name,v] of Object.entries({pivot,right,eye,up}))gl.uniform3fv(shader.u(name),v);
       gl.uniform2f(shader.u('span'),half*aspect,half);
     }
-    const show=fx&&!item,fade=show?1-ramp(duration-.5,duration,age):0;
-    const shine=show&&active ? .54+.16*sin(k*1.5) : 0,flash=show&&age>=0 ? Math.exp(-age*6.1) : 0;
-    chips.reset();
-    if(show)frost(k,age,p);
-    chips.upload();
+    const show=fx&&!item;
+    chips.reset();columns.reset();
+    if(show){
+      extraction(k);
+      freeze(age);
+    }
+    chips.upload();columns.upload();
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.enable(gl.DEPTH_TEST);gl.clearStencil(0);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
     use(floor);
-    gl.uniform3fv(floor.u('ball'),p);
-    const imprint=show&&k>=dig ? 1-ramp(land,land+18,k) : 0;
-    const fracture=imprint*ramp(dig-1,dig+2,k)*(1-ramp(17,25,k));
-    for(const [name,v] of Object.entries({shine,age,radius,beat:age%pulse,falloff:fade,imprint,fracture}))
-      gl.uniform1f(floor.u(name),v);
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
     use(solid);
     const frame=k<=end?k:end+1+(k-end-1)%data.idle;
     gl.uniformMatrix4fv(solid.u('skin'),false,poses,frame*384,384);
-    gl.uniform3fv(solid.u('ball'),p);
-    gl.uniform1f(solid.u('shine'),shine);gl.uniform1f(solid.u('flash'),flash);
     const hold=min(k,release)*16;
     const body=item?I.slice():grips.slice(hold,hold+16);
     if(active&&k>release){
@@ -374,28 +433,37 @@ function frostScene(canvas, data) {
       }
     }
     body.set(p,12);
-    function geometry(shadow){
+    function opaque(shadow){
       gl.uniform1i(solid.u('shadow'),shadow);
+      gl.uniform1f(solid.u('iceOpacity'),0);
       if(!item){
         gl.uniform1i(solid.u('rig'),true);
         gl.bindVertexArray(yeti);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
       }
       gl.uniform1i(solid.u('rig'),false);
-      if(active||item)bomb.draw(body);
-      if(!shadow)chips.draw(I);
+      columns.draw(I);chips.draw(I);
+      if(show&&age>=0&&age<1.4)for(const shard of shards)shard(age);
     }
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);
-    gl.depthMask(false);geometry(true);gl.depthMask(true);
+    gl.depthMask(false);opaque(true);
+    if(active||item){
+      gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
+      bomb.draw(body);
+    }
+    gl.depthMask(true);
     gl.disable(gl.STENCIL_TEST);gl.disable(gl.BLEND);
-    geometry(false);
-    if(shine||flash>.002){
-      use(halo);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
-      gl.uniform3fv(halo.u('center'),p);
-      gl.uniform1f(halo.u('extent'),shine?1.71:2.7);
-      gl.uniform1f(halo.u('strength'),shine*.29*ramp(-.2,.6,p[1])+flash*1.09);
-      gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
-      gl.disable(gl.BLEND);
+    opaque(false);
+    if(active||item){
+      // Write the front interface once. With per-cube alpha blending the
+      // rear and interior facets would progressively hide the supporting hand.
+      gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
+      gl.colorMask(false,false,false,false);
+      bomb.draw(body);
+      gl.colorMask(true,true,true,true);
+      gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);
+      bomb.draw(body);
+      gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
     }
   }
   return draw;

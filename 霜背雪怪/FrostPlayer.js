@@ -17,7 +17,7 @@
   }
   const marks=[
     [dig,'砸地'],[19,'拔冰'],[34,'后仰'],[release,'扑砸'],[land,'撑地'],
-    [contact,'炸裂'],[contact+8,'冰棱'],[contact+fps,'霜场'],[end-5,'消融']
+    [contact,'炸裂'],[contact+8,'冻起'],[contact+fps,'霜场'],[end-5,'消融']
   ];
   const cue=document.createElement('span');
   cue.id='cue';
@@ -39,7 +39,7 @@
     $('time').textContent=(k+1)+' / '+frames+' 帧';
     seek.setAttribute('aria-valuetext',$('time').textContent);
     const item=camera.value==='item';
-    cue.textContent=item?'5 厘米格　冰核与雪壳':k<dig?'抬拳':k<15?'拳下裂冰':k<28?'双手拔冰':
+    cue.textContent=item?'5 厘米格　半透明蓝冰':k<dig?'抬拳':k<15?'拳下裂冰':k<28?'双手拔冰':
       k<leap?'后仰蓄力':k<release?'跃起前扑':k<land?'双手砸出':k<contact?'双拳撑地':
       k<contact+fps?'碎冰炸开':k<end?'寒霜脉冲 '+(1+Math.floor((k-contact)/fps))+' / '+duration:'霜场已散';
     $('cues').textContent=item?'':frostData.cues.filter(([a,b])=>a<=k+1&&k+1<=b)

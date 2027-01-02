@@ -310,58 +310,81 @@ def animate():
     doc['buffers'][0]['byteLength'] = len(buf)
     header = json.dumps(doc,ensure_ascii=False,separators=(',',':')).encode()
     header += b' ' * (-len(header)%4)
-    (HERE/TAKE).write_bytes(struct.pack('<4sIII4s',b'glTF',2,len(header)+len(buf)+28,len(header),b'JSON')
-                           + header + struct.pack('<I4s',len(buf),b'BIN\0') + buf)
+    take = (struct.pack('<4sIII4s',b'glTF',2,len(header)+len(buf)+28,len(header),b'JSON')
+            + header + struct.pack('<I4s',len(buf),b'BIN\0') + buf)
+    if not (HERE/TAKE).exists() or (HERE/TAKE).read_bytes() != take:
+        (HERE/TAKE).write_bytes(take)
 
 
 def ice():
-    # Frostback's snow and rime, with blue ice from the 水晶蓝 palette.
-    inks = ['234997','315995','087ca9','0689d8','01c0f4','02d8ef','69d0f2','b1f7ff','d6ecf4','f5faf8']
+    # ClientEnvironmentProfile's Ice colours, with deeper folds and the
+    # Frostback palette's rime. No highlights or effects in the mesh.
+    inks = ['407da9','539ac1','70b1cf','7cb7d4','97cce0','9ad3e8','b9dee8','dcf2f7','f5faf8']
     cells = {}
-    # Chisel an angular glacier core. The two broad, opposite faces sit
-    # between the palms, with broken ribs and an irregular cap of packed snow.
-    for i,j,k in np.ndindex(33,33,33):
-        x,y,z = i-16,j-16,k-16
-        a,b,c = abs(x),abs(y),abs(z)
-        face = max(a*1.08,b,c*1.09,(a+c)*.71,(a+b)*.72,(b+c)*.73,(a+b+c)*.595)
-        fleck = (x//3*7+y//3*13+z//3*5)%11
-        crack = min(abs(x+z//2-y//3+3),abs(z-y//4+6),abs(z+x//3+y//2-8))
-        ridge = max(0,2-min(abs(x+5),abs(z-3)))
-        if face<=14.8 or (face<15.7 and ridge and b>6):
-            color = 1 if y<-6 else 3 if y<3 else 6
-            if fleck<3 and color>1:
-                color -= 1
-            if crack==0:
-                color = 7 if y>=1 else 5
-            elif crack<=2:
-                color = 4
-            elif (a+b+c>=23 and fleck<=4) or (b+c>=18 and a<5):
-                color = 6 if y>=0 else 2
-            if y>=10+fleck%3 or (y>5 and a+c>=16 and fleck in (1,2,3)):
-                color = 8+(fleck%4!=0)
-        elif (a<=2 and c<=2 and b<=16) or (a<=3 and b<=3 and c<=15):
-            color = 9 if y>0 else 6
-        elif a<=5 and c<=5 and b==15:
-            color = 8 if y>0 else 2
-        else:
+    for i,j,k in np.ndindex(29,33,31):
+        x,y,z = i-14,j-16,k-15
+        # Rounded glacial cobble. Chipped oblique faces on opposite sides,
+        # with the full width retained where the two hands take the load.
+        r = (x/14.52)**2+(y/16.35)**2+(z/15.32)**2
+        cut = max(2*x+y+z-33, -x+2*y+2*z-43, x-2*y+2*z-44,
+                  -2*x-y+z-33, -2*x+y-2*z-42, x+y-2*z-34, y-2*z-31)
+        if r>1 or cut>0:
             continue
-        cells[x,y,z] = list(bytes.fromhex(inks[int(color)]))
-    row = dict(id='FrostBomb',mm=50,layers=[dict(name='霜冻炸弹',visible=True,
+        # Tilted strata and two broken planes of trapped air. All colours
+        # belong to the local lattice, including the new faces on fracture.
+        bed = (2*x-y+z)//6
+        flow = (z-2*y-x//3)//7
+        grain = (x//4*7+y//4*3+z//4*13)%17
+        color = 3+(flow+bed*3)%3 if y+z//3>-7 else 2+(bed+flow)%2
+        if grain<3:
+            color -= 1
+        if cut>=-2 or (y>7 and x+z<-4):
+            color = 5+int(grain<8)
+        seam = x-y//2+z//4+(y+2)//7
+        split = z+y//3-(x+1)//3
+        if (seam in (0,1) and -9<y<12) or (split==7 and x<-1) or (split==-9 and y+x>1):
+            color = 7+int(grain<6)
+        elif seam==-1 and -8<y<10:
+            color = 1
+        elif (3<=seam<=4 and 5<y<10) or (split==5 and x<-6):
+            color = 6
+        elif (r>.89 and y>3 and cut==-1) or (r>.95 and grain==0):
+            color = 7
+        cells[x,y,z] = list(bytes.fromhex(inks[color]))
+    row = dict(id='FrostBomb',mm=50,layers=[dict(name='霜冻炸弹',visible=True,iceOpacity=.58,
                _source=(np.array(list(cells)),np.array(list(cells.values()),'u1')))])
     raw,_ = voxel_source.write_vox(voxel_source.freeze(row))
     path = HERE/RULE['model']
-    path.write_bytes(raw)
+    if not path.exists() or path.read_bytes()!=raw:
+        path.write_bytes(raw)
     layers, total, pitch, _ = structures.read_scene(path,33**3)
     xyz,rgba = layers[0]['_source']
     xyz = xyz.astype(int)
     xyz -= (xyz.min(0)+xyz.max(0))//2
-    assert pitch==50 and total==len(cells)
+    assert pitch==50 and total==len(cells) and layers[0]['iceOpacity']==.58
     assert {tuple(p):rgb[:3].tolist() for p,rgb in zip(xyz,rgba)}==cells
+    assert (xyz.max(0)==[14,16,15]).all() and (xyz.min(0)==[-14,-16,-15]).all()
     offsets = ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))
     surface = [[x,y,z,*rgb] for (x,y,z),rgb in cells.items()
                if any((x+dx,y+dy,z+dz) not in cells for dx,dy,dz in offsets)]
     print('VOX',total,'cells,',len(surface),'on surface,',pitch,'mm',xyz.min(0),xyz.max(0))
-    return surface
+    # Fracture the very same volume. Keep every newly exposed cut face, not
+    # just the outer shell. Store no per-frame copies of the solid.
+    points = np.array(list(cells))
+    rng = np.random.default_rng(471)
+    sites = []
+    for x,y,z in np.ndindex(4,4,4):
+        s = np.array([x,y,z])*7-10.5+rng.uniform(-2,2,3)
+        if np.linalg.norm(s)<15.2:
+            sites.append(s)
+    region = np.argmin(np.square(points[:,None]-sites).sum(axis=2),axis=1)
+    owner = dict(zip(cells,region))
+    shards = [[] for _ in sites]
+    for (x,y,z),group in owner.items():
+        if any(owner.get((x+dx,y+dy,z+dz))!=group for dx,dy,dz in offsets):
+            shards[group].append([x,y,z,*cells[x,y,z]])
+    assert all(shards) and sum(map(len,shards))<=total
+    return dict(ice=surface,iceOpacity=layers[0]['iceOpacity'],shards=shards)
 
 
 def matrix(q):
@@ -479,7 +502,7 @@ def extract():
 def generate():
     animate()
     data = extract()
-    data.update(ice=ice(),fps=FPS,frames=FRAMES,dig=DIG,leap=LEAP,land=LAND,release=RELEASE,contact=CONTACT,end=END,
+    data.update(**ice(),fps=FPS,frames=FRAMES,dig=DIG,leap=LEAP,land=LAND,release=RELEASE,contact=CONTACT,end=END,
                 radius=RULE['radiusM'],duration=RULE['durationS'],pulse=RULE['pulseS'])
     sheet = json.loads((HERE/'animation-audio.json').read_bytes())
     track = next(t for t in sheet['tracks'] if t['path']=='Animations/FrostBomb.mp4')
@@ -487,7 +510,7 @@ def generate():
     data['sources'] = {p:hashlib.sha256((HERE/p).read_bytes()).hexdigest()
                        for p in [TAKE,IDLE,RULE['model'],'Gameplay.json','animation-audio.json']}
     (HERE/'FrostBombData.js').write_text('// From FrostBomb.py for sandbox playback.\nconst frostData='
-        +json.dumps(data,separators=(',',':'))+';\n',encoding='utf-8')
+        +json.dumps(data,separators=(',',':'))+';\n',encoding='utf-8',newline='\n')
 
 
 if __name__=='__main__':
