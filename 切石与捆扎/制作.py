@@ -93,6 +93,10 @@ def clearance(m):
         if name in d['spin']:
             r = hypot(abs(p[i]+.5-ax[i])+.5, abs(p[j]+.5-ax[j])+.5)
             radius[p[k]] = max(radius[p[k]],r)
+    for p in getattr(m,'winding',{}):
+        assert p not in m.cells
+        r = hypot(abs(p[i]+.5-ax[i])+.5, abs(p[j]+.5-ax[j])+.5)
+        radius[p[k]] = max(radius[p[k]],r)
     fixed = {p for p,(name,_,_) in m.cells.items() if name not in d['spin'] and name!=d['slide']}
     for p,(name,_,_) in m.cells.items():
         if name in d['spin']:
@@ -106,6 +110,7 @@ def clearance(m):
         assert hypot(u,v)>=radius[p[k]], ('旋转干涉',name,p)
     for offset in (0,d['dx']):
         check_support({(x+offset*(g==d['slide']),y,z) for (x,y,z),(g,_,_) in m.cells.items()})
+    return radius[int(ax[k])]
 
 
 def reject(test, *args):
@@ -158,7 +163,7 @@ def export(m, title, filename, mm, group):
     if mm==100:
         check_support(cells)
     if m.motion:
-        clearance(m)
+        radius = clearance(m)
     if group not in (*BENCHES,'trio'):
         check_ties(m,group,mm)
     if group=='trio':
@@ -200,19 +205,33 @@ def export(m, title, filename, mm, group):
     meta = dict(file=filename,sha256=sha256(raw).hexdigest(),name=title,whole=group!='trio',
                 materials=materials)
     ownership(meta, group, groups.keys(), mm)
+    if group in BENCHES:
+        assert all(mat!=art.CORD for layer,mat,ink in cells.values())
+        assert not any('捆' in layer for layer in groups)
     view = dict(name=title,file=filename,mm=mm,size=extent,layers=[])
     if m.motion:
         motion = m.motion.copy()
         low = [min(axis) for axis in zip(*m.cells)]
         motion['pivot'] = [a-b for a,b in zip(motion['pivot'],low)]
+        if group=='cutter':
+            motion['bladeRadius'] = radius
         if 'bed' in motion:
             x,y,z,depth = motion['bed']
             motion['bed'] = [x-low[0],y-low[1],z-low[2],depth]
             motion['jaw'] -= low[0]
+            points = [[a-b for a,b in zip(p,low)] for p in m.winding]
+            motion['thread'] = pack('投绳',points,np.array([[*bytes.fromhex(c),0]
+                                    for c in m.winding.values()],'u1'),'')
         view['motion'] = motion
     for layer in loaded:
         xyz,inks = layer['_source']
         view['layers'].append(pack(layer['name'],xyz,inks,layer.get('facePaint','')))
+        if mm==100 and group in ('bale','roll','rick') and layer['name']=='扎绳':
+            # 绳沟是压出来的。投料时延续同一层草茎，绳头走到才让出对应的格。
+            loose = [p for p in xyz if group!='bale' or p[2]!=0]
+            colors = [art.straw(int(x),int(y),int(z)) for x,y,z in loose]
+            paint = face_rules({'#'+ink:'干草' for ink in colors})
+            view['loose'] = pack('散草',loose,np.array([[*bytes.fromhex(c),0] for c in colors],'u1'),paint)
     return meta,view
 
 
@@ -252,9 +271,9 @@ def ownership(meta, group, labels, mm):
         meta.update(reason='木马承托绳槽、卷筒和挡板，拆下工作台时共同移走。',
                     function='束紧同类材料，收成可放置的整捆。',response='失稳停机，台内物与架体分开结算。',
                     layers=['架体'],preview=PREVIEW,
-                    children=[node('绞绳卷筒',['卷轴'],'左端竖轴固定在木座上。','绕竖轴收线。','卡住后不能收绳，筒上余绳随轴。'),
+                    children=[node('绞绳卷筒',['卷轴'],'左端竖轴固定在木座上。','投绳后绕竖轴收线。','空轴不能扎捆。卡住后余绳停在轴上。'),
                               node('上摇把',['摇把'],'固定在卷筒顶面的轴销。','摇动时卷筒跟转。','停转即停止收线。'),
-                              node('双绳槽',['导绳'],'两条绳槽横穿台面，两侧有限位钉。','引导扎绳，固定端留在台面。','失去绳路时不能成捆。'),
+                              node('双绳槽',['导绳'],'两条绳槽横穿台面，两侧有限位钉。','空槽由铁条衬底，投绳后引导扎绳。','失去绳路时不能成捆。'),
                               node('活动压板',['压板'],'沿台面右端内收。','与固定挡板共同拢料。','卡住时停止合拢，原料仍在槽内。')])
     else:
         meta.update(reason='绳圈固定内装物，放置与拾取都以整捆为单位。',
@@ -264,9 +283,9 @@ def ownership(meta, group, labels, mm):
                                    '不能单独摘掉，解开时与整捆同时结算。')])
 
 TOPICS = {
-    'cutter': ('切石机','双木种机座，摇柄带动铁质圆刃。对照五种原岩各自的砌石与石砖。',
+    'cutter': ('切石机','空床投石，摇柄进刀，从右端取走砌石或石砖。可逐步操作或播放全过程。',
                ['cutter'], '核对五种原岩与十种输出，混岩、夹矿、回收和满载均按原料结算'),
-    'binder': ('捆扎台（暂名）','左端卷筒引绳，右端压板拢料，两道绳槽穿过托板。',
+    'binder': ('捆扎台（暂名）','空台投料、上绳，摇把带动压板拢料，绳圈收紧后取走。可逐步操作或播放全过程。',
                ['binder'], '核对投绳、同料成批、选型、解捆、重复取走与破坏回收'),
     'hay': ('干草捆与草垛','两道深绳束方捆，另有卷心圆捆、尖顶垛和三捆叠放示例。',
             ['bale','roll','rick'], '保留散装干草，核对堆叠时单捆选中、取下和失稳'),
@@ -299,7 +318,8 @@ def load_bed(m, goods):
     test = art.Model(m.wood)
     test.motion = dict(m.motion,dx=push)
     test.cells = m.cells | loaded
-    assert len(test.cells)<=4096
+    test.winding = m.winding
+    assert len(test.cells)+len(test.winding)<=4096
     clearance(test)
     # 两侧夹口都必须实际接触。允许刻意外伸的结和短端。
     for side,stop in ((-1,'架体'),(1,'压板')):
@@ -349,7 +369,7 @@ def build():
         plan = dict(id=key,title=title,category='工作台' if bench else '建造',order=order,
                     kind='新增工作台' if bench else '新增放置物',profile='building',mode='series',
                     summary=summary,cover=paths[0],files=paths+[PREVIEW,'工坊图鉴.svg',NOTES],variants=variants,
-                    modelForms=forms,labels={PREVIEW:'工坊全览与试动'},
+                    modelForms=forms,labels={PREVIEW:'工坊交互动效'},
                     evidence=dict(placed=[r['placed'] for r in forms],icon=[r['item'] for r in forms]),
                     integration=[dict(id='supply',title='按普通与高产路线核算净入包、耗时、配方与回收',need='none'),
                                  dict(id='identity',title='核对正式登记、名称和各语言文本，检查重进后材料与状态',need='image'),
@@ -362,7 +382,7 @@ def build():
         items.append(plan)
     for uid,bench in benches.items():
         view = views[uid+'_placed']
-        view['loads'] = {name:load_bed(bench,m) for name,m in goods.items()}
+        view['fits'] = {name:load_bed(bench,m) for name,m in goods.items()}
     samples = {}
     for uid,cells in art.stone_samples():
         samples[uid] = pack(uid,list(cells),np.array([[*bytes.fromhex(c),0] for c in cells.values()],'u1'),'')

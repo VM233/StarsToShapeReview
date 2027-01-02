@@ -2,22 +2,16 @@
 from base64 import b64decode
 
 
-def scene(view, content=None):
-    parts = [(view,(0,0,0))]
-    if content:
-        load = view['loads']['bale']
-        parts.append((content,load['offset']))
+def scene(view):
     cells = {}
-    for obj,origin in parts:
-        for layer in obj['layers']:
-            swatches = [v[:6] for v in layer['colors']]
-            paints = {(int(rule[0]),rule[2:8]):rule[9:] for rule in layer['paint'].split()}
-            dx = load['travel'] if content and layer['name']==view['motion']['slide'] else 0
-            data = b64decode(layer['cells'])
-            for x,y,z,index in zip(*[data[i::4] for i in range(4)]):
-                point = (x+origin[0]+dx,y+origin[1],z+origin[2])
-                assert point not in cells
-                cells[point] = (swatches[index],paints)
+    for layer in view['layers']:
+        swatches = [v[:6] for v in layer['colors']]
+        paints = {(int(rule[0]),rule[2:8]):rule[9:] for rule in layer['paint'].split()}
+        data = b64decode(layer['cells'])
+        for x,y,z,index in zip(*[data[i::4] for i in range(4)]):
+            point = (x,y,z)
+            assert point not in cells
+            cells[point] = (swatches[index],paints)
     assert len(cells)<=4096
     return cells
 
@@ -90,7 +84,7 @@ def plate(views):
             ('spruce_cutter','切石机',257,406,1),
             ('spruce_binder','捆扎台（暂名）',765,520,-1),
             ('trio','三捆叠放',1275,368,1)):
-        src=scene(views[key if key=='trio' else key+'_placed'],views['bale_placed'] if key=='spruce_binder' else None)
+        src=scene(views[key if key=='trio' else key+'_placed'])
         panels.append(project(src,x,295,w,325,turn))
         labels.append(f'<text x="{x}" y="501" font-size="25" font-weight="bold">{caption}</text>')
     for i,key in enumerate(('bale','roll','rick','carrots','wheat','spruce_boards','birch_boards')):

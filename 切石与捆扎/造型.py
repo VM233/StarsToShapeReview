@@ -396,6 +396,9 @@ def cutter(wood,held=False):
     for z in (1,7):
         m.box('滑床',(0,11,z),(1,1,1),'黄铜')
     m.box('滑床',(0,11,2),(1,1,5),'铁',2)
+    # 滑床进到底后与送出轨齐平。两条纵轨避开轮刃，末端由横轨承托成品。
+    for z in (3,5):
+        m.box('机座',(14,8,z),(4,1,1),'铁')
     for x in (18,20):
         m.box('机座',(x,8,1),(1,1,7),'铁',2)
     m.motion = {'spin':['轮刃','曲柄'],'axis':'z','pivot':[12.5,15.5,4.5],
@@ -405,6 +408,8 @@ def cutter(wood,held=False):
 
 def spool(m,small):
     cx,cz,r,y0,h = (1,2,1,4,3) if small else (3,5,3,8,6)
+    # 轴芯属于设备，外圈只在另投绳后随动，空台和便携模型都不含耗材。
+    m.winding = {}
     for y in range(y0,y0+h+2):
         end = y in (y0,y0+h+1)
         for a,b in product(range(-r,r+1),repeat=2):
@@ -419,9 +424,11 @@ def spool(m,small):
                     m.put(p,'卷轴','黄铜',BRASS[8])
                 else:
                     m.put(p,'卷轴',m.wood,WOODS[m.wood][2+(a+b//2+y)%10])
+            elif small or d<=1.5:
+                m.put(p,'卷轴',m.wood,WOODS[m.wood][3+(a*3+b+y//4)%6])
             else:
                 k = (y-y0 + int(atan2(b,a)*2/pi+2))%5
-                m.put(p,'卷轴',CORD,FIBRE[(1,3,4,2,3)[k]])
+                m.winding[p] = FIBRE[(1,3,4,2,3)[k]]
     arm = y0+h+2
     m.box('摇把',(cx,arm,cz),(r+1,1,1),'铁')
     m.box('摇把',(cx,arm+1,cz),(1,1,1),'黄铜')
@@ -440,8 +447,7 @@ def binder(wood,held=False):
         m.box('架体',(0,3,0),(12,1,5),wood)
         m.box('架体',(3,4,0),(1,1,5),'铁',2)
         for x in (5,9):
-            for z in range(5):
-                m.put((x,4,z),'导绳',CORD,FIBRE[2+z%3])
+            m.box('导绳',(x,4,0),(1,1,5),'铁',2)
             for z in (0,4):
                 m.box('导绳',(x,5,z),(1,1,1),'黄铜')
         m.box('压板',(11,4,0),(1,2,5),wood,2)
@@ -464,8 +470,7 @@ def binder(wood,held=False):
         m.box('架体',(x,6,2),(1,1,7),wood,2)
     for x in range(29):
         if x in (12,20):
-            for z in range(11):
-                m.put((x,7,z),'导绳',CORD,FIBRE[1+(z//2+x)%4])
+            m.box('导绳',(x,7,0),(1,1,11),'铁',2)
             for z in (0,10):
                 end = z+(-1 if z==0 else 1)
                 m.box('导绳',(x,8,end),(1,2,1),'铁',1)

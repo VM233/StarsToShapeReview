@@ -10,14 +10,14 @@ function workshopViewer(canvas) {
   uniform mat3 object, camera, light;
   uniform vec3 move, center;
   uniform vec2 scale;
-  uniform float radius;
+  uniform float radius, unit, highlight;
   uniform highp int pass;
   out vec3 n, world, sun;
   flat out vec4 color;
   void main() {
     color=pigment;
     n=object*norm;
-    world=object*pos+move;
+    world=object*(pos*unit)+move;
     vec3 p=world-center;
     sun=(light*p)/radius;
     sun.z*=-.5;
@@ -29,7 +29,7 @@ function workshopViewer(canvas) {
   uniform highp int pass;
   uniform sampler2D depthMap;
   uniform mat3 camera, light;
-  uniform float radius;
+  uniform float radius, unit, highlight;
   in vec3 n, world, sun;
   flat in vec4 color;
   out vec4 pixel;
@@ -56,7 +56,7 @@ function workshopViewer(canvas) {
       float g=pow(max(dot(n,normalize(eye+L)),0.),color.a);
       tint+=vec3(.115,.115,.103)*g*(1.-shade);
     }
-    pixel=vec4(tint,1.);
+    pixel=vec4(mix(tint,vec3(1.,.78,.32),highlight),1.);
   }`;
   const program=gl.createProgram();
   for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
@@ -71,7 +71,7 @@ function workshopViewer(canvas) {
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const u={};
-  for(const name of ["object","camera","move","center","scale","light","radius","pass","depthMap"])
+  for(const name of ["object","camera","move","center","scale","light","radius","pass","depthMap","unit","highlight"])
     u[name]=gl.getUniformLocation(program,name);
   const vector=(k,v)=>gl.uniform3fv(u[k],v);
   const matrix=(k,v)=>gl.uniformMatrix3fv(u[k],false,v);
@@ -103,73 +103,80 @@ function workshopViewer(canvas) {
   const sizeLimit=4096, maxFloats=sizeLimit*6*6*10+60;
   const array=new Float32Array(maxFloats);
   const corners=[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]];
-  function load(view,layers=view.layers) {
+  function load(view) {
     scene=view;
     const [w,h,d]=view.size;
     radius=Math.hypot(w,h,d)*.71;
     maxW=Math.hypot(w,d);
     maxH=h;
     let index=0;
-    const groups=new Map();
+    const ranges=[];
     let total=0;
-    for(const layer of layers) {
-      const bytes=atob(layer.cells);
-      total+=bytes.length/4;
-      if(total>sizeLimit) throw new Error("请检查单景格数");
-      const inks=layer.colors.map(v=>[v.slice(0,6),parseInt(v.slice(6),16)]);
-      const faces=new Map();
-      if(layer.paint) for (const rule of layer.paint.split(" ")) {
-        const [side,base,paint]=rule.split(":");
-        faces.set(side+base,paint);
+    for(const part of view.parts) {
+      const groups=new Map();
+      for(const layer of part.layers) {
+        const bytes=atob(layer.cells);
+        total+=bytes.length/4;
+        if(total>sizeLimit) throw new Error("请检查单景格数");
+        const inks=layer.colors.map(v=>[v.slice(0,6),parseInt(v.slice(6),16)]);
+        const faces=new Map();
+        if(layer.paint) for (const rule of layer.paint.split(" ")) {
+          const [side,base,paint]=rule.split(":");
+          faces.set(side+base,paint);
+        }
+        for(let i=0;i<bytes.length;i+=4) {
+          const point=[0,1,2].map(j=>bytes.charCodeAt(i+j)+(layer.offset?.[j]||0));
+          const [ink,metal]=inks[bytes.charCodeAt(i+3)];
+          const group=part.split?.(point)??0;
+          if(!groups.has(group)) groups.set(group,new Map());
+          const bucket=groups.get(group), key=point.join();
+          if(bucket.has(key)) throw new Error("格位重复 "+key);
+          bucket.set(key,{point,ink,metal,faces});
+        }
       }
-      const part=view.motion?.spin.includes(layer.name)?"spin":layer.name===view.motion?.slide?"slide":"body";
-      if(!groups.has(part)) groups.set(part,new Map());
-      const bucket=groups.get(part);
-      for(let i=0;i<bytes.length;i+=4) {
-        const point=[0,1,2].map(j=>bytes.charCodeAt(i+j)+(layer.offset?.[j]||0));
-        const [ink,metal]=inks[bytes.charCodeAt(i+3)];
-        const key=point.join();
-        if(bucket.has(key)) throw new Error("格位重复 "+key);
-        bucket.set(key,{point,ink,metal,faces});
+      for(const [group,cells] of groups) {
+        const first=index/10, ordered=Array.from(cells.values());
+        if(part.order)ordered.sort((a,b)=>part.order(a.point)-part.order(b.point));
+        for(const {point,ink,metal,faces} of ordered) {
+          for(let side=0;side<6;side++) {
+            const ax=side>>1, sg=side%2?1:-1, b=(ax+1)%3, c=(ax+2)%3;
+            const normal=[0,0,0], adj=point.slice();
+            normal[ax]=sg;adj[ax]+=sg;
+            // 绳头一直是封闭格面，按绕线顺序截取完整的格。
+            if(!part.order&&cells.has(adj.join())) continue;
+            const color=faces.get(side+ink)||ink;
+            let ao=0;
+            for(const other of [b,c]) for(const sign of [-1,1]) {
+              adj[other]+=sign;
+              if(cells.has(adj.join())) ao++;
+              adj[other]-=sign;
+            }
+            const strength=(1-ao*.066)*(point[1]===0?.91:1);
+            const rgb=[0,2,4].map(j=>strength*parseInt(color.slice(j,j+2),16)/255);
+            rgb.push(metal===2?24:metal===8?32:0);
+            for(const [a,v] of corners) {
+              const p=point.slice();
+              if(sg>0) p[ax]++;
+              p[b]+=a;p[c]+=v;
+              push(p,normal,rgb);
+            }
+          }
+        }
+        const role=part.role==="frame"&&group===true?"feed":part.role;
+        const points=ordered.map(v=>v.point);
+        ranges.push({part,group,role,first,count:index/10-first,points,steps:part.order&&points.map(part.order)});
       }
     }
     function push(p,n,tint) {
       array.set(p,index);array.set(n,index+3);array.set(tint,index+6);index+=10;
-    }
-    const ranges=[];
-    for(const [name,cells] of groups) {
-      const first=index/10;
-      for(const {point,ink,metal,faces} of cells.values()) {
-        for(let side=0;side<6;side++) {
-          const ax=side>>1, sg=side%2?1:-1, b=(ax+1)%3, c=(ax+2)%3;
-          const normal=[0,0,0], adj=point.slice();
-          normal[ax]=sg;adj[ax]+=sg;
-          if(cells.has(adj.join())) continue;
-          const color=faces.get(side+ink)||ink;
-          let ao=0;
-          for(const other of [b,c]) for(const sign of [-1,1]) {
-            adj[other]+=sign;
-            if(cells.has(adj.join())) ao++;
-            adj[other]-=sign;
-          }
-          const strength=(1-ao*.066)*(point[1]===0?.91:1);
-          const rgb=[0,2,4].map(j=>strength*parseInt(color.slice(j,j+2),16)/255);
-          rgb.push(metal===2?24:metal===8?32:0);
-          for(const [a,v] of corners) {
-            const p=point.slice();
-            if(sg>0) p[ax]++;
-            p[b]+=a;p[c]+=v;
-            push(p,normal,rgb);
-          }
-        }
-      }
-      ranges.push({name,first,count:index/10-first});
     }
     batches=ranges;
     ground=index/10;
     for(const [a,b] of corners) push([(a-.5)*radius*100,-.01,(b-.5)*radius*100],[0,1,0],[0,0,0,-1]);
     gl.bufferData(gl.ARRAY_BUFFER,array.subarray(0,index),gl.STATIC_DRAW);
     dirty=true;
+    phase=0;
+    hover="";
     reset();
   }
   function reset() {
@@ -178,7 +185,8 @@ function workshopViewer(canvas) {
     zoom=1;
     draw();
   }
-  let phase=0;
+  let phase=0, camera, center, scale, hover="";
+  const origin=[0,0,0];
   function draw(next=phase) {
     if(!scene) return;
     dirty ||= next!==phase;
@@ -187,25 +195,32 @@ function workshopViewer(canvas) {
     const width=Math.max(1,Math.round(canvas.clientWidth*ratio)), height=Math.max(1,Math.round(canvas.clientHeight*ratio));
     if(width!==canvas.width || height!==canvas.height) {canvas.width=width;canvas.height=height;}
     const [w,h,d]=scene.size;
-    const span=Math.min(width/(maxW*1.06),height/(maxH*.95+maxW*.45))*zoom;
+    const span=Math.min(width/(maxW*1.08),height/(maxH*.97+maxW*.45))*zoom;
+    scale=span/ratio;
     gl.uniform2f(u.scale,2*span/width,2*span/height);
     gl.uniform1f(u.radius,radius);
-    matrix("camera",basis(yaw,pitch));
-    vector("center",[0,h*.49,0]);
-    const origin=[-w*.5,0,-d*.5];
+    camera=basis(yaw,pitch);
+    center=[w*.5,h*.49,d*.5];
+    matrix("camera",camera);
+    vector("center",[0,center[1],0]);
+    if(dirty)for(const b of batches) {
+      const p=b.part.pose(phase,b.group);
+      b.visible=p?b.points.length:0;
+      if(p&&b.steps) {
+        const last=b.steps.findIndex(s=>b.part.exclusive?s>=p.fraction:s>p.fraction);
+        if(last!==-1)b.visible=last;
+      }
+      if(!b.visible)continue;
+      b.rotation=p.rotation||identity;
+      b.offset=[p.offset[0]-center[0],p.offset[1],p.offset[2]-center[2]];
+    }
     function objects() {
-      for(const {name,first,count} of batches) {
-        const offset=origin.slice(), motion=scene.motion;
-        let rot=identity;
-        if(name==="spin") {
-          const angle=phase*Math.PI*2, c=Math.cos(angle),s=Math.sin(angle);
-          rot=motion.axis==="z"?[c,s,0,-s,c,0,0,0,1]:[c,0,-s,0,1,0,s,0,c];
-          const [x,y,z]=motion.pivot;
-          for(let i=0;i<3;i++) offset[i]+=motion.pivot[i]-rot[i]*x-rot[i+3]*y-rot[i+6]*z;
-        }
-        if(name==="slide") offset[0]+=motion.dx*(1-Math.cos(phase*Math.PI))*.5;
-        matrix("object",rot);vector("move",offset);
-        gl.drawArrays(gl.TRIANGLES,first,count);
+      for(const b of batches) {
+        if(!b.visible)continue;
+        matrix("object",b.rotation);vector("move",b.offset);
+        gl.uniform1f(u.unit,b.part.unit||1);
+        gl.uniform1f(u.highlight,hover&&hover===b.role ? .22 : 0);
+        gl.drawArrays(gl.TRIANGLES,b.first,b.part.order?b.visible*36:b.count);
       }
     }
     if(dirty) {
@@ -224,17 +239,91 @@ function workshopViewer(canvas) {
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform1i(u.pass,1);
     objects();
-    matrix("object",identity);vector("move",[0,0,0]);
+    matrix("object",identity);vector("move",origin);
+    gl.uniform1f(u.unit,1);
     gl.drawArrays(gl.TRIANGLES,ground,6);
+    viewer.onview?.(project);
+  }
+  function project(x,y,z) {
+    const q=[x-center[0],y-center[1],z-center[2]];
+    const dot=i=>camera[i]*q[0]+camera[i+3]*q[1]+camera[i+6]*q[2];
+    return [canvas.clientWidth/2+dot(0)*scale,canvas.clientHeight/2-dot(1)*scale];
+  }
+  // 在各部件当前的局部坐标中做射线与原格的相交测试。机架也遮挡后面的操作点。
+  function hit(x,y) {
+    const u=(x-canvas.clientWidth/2)/scale, v=(canvas.clientHeight/2-y)/scale;
+    let best=Infinity, role="";
+    for(const b of batches) {
+      if(!b.visible)continue;
+      const ro=[0,0,0], rd=[0,0,0], unit=b.part.unit||1;
+      for(let i=0;i<3;i++) {
+        const j=i*3;
+        const ray=camera[j]*u+camera[j+1]*v+camera[j+2]*radius*2+(i===1?center[1]:0)-b.offset[i];
+        for(let k=0;k<3;k++) {
+          const r=b.rotation[3*k+i]/unit;
+          ro[k]+=ray*r;
+          rd[k]-=camera[j+2]*r;
+        }
+      }
+      for(let j=0;j<b.visible;j++) {
+        let near=0,far=best;
+        const point=b.points[j];
+        for(let i=0;i<3;i++) {
+          const a=point[i]-ro[i],d=rd[i];
+          if(Math.abs(d)<1e-8) {
+            if(a>0||a< -1){far=-1;break;}
+          } else {
+            const f=a/d, g=(a+1)/d;
+            near=Math.max(near,Math.min(f,g));
+            far=Math.min(far,Math.max(f,g));
+            if(near>far)break;
+          }
+        }
+        if(near<=far&&near<best) {best=near;role=b.role;}
+      }
+    }
+    return role;
   }
   const fingers=new Map();
   const gap=()=>{const [p,q]=fingers.values();return Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY);};
   const magnify=factor=>{zoom=Math.max(.5,Math.min(4,zoom*factor));draw();};
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);};
-  canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
+  let tap;
+  function point(e) {
+    const r=canvas.getBoundingClientRect();
+    return hit(e.clientX-r.left,e.clientY-r.top);
+  }
+  function highlight(role) {
+    if(hover===role)return;
+    hover=role;
+    canvas.style.cursor=role?"pointer":"";
+    draw();
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button!==0)return;
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId,e);
+    tap=fingers.size===1?e:null;
+    highlight("");
+  };
+  canvas.onpointerup=e=>{
+    const click=tap?.pointerId===e.pointerId;
+    tap=null;
+    fingers.delete(e.pointerId);
+    if(click&&viewer.onpick)viewer.onpick(point(e));
+  };
+  canvas.onlostpointercapture=e=>{fingers.delete(e.pointerId);tap=null;};
+  canvas.onpointerleave=()=>highlight("");
   canvas.onpointermove=e=>{
     const last=fingers.get(e.pointerId);
-    if(!last) return;
+    if(!last) {
+      if(!fingers.size&&viewer.canPick) {
+        const role=point(e);
+        highlight(viewer.canPick(role)?role:"");
+      }
+      return;
+    }
+    if(tap&&Math.hypot(tap.clientX-e.clientX,tap.clientY-e.clientY)<5)return;
+    tap=null;
     const distance=fingers.size===2 && gap();
     fingers.set(e.pointerId,e);
     if(fingers.size===1) {
@@ -244,6 +333,7 @@ function workshopViewer(canvas) {
     } else if(distance) magnify(gap()/distance);
   };
   canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001));},{passive:false});
+  const viewer={load,draw,reset,hit};
   new ResizeObserver(()=>draw()).observe(canvas);
-  return {load,draw,reset};
+  return viewer;
 }
