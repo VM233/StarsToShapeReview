@@ -81,7 +81,7 @@ def film(sound):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome',headless=True)
         page = browser.new_page()
-        for file in ['FrostBombData.js','FrostScene.js']:
+        for file in ['FrostBombData.js','FrostSurface.js','FrostScene.js']:
             page.add_script_tag(path=HERE/file)
         page.evaluate("""()=>{
           const canvas=document.createElement('canvas');

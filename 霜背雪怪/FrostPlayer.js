@@ -17,7 +17,7 @@
   }
   const marks=[
     [dig,'砸地'],[19,'拔冰'],[34,'后仰'],[release,'扑砸'],[land,'撑地'],
-    [contact,'炸裂'],[contact+8,'冻起'],[contact+fps,'霜场'],[end-5,'消融']
+    [contact,'炸裂'],[contact+8,'破冰'],[contact+fps,'霜场'],[contact+fps*2+9,'冰浪'],[end-5,'消融']
   ];
   const cue=document.createElement('span');
   cue.id='cue';
@@ -25,7 +25,7 @@
     const button=document.createElement('button');
     button.textContent=name+' '+(value+1);
     button.onclick=()=>{
-      if(camera.value==='item'||camera.value==='burst'&&value<contact||camera.value==='hand'&&value>=contact){
+      if(camera.value==='item'||['burst','slope','rift'].includes(camera.value)&&value<contact||camera.value==='hand'&&value>=contact){
         camera.value='track';reset();
       }
       locate(value);
@@ -92,7 +92,7 @@
   $('reset').onclick=reset;
   camera.onchange=()=>{
     if(camera.value==='item')pause();
-    if(camera.value==='burst'&&k<contact-8)locate(contact+8);
+    if(['burst','slope','rift'].includes(camera.value)&&k<contact-8)locate(contact+fps+5);
     if(camera.value==='hand'&&k>=contact)locate(34);
     reset();
   };

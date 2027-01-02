@@ -1,7 +1,7 @@
 'use strict';
 // Metres in glTF space. Playback, reverse scrubbing and video capture sample the same scene.
 function frostScene(canvas, data) {
-  const gl = canvas.getContext('webgl2',{alpha:false,antialias:true,stencil:true});
+  const gl = canvas.getContext('webgl2',{alpha:false,antialias:true});
   if(!gl)throw Error('此设备没有 WebGL 2。可切换到视频查看投掷与爆炸。');
   const {fps,dig,leap,land,release,contact,end,radius,duration,pulse}=data;
   const {sin,cos,PI,min,max,abs,sqrt}=Math, tau=2*PI;
@@ -54,6 +54,7 @@ function frostScene(canvas, data) {
     }`,`
     in vec3 pos;
     uniform vec3 pivot;
+    uniform sampler2D shade;
     out vec4 color;
     float hash(vec2 p){
       vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
@@ -71,7 +72,8 @@ function frostScene(canvas, data) {
       if(snow>.78)c+=vec3(.056,.064,.067);
       vec2 d=(tile+.5)*.1-pivot.xz;
       float depth=dot(d,d);
-      color=vec4(mix(vec3(.071,.11,.16),c,1./(1.+.021*depth)),1.);
+      float shadow=texture(shade,(pos.xz-vec2(0.,4.))/16.+.5).r;
+      color=vec4(mix(vec3(.071,.11,.16),c,1./(1.+.021*depth))*(1.-shadow),1.);
     }`);
   const solid=program(projection+`
     layout(location=0) in vec3 v;
@@ -109,7 +111,11 @@ function frostScene(canvas, data) {
           grazing=1.-smoothstep(.08,.60,abs(dot(eye,radial)));
         }
       }
-      if(shadow)position=vec3(position.x+position.y*.49,.004,position.z-position.y*.36);
+      if(shadow){
+        vec2 projected=position.xz+vec2(.49,-.36)*position.y;
+        gl_Position=vec4((projected-vec2(0.,4.))/8.,0.,1.);
+        return;
+      }
       gl_Position=project(position);
     }`,`
     in vec3 normal,position;
@@ -120,7 +126,7 @@ function frostScene(canvas, data) {
     uniform vec3 eye;
     out vec4 color;
     void main(){
-      if(shadow){color=vec4(.048,.089,.143,iceOpacity>0.?.20:.42);return;}
+      if(shadow){color=vec4(iceOpacity>0.?.20:.42);return;}
       vec3 l=normalize(vec3(-.49,1.,.36));
       vec3 n=normalize(normal);
       float diffuse=max(0.,dot(l,n));
@@ -189,17 +195,19 @@ function frostScene(canvas, data) {
         gl.bindBuffer(gl.ARRAY_BUFFER,buf);
         if(used)gl.bufferSubData(gl.ARRAY_BUFFER,0,rows,0,used*13);
       },
-      draw(matrix){
+      draw(matrix,count=used){
         if(!used)return;
         gl.uniformMatrix4fv(solid.u('object'),false,matrix);
         gl.bindVertexArray(vao);
-        gl.drawArraysInstanced(gl.TRIANGLES,0,36,used);
+        gl.drawArraysInstanced(gl.TRIANGLES,0,36,count);
       }
     };
   }
   const noise=i=>{const v=sin(i*57.721+1.971)*9014.713;return v-Math.floor(v)};
   const rock=[.20,.30,.39],blue=[.32,.57,.73],ice=[.54,.78,.88],rime=[.77,.91,.95],snow=[.95,.98,.97];
-  const chips=batch(850);
+  const chips=batch(1152),powder=batch(256);
+  const terrain=frostGround(gl,data,projection,program,input,unpack,noise);
+  let patch;
   function solidIce(cells,origin){
     const mesh=batch(cells.length);
     for(const [x,y,z,r,g,b] of cells){
@@ -212,18 +220,48 @@ function frostScene(canvas, data) {
   // The fracture boundaries were cut through the full VOX, including its
   // interior. Each fragment keeps its own pivot and rigid spin until impact.
   const shards=data.shards.map((cells,i)=>{
-    const [x,y,z]=[0,1,2].map(axis=>cells.reduce((s,v)=>s+v[axis],0)*.05/cells.length);
-    const mesh=solidIce(cells,[x,y,z]),pose=I.slice();
-    const speed=2.3+noise(i+64)*3.8;
-    const vx=x*speed,vy=1.25+y*2.2+noise(i)*2.65,vz=z*speed+.65;
-    const pitch=(noise(i+8)-.5)*15,turn=(noise(i+27)-.5)*9;
+    const origin=[0,1,2].map(axis=>cells.reduce((s,v)=>s+v[axis],0)*.05/cells.length);
+    const keep=data.remains.indexOf(i);
+    const mesh=keep<0?solidIce(cells,origin):null,pose=I.slice();
+    const settled=new Map();
     return age=>{
-      const t=age;
-      const height=target[1]+y+vy*t-4.905*t*t;
-      if(height<.11)return;
-      const c=cos(pitch*t),s=sin(pitch*t),u=cos(turn*t),v=sin(turn*t);
-      pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x+vx*(t+.028),height,target[2]+z+vz*(t+.028),1]);
-      mesh.draw(pose);
+      const track=patch.tracks[i],last=track.length-5;
+      let frame=Math.round(age*fps);
+      if(frame<0||frame*5>last&&keep<0)return;
+      const at=min(last,frame*5);
+      const t=age/duration;
+      const erosion=keep<0?0:ramp(.24+.06*(keep%3),.80+.028*keep,t);
+      if(erosion>=1)return;
+      // Erosion exposes the actual volume from the top down. Stabilisation
+      // can end on different faces on the rock shelf and the snowy apron.
+      if(keep>=0&&!settled.has(track)){
+        const tilt=track[last+3]*.001;
+        const sorted=cells.map(([x,y,z],id)=>[id,cos(tilt)*y-sin(tilt)*z+2.4*noise(id)])
+          .sort((a,b)=>a[1]-b[1]).map(([id])=>cells[id]);
+        settled.set(track,{mesh:solidIce(sorted,origin),sorted});
+      }
+      const visible=Math.round(cells.length*(1-erosion));
+      if(!visible)return;
+      const rest=settled.get(track);
+      const pitch=track[at+3]*.001,turn=track[at+4]*.001;
+      const c=cos(pitch),s=sin(pitch),u=cos(turn),v=sin(turn);
+      const x=track[at]*.001,z=track[at+2]*.001;
+      let y=track[at+1]*.001;
+      // Use the same moving support as the mesh. The pulse under a chunk
+      // lifts the entire rigid body, including when scrubbing backwards.
+      if(keep>=0){
+        const half=.025*(abs(c)+abs(s));
+        if(at===last)y=-Infinity;
+        for(let n=0;n<visible;n++){
+          const cell=rest.sorted[n];
+          const p=cell[0]*.05-origin[0],q=cell[1]*.05-origin[1],r=cell[2]*.05-origin[2];
+          const forward=s*q+c*r;
+          const ground=patch.ground(x+u*p+v*forward,target[2]+z-v*p+u*forward);
+          y=max(y,ground+half-c*q+s*r);
+        }
+      }
+      pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x,y,target[2]+z,1]);
+      (mesh||rest.mesh).draw(pose,visible);
     };
   });
 
@@ -238,8 +276,9 @@ function frostScene(canvas, data) {
       const id=seed+i,a=tau*noise(id),r=.12+noise(id+103)*.21+t*speed*(.3+.7*noise(id+24));
       const size=i%9===0?.15:i%3===0?.10:.05;
       const y=y0+size*.5+power*t*(.2+.8*noise(id+51))-4.905*t*t;
-      if(y<size*.5)continue;
+      if(y<-.3)continue;
       const x=x0+r*cos(a),z=z0+r*sin(a);
+      if(y<patch.ground(x,z)+size*.5)continue;
       const color=broken&&i%3!==0?(i%2?ice:blue):i%4?rime:snow;
       block(x,y,z,size,color,t*6,a,t*3);
     }
@@ -291,94 +330,46 @@ function frostScene(canvas, data) {
     }
   }
 
-  // A cross-section sweeps outwards as it tapers, like the overhanging
-  // glacier spurs in the world. Consecutive sections overlap by a full cell.
-  // Positions, lean and widths are on the ten-centimetre ground lattice.
-  const spurs=[
-    [-8,-8,-7,-3,16,3.7],[-8,-8,-2,-8,11,2.6],[-9,-6,-7, 2,7,2.2],
-    [ 3,-6, 2,-8,20,4.1],[ 4,-6, 7,-4,13,3.1],[ 0,-6,-3,-6,8,2.2],
-    [12, 2, 6, 1,12,3.3],[13, 4, 3, 4,7,2.1],
-    [-6, 9,-4, 6, 9,3.2],[-8, 8,-6, 2,5,2.1],[ 3,13,2,5,6,2.1]
-  ];
-  const limit=Math.ceil(radius*10),fieldCells=[],crystals=new Map();
-  const cellId=(x,z)=>(x+limit)*limit*2+z+limit;
-  for(const [x0,z0,dx,dz,h,w] of spurs){
-    for(let y=0;y<h;y++){
-      const t=y/h,width=max(1.02,w*(1-t*t));
-      const ax=x0+Math.round(dx*t),az=z0+Math.round(dz*t);
-      for(let u=-4;u<=4;u++)for(let v=-4;v<=4;v++){
-        const a=abs(u),b=abs(v),edge=max(a,b,.72*(a+b));
-        if(edge>=width||y===h-1&&a+b>0)continue;
-        const i=ax+u,j=az+v,id=cellId(i,j);
-        const key=id*32+y;
-        // Blue on the fracture plane, pale on the torn edge. The same
-        // lateral facet continues from one step to the next.
-        const rgb=t>.91||u+v<-width*.96?snow:t>.76||u-v>width*.53?rime:
-          u+v>=width*.70?[.38,.68,.84]:t<.38?blue:ice;
-        crystals.set(key,{x:(i+.5)*.1,z:8+(j+.5)*.1,y,h,rgb,
-          delay:.008*sqrt(x0*x0+z0*z0)+.05});
-      }
-    }
-  }
-  const columns=batch(2*(2*limit)**2+crystals.size);
-  // The thin sheet marks the entire affected area. Only individual slab
-  // edges trap snow. A continuous raised border would read as a wall.
-  const plates=Array.from({length:43},(_,i)=>[(noise(150+i)-.5)*2*limit,(noise(520+i)-.5)*2*limit]);
-  const shadows=new Set();
-  for(const {x,y,z} of crystals.values()){
-    shadows.add(cellId(Math.floor(x*10+y*.41),Math.floor((z-8)*10-y*.32)));
-  }
-  for(let i=-limit;i<limit;i++)for(let j=-limit;j<limit;j++){
-    const x=i+.5,z=j+.5,d=sqrt(x*x+z*z),id=cellId(i,j);
-    const grain=noise(id+401),rough=noise(47*Math.floor(i/3)+Math.floor(j/3)+82);
-    const margin=radius*10-d;
-    if(margin<0)continue;
-    let nearest=Infinity,next=Infinity,plate=0;
-    for(let s=0;s<plates.length;s++){
-      const [a,b]=plates[s],value=(x-a)**2+(z-b)**2;
-      if(value<nearest){next=nearest;nearest=value;plate=s}
-      else if(value<next)next=value;
-    }
-    const seam=sqrt(next)-sqrt(nearest),split=seam<.76;
-    const drift=margin<rough*5+1&&noise(plate+14)>.47&&seam>.64;
-    const step=drift?1+(rough>.71?1:0):margin<1.2+rough*3||split?0:noise(plate+771)>.58?1:0;
-    const rgb=drift?(grain>.48?snow:rime):split?[.22,.42,.60]:seam<1.32?rime:
-      [[.36,.63,.78],[.36,.57,.71],[.53,.77,.87],[.29,.53,.71]][plate%4];
-    fieldCells.push({x:x*.1,z:8+z*.1,step,split,drift,rgb,id,grain,shaded:shadows.has(id),
-      delay:.007*d+.036*rough+.025*noise(plate),
-      thaw:duration-.48+.22*noise(plate+7)+.15*rough+.11*grain});
-  }
-  function freeze(age){
+  // Loose snow moves in low streaks with a common wind. Gusts cross the
+  // footprint in different directions at each pulse, with no radial emitter.
+  function drift(age){
     if(age<0||age>=duration)return;
-    const time=age+1/fps;
-    scatter(time,0,.074,8,145,5.7,5.1,820,true);
-    // The leading fragments kick snow sideways at the contact plane.
+    const clock=age+1/fps;
+    scatter(clock,0,.074,8,145,5.7,5.1,820,true);
     for(const [x,z] of [[-.55,8],[.55,8],[0,8.58],[0,7.42]])
-      scatter(time,x,.012,z,24,2.8,4.3,504+Math.round(300*x+50*z));
-    for(const {x,z,step,split,drift,rgb,delay,id,grain,shaded,thaw} of fieldCells){
-      const t=time-delay,beat=age%pulse+1/fps-delay;
-      if(t<0||age>=thaw)continue;
-      const crest=beat>=0&&beat<.16;
-      const lift=crest&&(split||drift)?1:0;
-      const top=max(.012,.1*(step+lift));
-      const base=split&&crest?rime:rgb;
-      const shade=shaded&&t>.24&&age<duration-.39?.71:1;
-      columns.add(x,top/2,z,.1,top,.1,base[0]*shade,base[1]*shade,base[2]*shade,.6);
-      if(beat>=0&&beat<.6&&(split||drift)&&grain>.86){
-        const y=top+.05+beat*(1.2+1.65*noise(id+4))-4.905*beat*beat;
-        if(y>top+.04)block(x,y,z,grain>.96?.10:.05,snow,beat*4,grain*3);
-      }
+      scatter(clock,x,.012,z,24,2.8,4.3,504+Math.round(300*x+50*z));
+    for(const [n,i] of data.remains.entries()){
+      const track=patch.tracks[i],end=track.length-5,at=track[end]*.001,z=8+track[end+2]*.001;
+      const y=patch.ground(at,z);
+      // At the first skip loose powder is pushed out from under the chunk.
+      const hit=end/(5*fps)-10/fps;
+      const xHit=track[end-50]*.001,zHit=8+track[end-48]*.001;
+      scatter(age-hit,xHit,patch.ground(xHit,zHit)+.015,zHit,11,1.35,1.15,721+i*15);
+      const beat=1+Math.floor(n/2);
+      if(beat*pulse<duration)scatter(age-beat*pulse,at,y+.028,z,16,1.72,1.62,135+i*29,true);
     }
-    for(const {x,z,y,h,rgb,delay} of crystals.values()){
-      const t=time-delay;
-      if(t<0)continue;
-      const beat=t%pulse;
-      const build=ramp(0,.22,t);
-      const heave=ramp(0,.12,beat)*(1-ramp(.15,.55,beat));
-      const full=t<pulse?1-.31*ramp(.44,.87,t):.69+.26*heave;
-      const rise=Math.round(h*build*full*ramp(duration,duration-.51,age));
-      const level=y+rise-h;
-      if(level>=0)columns.add(x,(level+.5)*.1,z,.1,.1,.1,...rgb,.47);
+    // Follow the world's wind and crosswind eddies. Each grain breaks free
+    // independently. Small drifting flakes do not cast hard ground shadows.
+    const beat=Math.floor(age/pulse);
+    for(let j=max(0,beat-1);j<=beat;j++){
+      const time=age-j*pulse;
+      const angle=-.38+.34*noise(270+j),dx=cos(angle),dz=sin(angle);
+      for(let n=0;n<122;n++){
+        const id=j*150+n;
+        const delay=.76*noise(92+id)**2+(j===0?.18:0);
+        const t=time-delay;
+        if(t<0||t>.95)continue;
+        const across=(noise(id+61)-.5)*3.95;
+        const half=sqrt(radius*radius-across*across);
+        const gust=sin(4.8*across-6.4*time);
+        const ripple=sin(6.3*noise(id+85)+9*t+gust);
+        const u=t*(4.6+noise(190+id)*2.6)+.13*gust-half;
+        const v=across+.17*ripple+.11*sin(3*u+time);
+        if(u*u+v*v>radius*radius||age>duration-.34*noise(id+79))continue;
+        const x=dx*u-dz*v,z=8+dx*v+dz*u;
+        const loft=.035+(.02+.19*noise(id+23))*(1+.42*ripple)*sin(PI*clamp((u+half)/(2*half)));
+        powder.add(x,patch.air(x,z)+loft,z,.05,.05,.05,...(n%4?snow:rime),1,t*4,angle,.3*ripple);
+      }
     }
   }
   function draw(k,camera,angles,zoom,fx){
@@ -390,13 +381,15 @@ function frostScene(canvas, data) {
     const lift=ramp(12,26,k),arch=ramp(21,35,k),wide=ramp(35,contact,k);
     const field=ramp(contact+9,contact+46,k);
     let pivot=blend([0,1.36+.84*lift, .59+.32*ramp(6,17,k)-1.46*arch],[0,1.83,4.85],wide);
-    pivot=blend(pivot,[0,.88,8],field);
-    let yaw=.77+.29*ramp(7,19,k)-.36*arch+.52*wide-.20*field;
-    let tilt=.16-.07*lift+.22*wide+.21*field;
+    pivot=blend(pivot,[0,.27,8],field);
+    const pass=ramp(contact+28,contact+duration*fps,k);
+    let yaw=.77+.29*ramp(7,19,k)-.36*arch+.52*wide-.59*field-.57*pass;
+    let tilt=.21-.02*lift+.16*wide+.31*field-.18*pass;
     let half=1.91+.81*lift+.91*wide-1.55*field;
     if(camera==='wide'){pivot=[0,1.96,3.65];yaw=1.28;tilt=.27;half=3.97}
-    if(camera==='hand'){pivot=[0,2.16,.25];yaw=.84;tilt=.11;half=2.84}
-    if(camera==='burst'){pivot=[0,.74,8];yaw=.36;tilt=.48;half=2.13}
+    if(camera==='hand'){pivot=[0,2.16,.25];yaw=.84;tilt=.20;half=2.84}
+    if(camera==='burst'||camera==='slope'){pivot=[0,.30,8];yaw=.36;tilt=camera==='slope'?.84:.60;half=2.11}
+    if(camera==='rift'){pivot=[0,-.12,8];yaw=-.37;tilt=.46;half=1.18}
     if(item){pivot=p;yaw=.63;tilt=.34;half=1.24}
     const fit=camera==='wide'?1.83:item?1:camera==='track'?1.48+.21*wide*(1-field):1.48;
     half*=max(1,fit/aspect)/zoom;
@@ -409,17 +402,15 @@ function frostScene(canvas, data) {
       gl.uniform2f(shader.u('span'),half*aspect,half);
     }
     const show=fx&&!item;
-    chips.reset();columns.reset();
+    patch=terrain(camera==='slope'?1:0);
+    chips.reset();powder.reset();
+    patch.update(show?age:-1);
     if(show){
+      patch.rim(age,chips);
       extraction(k);
-      freeze(age);
+      drift(age);
     }
-    chips.upload();columns.upload();
-    gl.viewport(0,0,canvas.width,canvas.height);
-    gl.enable(gl.DEPTH_TEST);gl.clearStencil(0);
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
-    use(floor);
-    gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
+    chips.upload();powder.upload();
     use(solid);
     const frame=k<=end?k:end+1+(k-end-1)%data.idle;
     gl.uniformMatrix4fv(solid.u('skin'),false,poses,frame*384,384);
@@ -441,18 +432,18 @@ function frostScene(canvas, data) {
         gl.bindVertexArray(yeti);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
       }
       gl.uniform1i(solid.u('rig'),false);
-      columns.draw(I);chips.draw(I);
-      if(show&&age>=0&&age<1.4)for(const shard of shards)shard(age);
+      chips.draw(I);
+      if(!shadow)powder.draw(I);
+      if(show&&age>=0&&age<duration)for(const shard of shards)shard(age);
     }
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);
-    gl.depthMask(false);opaque(true);
+    patch.cast();
+    opaque(true);
     if(active||item){
       gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
       bomb.draw(body);
     }
-    gl.depthMask(true);
-    gl.disable(gl.STENCIL_TEST);gl.disable(gl.BLEND);
+    patch.paint(use,item?floor:null);
+    use(solid);
     opaque(false);
     if(active||item){
       // Write the front interface once. With per-cube alpha blending the
@@ -462,6 +453,7 @@ function frostScene(canvas, data) {
       bomb.draw(body);
       gl.colorMask(true,true,true,true);
       gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
       bomb.draw(body);
       gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
     }

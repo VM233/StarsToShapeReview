@@ -2,6 +2,7 @@
 Run from a checkout beside Tools/ItemPreview. The terminal never runs this file.
 """
 import base64
+import gzip
 import hashlib
 import json
 import math
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "Tools/ItemPreview"))
 import structures
 import voxel_source
+import FrostBreach
 
 RULE = json.loads((HERE/'Gameplay.json').read_bytes())['combat']['frostBomb']
 FPS = 24
@@ -381,7 +383,7 @@ def ice():
     owner = dict(zip(cells,region))
     shards = [[] for _ in sites]
     for (x,y,z),group in owner.items():
-        if any(owner.get((x+dx,y+dy,z+dz))!=group for dx,dy,dz in offsets):
+        if group in REMAINS or any(owner.get((x+dx,y+dy,z+dz))!=group for dx,dy,dz in offsets):
             shards[group].append([x,y,z,*cells[x,y,z]])
     assert all(shards) and sum(map(len,shards))<=total
     return dict(ice=surface,iceOpacity=layers[0]['iceOpacity'],shards=shards)
@@ -396,6 +398,129 @@ def matrix(q):
 
 def packed(data, dtype):
     return base64.b64encode(data.astype(dtype).tobytes()).decode()
+
+
+# These broad fragments survive the first fall. Keep their interiors so the
+# next exposed layer still has the original VOX pigment as snow scours it.
+REMAINS = (0, 5, 13, 25, 38, 39, 40)
+
+
+def debris(shards, heights, x0, z0):
+    """Bake rigid trajectories once per patch. Distances in mm, angles in mrad."""
+    rng = np.random.default_rng(923)
+    tracks = []
+    for i,group in enumerate(shards):
+        keep = i in REMAINS
+        cells = np.asarray(group)[:,:3]*.05
+        x,y,z = cells.mean(0)
+        p,q,r = (cells-[x,y,z]).T
+        y += .825
+        speed = rng.uniform(1.86,2.8) if keep else rng.uniform(3.2,5.75)
+        vx,vz = x*speed, z*speed+.35
+        vy = rng.uniform(1.4,2.3) if keep else 1.42+(y-.825)*2.25+rng.uniform(0,2.4)
+        spin,turn = rng.uniform(-8,8),rng.uniform(-5,5)
+        pitch = yaw = 0.
+        contact = None
+        frames = []
+        for frame in range(60):
+            c,s,u,v = math.cos(pitch),math.sin(pitch),math.cos(yaw),math.sin(yaw)
+            # Half extent of a rotated 5 cm cube along vertical. The highest
+            # support under any occupied cell wins, including a step or print.
+            ax = np.floor(10*(x+u*p+v*(s*q+c*r))).astype(int)+x0
+            az = np.floor(10*(z-v*p+u*(s*q+c*r))).astype(int)+z0+80
+            support = np.max(heights[az,ax]*.1-(c*q-s*r))+.025*(abs(c)+abs(s))
+            if frame and y<=support and vy<0:
+                if not keep:
+                    break
+                if contact is None:
+                    contact = frame
+                    vy *= -.23
+                    vx *= .53
+                    vz *= .53
+                    # Roll to the nearest stable voxel face, with a short skid.
+                    angle = pitch
+                    rest = round((pitch+spin*.14)/(math.pi*.5))*math.pi*.5
+                else:
+                    vy = 0.
+            y = max(y,support)
+            frames.append([x,y,z,pitch,yaw])
+            if contact is None:
+                pitch += spin/FPS
+            else:
+                t = (frame-contact+1)/10
+                if t>1:
+                    assert abs(y-support)<.001
+                    break
+                pitch = angle+(rest-angle)*(1-(1-t)**2)
+                vx *= .81
+                vz *= .81
+                turn *= .78
+            x += vx/FPS
+            z += vz/FPS
+            y += (vy-4.905/FPS)/FPS
+            vy -= 9.81/FPS
+            yaw += turn/FPS
+        assert frames and (not keep or contact is not None)
+        sample = np.rint(np.asarray(frames)*1000)
+        assert abs(sample).max()<32767
+        tracks.append(packed(sample,'<i2'))
+    return tracks
+
+
+def valley(shards):
+    # Read the same public 10 cm field and grounded runs as the terrain review.
+    # No absolute paths, external fetches or terrain scripts in the sandbox.
+    home = HERE.parent/'雪怪栖息地'
+    land = json.loads((home/'雪怪栖息地.terrain.json').read_bytes())['relief']['land']
+    site = next(v for v in land['habitat']['variants'] if v['field']['file']=='卧兽谷地表.txt')
+    def read(key):
+        item = site[key]
+        raw = (home/item['file']).read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==item['digest']
+        buf = gzip.decompress(base64.b64decode(raw))
+        assert len(buf)==item['bytes']
+        return buf
+    n = land['edge']
+    field = read('field')
+    snow = np.frombuffer(field,'<i2',n*n).reshape(n,n)
+    soil = np.frombuffer(field,'u1',n*n,n*n*2).reshape(n,n)
+    top,material = snow.copy(),soil.copy()
+    runs = np.frombuffer(read('forms'),'<i2').reshape(-1,8).astype(int)
+    # Open cutaway: exclude suspended roofs and join only runs which touch
+    # the ground. The casts take place on the apron, outside the shelter.
+    for x,y,z,end,high,_,ink,_ in runs[np.argsort(runs[:,1])]:
+        if abs(z)>225 or x>225 or end<-225:
+            continue
+        row = (z+n//2,slice(x+n//2,end+n//2))
+        surface = top[row]
+        joined = (surface>=y)&(surface<high)
+        material[row][joined] = ink
+        surface[joined] = high
+
+    def patch(rotation, x, z, elevations, pigments):
+        # Both throwers stand on level snow. The centre of each impact is
+        # at the original projectile elevation, eight metres downrange.
+        x0,z0 = 110,98
+        window = (slice(n//2+z-z0,n//2+z+178),slice(n//2+x-x0,n//2+x+x0))
+        height = np.rot90(elevations,rotation)[window]-24
+        ink = np.rot90(pigments,rotation)[window]
+        assert (height[z0-6:z0+30,x0-16:x0+16]==0).all()
+        assert (height[z0+76:z0+84,x0-4:x0+4]==0).all()
+        assert height.min()>=-128 and height.max()<=127
+        assert set(np.unique(ink))<={1,2,7,8,9,10}
+        # Compact runs are only a storage layout. All rendered faces still
+        # address the source voxel grid, including shallow toe impressions.
+        codes = height.ravel()*16+ink.ravel()
+        starts = np.flatnonzero(np.r_[True,np.diff(codes)!=0])
+        spans = np.diff(np.r_[starts,len(codes)])
+        assert spans.max()<=65535
+        rows = np.column_stack((spans,codes[starts]+2048))
+        print('Valley patch',rotation,x,z,'runs',len(spans),'height range',height.min(),height.max())
+        return dict(width=height.shape[1],depth=height.shape[0],x0=x0,z0=z0,
+                    runs=packed(rows,'<u2'),tracks=debris(shards,height,x0,z0))
+    # The tracking shot uses the unbroken snowfield. The second view
+    # includes the rocky outcrop where the ice runs into the bank.
+    return [patch(2,9,-62,snow,soil),patch(1,84,2,top,material)]
 
 
 def idle_poses(ids, parents, bind):
@@ -504,6 +629,8 @@ def generate():
     data = extract()
     data.update(**ice(),fps=FPS,frames=FRAMES,dig=DIG,leap=LEAP,land=LAND,release=RELEASE,contact=CONTACT,end=END,
                 radius=RULE['radiusM'],duration=RULE['durationS'],pulse=RULE['pulseS'])
+    data.update(ground=valley(data['shards']),remains=REMAINS,
+                breach=FrostBreach.sample(FPS*RULE['durationS']))
     sheet = json.loads((HERE/'animation-audio.json').read_bytes())
     track = next(t for t in sheet['tracks'] if t['path']=='Animations/FrostBomb.mp4')
     data['cues'] = [[c['frame'],c['end'],c['label']] for c in track['cues']]
