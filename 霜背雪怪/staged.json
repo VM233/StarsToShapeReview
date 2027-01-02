@@ -6,9 +6,19 @@
       "kind": "新增生物",
       "category": "生物",
       "profile": "creature",
-      "summary": "雪怪双拳扣出脚前的地形，玩家双手托起半透明冰球。切换投手看掘地缺口、副手背负和前扑抛掷。落地共用碎裂、细缝和五道冰浪。含 11 段雪怪动作、1 段玩家动作及 20 条音效。",
+      "summary": "雪怪扣出地形，玩家托起冰球。切换投手看掘地缺口、副手背负和前扑抛掷。落地共用碎裂、细缝和五道冰浪。物品栏另有带冻引线的小冰球，可对照泥土和冰块看大小。",
       "cover": "Preview/Frostback.png",
       "variants": [],
+      "modelForms": [
+        {"id": "frost_bomb", "item": "Models/FrostBombItem.vox", "placed": null}
+      ],
+      "checks": [
+        {
+          "id": "inventoryFrost",
+          "title": "冰球炸弹 · 物品栏粒子接入要求",
+          "detail": "粒子待正式接入。对照玩法说明检查背包和快捷栏里未选中、选中、移走、换物、关闭及重开的效果。冰屑不得压住数量或残留在别的格子。"
+        }
+      ],
       "loopVideos": [
         "Animations/Idle.mp4",
         "Animations/Walk.mp4",
@@ -20,6 +30,7 @@
         "霜冻炸弹.html",
         "Animations/FrostBomb.mp4",
         "Animations/PlayerFrostBomb.mp4",
+        "Preview/FrostBombItem.svg",
         "Preview/Frostback.mp4",
         "Animations/Idle.mp4",
         "Animations/Walk.mp4",
@@ -34,6 +45,7 @@
         "Preview/Bind.mp4",
         "Edit/Frostback_Parts.vox",
         "Models/Frostback.vox",
+        "Models/FrostBombItem.vox",
         "Models/FrostBomb.vox",
         "Preview/Frostback.png",
         "Preview/Views.png",
@@ -67,6 +79,7 @@
         "使用说明.md"
       ],
       "sources": [
+        "Models/frost_bomb.bytes",
         "Animations/FrostBomb.glb",
         "Animations/PlayerFrostBomb.glb",
         "Models/Frostback.blend",
@@ -101,7 +114,9 @@
         "霜冻炸弹.html": "雪怪掘地与玩家冰球炸弹（切换投手、副手和镜头）",
         "Animations/FrostBomb.mp4": "雪怪 · 掘地抛掷（第 13 帧扣出地形）",
         "Animations/PlayerFrostBomb.mp4": "玩家 · 冰球炸弹（第 43 帧离手，70 帧取回铁镰）",
-        "Models/FrostBomb.vox": "玩家冰球炸弹（托举与飞行共用）",
+        "Preview/FrostBombItem.svg": "冰球炸弹 · 物品栏尺寸对照（泥土、冰块）",
+        "Models/FrostBombItem.vox": "冰球炸弹 · 物品栏（30 × 35 × 30 cm）",
+        "Models/FrostBomb.vox": "冰球炸弹 · 玩家托举与飞行",
         "Audio/FrostCast.wav": "投掷离手",
         "Audio/FrostBurst.wav": "冰霜炸裂",
         "Audio/FrostCrackle.wav": "霜层结晶",
@@ -148,7 +163,10 @@
         "Audio/Snore.wav": "伏地鼾声"
       },
       "evidence": {
+        "inventoryFrost": ["玩法.md"],
         "model": [
+          "Models/FrostBombItem.vox",
+          "Models/frost_bomb.bytes",
           "Models/FrostBomb.vox",
           "Edit/Frostback_Parts.vox",
           "Models/Frostback.vox",
@@ -186,6 +204,7 @@
         ],
         "preview": [
           "霜冻炸弹.html",
+          "Preview/FrostBombItem.svg",
           "Preview/Bind.mp4",
           "Preview/Views.png",
           "Preview/Frostback.mp4",
