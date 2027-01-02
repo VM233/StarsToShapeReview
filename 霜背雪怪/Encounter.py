@@ -28,6 +28,7 @@ SITES = HABITAT["nativeSites"]
 SENSE = RULES["perception"]
 COMBAT = RULES["combat"]
 MOVES = COMBAT["moves"]
+BOMB = COMBAT["frostBomb"]
 REF = RULES["comparison"]
 PLAYER = REF["player"]
 REWARD, = RULES["remains"]["rewards"]
@@ -72,7 +73,8 @@ def fits_move(m,space):
             and back>=m["clearDepthM"][0] and front>=m["clearDepthM"][1]
             and ceiling>=m["clearHeightM"])
 
-def select(distance, *, home=0, sight_lost=0, cd=0, space=(4,4,4,4,5), clear_arc=True):
+def select(distance, *, home=0, sight_lost=0, cd=0, bomb_cd=0, space=(4,4,4,4,5), clear_arc=True):
+    """Choose a move only for an already engaged, visible threat."""
     if distance > SENSE["pursueM"] or home >= SENSE["leashM"] or sight_lost >= SENSE["outOfSightS"]:
         return "Return"
     if sight_lost > 0:
@@ -82,6 +84,8 @@ def select(distance, *, home=0, sight_lost=0, cd=0, space=(4,4,4,4,5), clear_arc
             if name=="Pounce" and (cd>0 or not clear_arc):
                 return "Run"
             return name if fits_move(m,space) else "Reposition"
+    if distance<=BOMB["maxStartM"] and bomb_cd<=0 and clear_arc:
+        return "FrostBomb" if fits_move(BOMB,space) else "Reposition"
     return "Run"
 
 def intersects(move, aim, x, z, y, height):
@@ -112,6 +116,55 @@ class Actor:
     survival: bool = True
     clear: bool = True
     hp: float = PLAYER["maxHealth"]
+
+@dataclass
+class FrostBomb:
+    """An independent projectile after release. Times are relative to the start of the throw."""
+    aim: float
+    phase: str = "Windup"
+    next_pulse: int = 0
+    impact_s: float = 0
+    center_z: float = 0
+
+    def advance(self, now, *, allowed=True, collision=None):
+        # External contact snapshot is (z, supports_frost). Otherwise use the flat floor.
+        sounds = []
+        if self.phase=="Windup":
+            if not allowed:
+                self.phase = "Cancelled"
+            elif now>=BOMB["releaseS"]:
+                self.phase = "Flight"
+                sounds.append("FrostCast")
+        landing = BOMB["releaseS"]+BOMB["flightS"]
+        if self.phase=="Flight" and (collision is not None or now>=landing):
+            self.impact_s = now if collision is not None else landing
+            self.center_z,ground = collision if collision is not None else (self.aim,True)
+            self.phase = "Frost" if ground else "Spent"
+            sounds.append("FrostBurst")
+        if self.phase=="Frost" and now>=self.impact_s+BOMB["durationS"]:
+            self.phase = "Spent"
+        return sounds
+
+    def affects(self, a):
+        bottom,top = BOMB["heightM"]
+        return (self.phase=="Frost" and a.survival and a.clear and a.hp>0
+                and bottom<=a.y+a.height and a.y<=top
+                and math.hypot(a.x,a.z-self.center_z)<=BOMB["radiusM"]+PLAYER["bodyRadius"])
+
+    def sample(self, now, actors):
+        """Supply one snapshot per pulse. A late sample must not backfill old damage."""
+        age = now-self.impact_s
+        pulse = round(age/BOMB["pulseS"])
+        if (self.phase!="Frost" or pulse<self.next_pulse or not 0<=age<BOMB["durationS"]
+                or abs(age-pulse*BOMB["pulseS"])>1e-8):
+            return {}
+        hits = {}
+        for a in actors:
+            if a.key not in hits and self.affects(a):
+                hits[a.key] = min(a.hp,BOMB["damage"])
+                a.hp -= hits[a.key]
+        self.next_pulse = pulse+1
+        return hits
 
 @dataclass
 class Strike:
@@ -186,6 +239,27 @@ def craft(hides,fiber):
 
 def dodge(distance, direction, delay=.2, sprint=False, ground="Snow"):
     key = select(distance)
+    if key=="FrostBomb":
+        bomb = FrostBomb(distance)
+        who = Actor("玩家",0,distance)
+        cues = [sound_for("Slam",ground),"FrostCrackle",sound_for("Spring",ground)]
+        cues.extend(bomb.advance(BOMB["releaseS"]))
+        cues.append(sound_for("Land",ground))
+        landing = BOMB["releaseS"]+BOMB["flightS"]
+        speed = PLAYER["sprintMps" if sprint else "walkMps"]
+        travel = speed*max(0,landing-delay)
+        for step in range(math.ceil(BOMB["durationS"]/BOMB["pulseS"])):
+            at = landing+step*BOMB["pulseS"]
+            cues.extend(bomb.advance(at))
+            if step:
+                cues.append("FrostCrackle")
+            who.x = travel if direction=="侧移" else 0
+            who.z = distance+(travel if direction=="后退" else 0)
+            bomb.sample(at,[who])
+            elapsed = max(0,at+BOMB["pulseS"]-max(delay,at))
+            travel += speed*(BOMB["speedRatio"] if bomb.affects(who) else 1)*elapsed
+        lost = PLAYER["maxHealth"]-who.hp
+        return who,cues,{"玩家":lost} if lost else {}
     m = MOVES[key]
     travel = PLAYER["sprintMps" if sprint else "walkMps"]*max(0,m["contactS"]-delay)
     x, z = {"站定":(0,0),"后退":(0,travel),"侧移":(travel,0)}[direction]
@@ -211,9 +285,11 @@ def example(play, ground):
                        "Return":"它收臂转身，回到坡上。"}[state])
     else:
         print("同一位置，正常脚步能惊醒它，潜行能绕过。警告结束后 9 米退让、7 米观望、5 米开战。")
-    for d in [1.85,2.7,5]:
-        m=MOVES[select(d)]
-        print(f"\n{m['label']} · 相距 {d:g} 米 · 接触前 {m['contactS']:g} 秒")
+    for d in [1.85,2.7,5,8]:
+        attack = select(d)
+        m = BOMB if attack=="FrostBomb" else MOVES[attack]
+        contact = m["releaseS"]+m["flightS"] if attack=="FrostBomb" else m["contactS"]
+        print(f"\n{m['label']} · 已交战，相距 {d:g} 米 · 接触前 {contact:g} 秒")
         dirs=["站定","后退","侧移"]
         delay=.2
         if play:
@@ -278,7 +354,8 @@ def check():
     expect(after_warning(5,2.2,clear=False),"Return")
     expect(after_warning(4,2.2,survival=False),"Return")
     for d,expected in [(1.8,"Attack"),(2.15,"Attack"),(2.16,"Scratch"),(3.15,"Scratch"),
-                       (3.16,"Pounce"),(6,"Pounce"),(6.01,"Run"),(15,"Return")]:
+                       (3.16,"Pounce"),(6,"Pounce"),(6.01,"FrostBomb"),(10,"FrostBomb"),
+                       (10.01,"Run"),(15,"Return")]:
         expect(select(d),expected)
     for args in [dict(cd=.1),dict(clear_arc=False)]:
         expect(select(5,**args),"Run")
@@ -288,6 +365,60 @@ def check():
     expect(select(5,space=(4,4,4,4,3.2)),"Reposition")
     expect(select(5,home=16),"Return")
     expect(select(4,sight_lost=2),"Return")
+    expect(select(8,bomb_cd=.01),"Run")
+    expect(select(8,clear_arc=False),"Run")
+    expect(select(8,space=(4,4,4,4,3.9)),"Reposition")
+    clip = clips["FrostBomb"]
+    release = BOMB["releaseS"]
+    landing = release+BOMB["flightS"]
+    expect((clip["releaseFrame"]-1)/24,release)
+    expect((clip["contactFrame"]-1)/24,landing)
+    expect(clip["loopSuggested"],False)
+    expect(clip["glbFrames"],round(24*(release+BOMB["recoveryS"]))+1)
+    expect(clip["videoFrames"],round(24*(landing+BOMB["durationS"]))+12)
+    expect(clip["grip"],["LeftHand","RightHand"])
+    expect([x["frame"] for x in cues["preview"]["FrostBomb"] if x["cue"] in ("Slam","Land")],
+           [clip["digFrame"],clip["landFrame"]])
+    expect([x["frame"] for x in cues["preview"]["FrostBomb"] if x["cue"] in ("FrostCast","FrostBurst")],
+           [clip["releaseFrame"],clip["contactFrame"]])
+    cancelled = FrostBomb(8)
+    expect(cancelled.advance(release-.01,allowed=False),[])
+    expect(cancelled.advance(landing),[])
+    wall = FrostBomb(8)
+    expect(wall.advance(release),["FrostCast"])
+    expect(wall.advance(release+.25,allowed=False,collision=(4,False)),["FrostBurst"])
+    expect(wall.advance(landing),[])
+    expect(wall.phase,"Spent")
+    bank = FrostBomb(8)
+    expect(bank.advance(release),["FrostCast"])
+    early = release+.25
+    expect(bank.advance(early,allowed=False,collision=(4,True)),["FrostBurst"])
+    close,far = Actor("Close",0,4),Actor("Far",0,8)
+    expect(bank.sample(early,[close,far]),{"Close":3})
+    expect(bank.sample(early+1.25,[close]),{})
+    expect(bank.sample(early+2,[close]),{"Close":3})
+    expect(bank.sample(early+1,[close]),{})
+    expect(bank.sample(early+5,[close]),{})
+    field = FrostBomb(8)
+    a,b = Actor("A",0,8),Actor("B",0,8)
+    outside = [Actor("Creative",0,8,survival=False),Actor("Wall",0,8,clear=False),Actor("High",0,8,y=2)]
+    expect(field.advance(release),["FrostCast"])
+    expect(field.sample(landing-.001,[a]),{})
+    for i in range(5):
+        now=landing+i
+        expect(field.advance(now),["FrostBurst"] if i==0 else [])
+        expect(field.affects(b),not i)
+        expect(field.sample(now,[a,a,b,*outside]),{"A":3,"B":3} if not i else {"A":3})
+        expect(field.sample(now,[a]),{})
+        b.x=3
+    field.advance(landing+5)
+    expect(field.affects(a),False)
+    expect(field.sample(landing+5,[a]),{})
+    expect((a.hp,b.hp),(85,97))
+    expect(dodge(8,"侧移")[2],{})
+    expect(dodge(8,"站定")[2],{"玩家":15})
+    expect(dodge(8,"侧移",delay=landing+1)[2],{"玩家":6})
+    expect(dodge(8,"侧移",delay=landing+5)[2],{"玩家":15})
     for d in (1.85,2.7,5):
         name=select(d)
         m=MOVES[name]

@@ -513,6 +513,27 @@
     },
     "actions": [
       {
+        "name": "FrostBomb",
+        "take": "FrostBomb",
+        "title": "投掷霜冻炸弹",
+        "duration": 3,
+        "loopSuggested": false,
+        "glb": "Animations/FrostBomb.glb",
+        "video": "Animations/FrostBomb.mp4",
+        "glbFrames": 73,
+        "videoFrames": 183,
+        "grip": ["LeftHand", "RightHand"],
+        "palmGLB": [0, -0.225, 0.05],
+        "digFrame": 10,
+        "landFrame": 48,
+        "releaseFrame": 43,
+        "contactFrame": 52,
+        "contactSeconds": 2.125,
+        "previewDistanceM": 8,
+        "preview": "霜冻炸弹.html",
+        "source": "FrostBomb.py"
+      },
+      {
         "name": "Idle",
         "take": "Rig|Idle",
         "motionId": 0,

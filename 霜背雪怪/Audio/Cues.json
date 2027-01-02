@@ -8,6 +8,30 @@
   "unit": "meters",
   "status": "proposal",
   "audio": {
+    "FrostCast": {
+      "file": "Audio/FrostCast.wav",
+      "label": "冰弹离手",
+      "origin": "FrostBomb",
+      "trigger": "成功投出时一次，取消不响",
+      "maxDistanceM": 14,
+      "samples": 28800
+    },
+    "FrostBurst": {
+      "file": "Audio/FrostBurst.wav",
+      "label": "冰壳炸裂",
+      "origin": "Impact",
+      "trigger": "冰弹首次碰撞，定位于实际碎裂处",
+      "maxDistanceM": 22,
+      "samples": 72000
+    },
+    "FrostCrackle": {
+      "file": "Audio/FrostCrackle.wav",
+      "label": "霜层结晶",
+      "origin": "FrostField",
+      "trigger": "拔出冰团或落地后的后续霜场脉冲，随当前声源定位",
+      "maxDistanceM": 9,
+      "samples": 26880
+    },
     "Roar": {
       "file": "Audio/Roar.wav",
       "label": "领地警告",
@@ -119,7 +143,7 @@
       "size": "Giant",
       "label": "重步踩雪 · 左",
       "origin": "LeftFoot",
-      "trigger": "雪地行走左脚着地",
+      "trigger": "雪地行走或投掷回步时左脚着地",
       "maxDistanceM": 8,
       "samples": 21024,
       "components": [
@@ -135,7 +159,7 @@
       "size": "Giant",
       "label": "重步踩雪 · 右",
       "origin": "RightFoot",
-      "trigger": "雪地行走右脚着地",
+      "trigger": "雪地行走或投掷回步时右脚着地",
       "maxDistanceM": 8,
       "samples": 21024,
       "components": [
@@ -202,6 +226,22 @@
     }
   },
   "preview": {
+    "FrostBomb": [
+      {"cue":"Growl","frame":2,"sample":2000,"gainDB":-9,"playbackRate":1},
+      {"cue":"Slam","frame":10,"sample":18000,"gainDB":-5,"playbackRate":1},
+      {"cue":"FrostCrackle","frame":14,"sample":26000,"gainDB":-4,"playbackRate":1},
+      {"cue":"Heave","frame":18,"sample":34000,"gainDB":-6,"playbackRate":1},
+      {"cue":"Spring","frame":38,"sample":74000,"gainDB":-8,"playbackRate":1},
+      {"cue":"FrostCast","frame":43,"sample":84000,"gainDB":-6,"playbackRate":1},
+      {"cue":"Land","frame":48,"sample":94000,"gainDB":-8,"playbackRate":1},
+      {"cue":"FrostBurst","frame":52,"sample":102000,"gainDB":-2,"playbackRate":1},
+      {"cue":"WalkR","frame":64,"sample":126000,"gainDB":-13,"playbackRate":1},
+      {"cue":"WalkL","frame":70,"sample":138000,"gainDB":-14,"playbackRate":1},
+      {"cue":"FrostCrackle","frame":76,"sample":150000,"gainDB":-8,"playbackRate":0.91},
+      {"cue":"FrostCrackle","frame":100,"sample":198000,"gainDB":-9,"playbackRate":1.08},
+      {"cue":"FrostCrackle","frame":124,"sample":246000,"gainDB":-10,"playbackRate":0.97},
+      {"cue":"FrostCrackle","frame":148,"sample":294000,"gainDB":-11,"playbackRate":0.83}
+    ],
     "Idle": [
       {
         "cue": "Breath",

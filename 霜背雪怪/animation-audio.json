@@ -2,6 +2,126 @@
   "version": 1,
   "tracks": [
     {
+      "path": "Animations/FrostBomb.mp4",
+      "cues": [
+        {
+          "frame": 2,
+          "end": 23,
+          "label": "压喉蓄力",
+          "source": "Audio/Growl.wav",
+          "gainDB": -9,
+          "rate": 1
+        },
+        {
+          "frame": 10,
+          "end": 22,
+          "label": "双拳砸地",
+          "source": "Audio/Slam.wav",
+          "gainDB": -5,
+          "rate": 1
+        },
+        {
+          "frame": 14,
+          "end": 27,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -4,
+          "rate": 1
+        },
+        {
+          "frame": 18,
+          "end": 31,
+          "label": "抬臂发力",
+          "source": "Audio/Heave.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 38,
+          "end": 48,
+          "label": "后脚蹬雪",
+          "source": "Audio/Spring.wav",
+          "gainDB": -8,
+          "rate": 1
+        },
+        {
+          "frame": 43,
+          "end": 57,
+          "label": "冰弹离手",
+          "source": "Audio/FrostCast.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 48,
+          "end": 64,
+          "label": "扑击落地",
+          "source": "Audio/Land.wav",
+          "gainDB": -8,
+          "rate": 1
+        },
+        {
+          "frame": 52,
+          "end": 87,
+          "label": "冰壳炸裂",
+          "source": "Audio/FrostBurst.wav",
+          "gainDB": -2,
+          "rate": 1
+        },
+        {
+          "frame": 64,
+          "end": 74,
+          "label": "重步踩雪 · 右",
+          "source": "Audio/WalkR.wav",
+          "gainDB": -13,
+          "rate": 1
+        },
+        {
+          "frame": 70,
+          "end": 80,
+          "label": "重步踩雪 · 左",
+          "source": "Audio/WalkL.wav",
+          "gainDB": -14,
+          "rate": 1
+        },
+        {
+          "frame": 76,
+          "end": 90,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -8,
+          "rate": 0.91
+        },
+        {
+          "frame": 100,
+          "end": 112,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -9,
+          "rate": 1.08
+        },
+        {
+          "frame": 124,
+          "end": 137,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -10,
+          "rate": 0.97
+        },
+        {
+          "frame": 148,
+          "end": 164,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -11,
+          "rate": 0.83
+        }
+      ],
+      "fps": 24,
+      "frames": 183,
+      "recorded": true
+    },
+    {
       "path": "Animations/Idle.mp4",
       "cues": [
         {

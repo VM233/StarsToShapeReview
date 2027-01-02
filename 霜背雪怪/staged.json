@@ -6,7 +6,7 @@
       "kind": "新增生物",
       "category": "生物",
       "profile": "creature",
-      "summary": "听鼾声绕过雪坡，或等它出拳后反击。10 段有声动作、17 条单独音效，附走位推演和收获方案。",
+      "summary": "双拳拔冰，后仰蓄力，前扑砸出霜冻炸弹。交互页可转动镜头看落点与消融。11 段有声动作、20 条单独音效，附走位与收获推演。",
       "cover": "Preview/Frostback.png",
       "variants": [],
       "loopVideos": [
@@ -17,6 +17,8 @@
         "Animations/Nap.mp4"
       ],
       "files": [
+        "霜冻炸弹.html",
+        "Animations/FrostBomb.mp4",
         "Preview/Frostback.mp4",
         "Animations/Idle.mp4",
         "Animations/Walk.mp4",
@@ -31,12 +33,16 @@
         "Preview/Bind.mp4",
         "Edit/Frostback_Parts.vox",
         "Models/Frostback.vox",
+        "Models/FrostBomb.vox",
         "Preview/Frostback.png",
         "Preview/Views.png",
         "Preview/Roar.png",
         "Preview/Run.png",
         "Edit/Palette.png",
         "Preview/FrostbackMix.wav",
+        "Audio/FrostCast.wav",
+        "Audio/FrostBurst.wav",
+        "Audio/FrostCrackle.wav",
         "Audio/Roar.wav",
         "Audio/Growl.wav",
         "Audio/Snort.wav",
@@ -60,6 +66,7 @@
         "使用说明.md"
       ],
       "sources": [
+        "Animations/FrostBomb.glb",
         "Models/Frostback.blend",
         "Models/Frostback.fbx",
         "Models/Frostback.glb",
@@ -89,6 +96,12 @@
         "Audio/Source/SnowImpact.wav"
       ],
       "labels": {
+        "霜冻炸弹.html": "霜冻炸弹（转动镜头、逐帧与特效开关）",
+        "Animations/FrostBomb.mp4": "霜冻炸弹 · 双拳重砸（第 43 帧离手，52 帧炸裂）",
+        "Models/FrostBomb.vox": "霜冻炸弹（掌中与飞行共用）",
+        "Audio/FrostCast.wav": "冰弹离手",
+        "Audio/FrostBurst.wav": "冰壳炸裂",
+        "Audio/FrostCrackle.wav": "霜层结晶",
         "Animations/Idle.mp4": "待机与眨眼",
         "Animations/Walk.mp4": "重步行走",
         "Animations/Run.mp4": "俯身奔跑",
@@ -133,6 +146,7 @@
       },
       "evidence": {
         "model": [
+          "Models/FrostBomb.vox",
           "Edit/Frostback_Parts.vox",
           "Models/Frostback.vox",
           "Models/Frostback_Rig.glb",
@@ -140,6 +154,8 @@
           "Models/Frostback.glb"
         ],
         "motion": [
+          "Animations/FrostBomb.mp4",
+          "Animations/FrostBomb.glb",
           "Animations/Idle.mp4",
           "Animations/Walk.mp4",
           "Animations/Run.mp4",
@@ -164,6 +180,7 @@
           "Frostback.json"
         ],
         "preview": [
+          "霜冻炸弹.html",
           "Preview/Bind.mp4",
           "Preview/Views.png",
           "Preview/Frostback.mp4",
@@ -175,6 +192,9 @@
           "使用说明.md"
         ],
         "sound": [
+          "Audio/FrostCast.wav",
+          "Audio/FrostBurst.wav",
+          "Audio/FrostCrackle.wav",
           "Preview/FrostbackMix.wav",
           "声效.md",
           "Audio/Cues.json",

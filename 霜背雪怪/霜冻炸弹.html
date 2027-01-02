@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霜背雪怪 · 霜冻炸弹</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#edf8ff;background:#101d2b}
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;min-height:100dvh}
+main{position:relative;flex:auto;min-height:160px;overflow:hidden}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 15px}
+header{background:#152534;border-bottom:1px solid #abc9de29}
+h1{font-size:1.05rem;letter-spacing:.07em;margin:0 auto 0 0}
+button,select{color:inherit;font:inherit;background:#23374a;border:1px solid #8cabb82e;border-radius:6px;padding:5px 11px;min-height:36px;cursor:pointer}
+button:hover,select:hover{background:#304a60}
+button:focus-visible,canvas:focus-visible{outline:2px solid #f4c97c;outline-offset:-2px}
+button[aria-pressed=true],#play{color:#13232e;background:#90e2f5;font-weight:660}
+footer{border-top:1px solid #abc9de29}
+#time{width:110px;text-align:center;font-variant-numeric:tabular-nums;font-size:.9rem}
+#seek{accent-color:#9ce8f3;flex:1;min-width:90px;cursor:pointer}
+nav{display:flex;width:100%;gap:7px;align-items:center;flex-wrap:wrap}
+nav button{background:none;font-size:.87rem;min-height:33px}
+#cue{font-size:.88rem;color:#bce4ff;margin-inline-start:auto}
+#cues{width:100%;font-size:.82rem;color:#bce4ff;height:1.55em;white-space:nowrap;overflow:auto;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+#hint{position:absolute;pointer-events:none;left:14px;bottom:11px;color:#cfecff;text-shadow:0 1px 4px #0e233c;font-size:.83rem}
+#issue{color:#ffd3a4;margin:0 14px}
+@media(max-width:580px){
+  header,footer{padding:7px 9px;gap:5px}
+  h1{font-size:.92rem}
+  button,select{padding:5px 7px;font-size:.88rem}
+  #seek{order:-1;flex-basis:100%}
+  #cue{flex-basis:100%;min-height:20px}
+  nav{gap:4px;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;white-space:nowrap}
+  nav button{flex:none}
+  #time{flex:auto;width:auto}
+}
+@media(pointer:coarse){button,select,nav button{min-height:44px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>霜背雪怪　霜冻炸弹</h1>
+  <select id="camera" aria-label="镜头">
+    <option value="track">跟随投弹</option><option value="wide">全程侧视</option>
+    <option value="hand">双拳近景</option><option value="burst">落点近景</option>
+    <option value="item">冰弹模型</option>
+  </select>
+  <button id="reset">复位</button><button id="fx" aria-pressed="true">特效</button>
+</header>
+<main>
+  <canvas id="scene" tabindex="0" aria-label="投掷与霜场预览。方向键转动，加减键缩放。"></canvas>
+  <div id="hint">拖动旋转　滚轮或双指缩放</div>
+</main>
+<p id="issue" role="alert"></p>
+<footer>
+  <button id="play">播放</button>
+  <button id="prev" aria-label="上一帧">−1</button>
+  <button id="next" aria-label="下一帧">+1</button>
+  <input type="range" min="0" step="1" value="0" id="seek" aria-label="按原片帧定位">
+  <span id="time"></span>
+  <select id="speed" aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option></select>
+  <button id="sound" aria-pressed="true">声音</button>
+  <nav aria-label="关键时刻" id="marks"></nav>
+  <div id="cues" aria-label="当前声效与原片帧段"></div>
+</footer>
+<audio id="audio" preload="metadata" src="Animations/FrostBomb.mp4"></audio>
+<script src="FrostBombData.js"></script>
+<script src="FrostScene.js"></script>
+<script src="FrostPlayer.js"></script>
+</body>
+</html>

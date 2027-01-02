@@ -6,6 +6,21 @@
   "family": "animal",
   "disposition": "territorial",
   "localization": {
+    "frost_bomb.name": {
+      "zh-CN": "霜冻炸弹",
+      "en": "Frost Bomb",
+      "ja": "霜の爆弾"
+    },
+    "ui.sound_frostback_cast": {
+      "zh-CN": "雪怪投弹",
+      "en": "Yeti throws a frost bomb",
+      "ja": "雪男が爆弾を投げる"
+    },
+    "ui.sound_frost_burst": {
+      "zh-CN": "冰弹炸裂",
+      "en": "Ice shatters",
+      "ja": "氷が砕ける"
+    },
     "ui.creature_frostback": {
       "zh-CN": "霜背雪怪",
       "en": "Frostback Yeti",
@@ -111,6 +126,24 @@
     "hurtS": 0.6,
     "aim": "fixed_ground_point",
     "targets": "survival",
+    "frostBomb": {
+      "label": "霜冻炸弹",
+      "model": "Models/FrostBomb.vox",
+      "maxStartM": 10,
+      "releaseS": 1.75,
+      "flightS": 0.375,
+      "recoveryS": 1.25,
+      "cooldownS": 8,
+      "radiusM": 2.3,
+      "heightM": [0, 1.3],
+      "durationS": 5,
+      "pulseS": 1,
+      "damage": 3,
+      "speedRatio": 0.7,
+      "clearWidthM": 6.4,
+      "clearHeightM": 5,
+      "clearDepthM": [3, 4.0]
+    },
     "moves": {
       "Attack": {
         "label": "双拳砸地",
@@ -233,6 +266,8 @@
     }
   },
   "soundCaptionKeys": {
+    "FrostCast": "ui.sound_frostback_cast",
+    "FrostBurst": "ui.sound_frost_burst",
     "Roar": "ui.sound_frostback_roar",
     "Growl": "ui.sound_frostback_growl",
     "Snore": "ui.sound_frostback_snore",
