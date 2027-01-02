@@ -1,9 +1,10 @@
-"""Produce the three short effects, cue sheet and the terminal's original-speed WebGL clip."""
+"""Produce the three short effects, cue sheet and the terminal's two WebGL clips."""
 import base64
 import json
 import math
 import subprocess
 import wave
+from pathlib import Path
 
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -12,7 +13,7 @@ from FrostBomb import FPS, FRAMES, HERE, generate
 
 RATE = 48000
 CUES = json.loads((HERE/'Audio/Cues.json').read_bytes())
-VIDEO = 'Animations/FrostBomb.mp4'
+TAKES = ('FrostBomb','PlayerFrostBomb')
 
 
 def effect(name, n, impacts, seed):
@@ -45,16 +46,18 @@ def effect(name, n, impacts, seed):
     return np.tanh(y*1.27)*.81
 
 
-def audio():
+def effects():
     for name, impacts, seed in [('FrostCast',5,25),('FrostBurst',31,230),('FrostCrackle',12,151)]:
         spec = CUES['audio'][name]
         y = effect(name,spec['samples'],impacts,seed)
         with wave.open(str(HERE/spec['file']),'wb') as out:
             out.setparams((1,2,RATE,0,'NONE','not compressed'))
             out.writeframes(np.rint(y*32767).astype('<i2').tobytes())
+
+def audio(take):
     mix = np.zeros(FRAMES*RATE//FPS)
     rows = []
-    for mark in CUES['preview']['FrostBomb']:
+    for mark in CUES['preview'][take]:
         start = mark['sample']
         assert (mark['frame']-1)*RATE//FPS==start
         rate = mark['playbackRate']
@@ -71,35 +74,35 @@ def audio():
     assert abs(mix).max()<.99
     path = HERE/'animation-audio.json'
     sheet = json.loads(path.read_bytes())
-    track = dict(path=VIDEO,cues=rows,fps=FPS,frames=FRAMES,recorded=True)
-    sheet['tracks'] = [track]+[t for t in sheet['tracks'] if t['path']!=VIDEO]
+    track = dict(path=f'Animations/{take}.mp4',cues=rows,fps=FPS,frames=FRAMES,recorded=True)
+    sheet['tracks'] = [track]+[t for t in sheet['tracks'] if t['path']!=track['path']]
     path.write_text(json.dumps(sheet,ensure_ascii=False,indent=2)+'\n','utf-8')
     return np.rint(mix*32767).astype('<i2').tobytes()
 
 
-def film(sound):
+def film(sound,take):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome',headless=True)
         page = browser.new_page()
         for file in ['FrostBombData.js','FrostSurface.js','FrostScene.js']:
             page.add_script_tag(path=HERE/file)
-        page.evaluate("""()=>{
+        page.evaluate("""player=>{
           const canvas=document.createElement('canvas');
           canvas.width=1280;canvas.height=720;
           const draw=frostScene(canvas,frostData);
           window.capture=k=>{
-            draw(k,'track',[0,0],1,true);
+            draw(k,'track',[0,0],1,true,player,'tool');
             const error=canvas.getContext('webgl2').getError();
             if(error)throw Error('WebGL '+error);
             return canvas.toDataURL('image/png').split(',')[1];
           };
-        }""")
+        }""",take=='PlayerFrostBomb')
         # The caller owns a temporary PCM file for the duration of this encode.
         with subprocess.Popen(['ffmpeg','-loglevel','error','-y','-threads','2',
                                '-f','image2pipe','-framerate',str(FPS),'-i','pipe:0',
                                '-f','s16le','-ar',str(RATE),'-ac','1','-i',str(sound),
                                '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-crf','16',
-                               '-c:a','aac','-b:a','160k','-movflags','+faststart',str(HERE/VIDEO)],
+                               '-c:a','aac','-b:a','160k','-movflags','+faststart',str(HERE/'Animations'/f'{take}.mp4')],
                               stdin=subprocess.PIPE) as proc:
             for frame in range(FRAMES):
                 proc.stdin.write(base64.b64decode(page.evaluate('n=>capture(n)',frame)))
@@ -112,9 +115,15 @@ def film(sound):
 if __name__=='__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('scratch',help='An unused PCM path outside the review library')
-    path = parser.parse_args().scratch
-    with open(path,'xb') as temp:
-        temp.write(audio())
-    generate()
-    film(path)
+    parser.add_argument('scratch',type=Path,help='An unused work folder outside the review library')
+    cache = parser.parse_args().scratch.resolve()
+    if cache.is_relative_to(HERE.parent):
+        parser.error('请使用审阅库外的临时目录')
+    cache.mkdir(parents=True,exist_ok=False)
+    effects()
+    for take in TAKES:
+        with (cache/f'{take}.pcm').open('xb') as temp:
+            temp.write(audio(take))
+    generate(cache)
+    for take in TAKES:
+        film(cache/f'{take}.pcm',take)

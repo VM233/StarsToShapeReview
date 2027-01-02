@@ -1,7 +1,10 @@
 """霜背雪怪的离线玩法推演。只读本目录，默认演示，--play 选择应对，--check 校验规则。"""
 import argparse
+import base64
+import hashlib
 import json
 import math
+import struct
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -29,6 +32,7 @@ SENSE = RULES["perception"]
 COMBAT = RULES["combat"]
 MOVES = COMBAT["moves"]
 BOMB = COMBAT["frostBomb"]
+ITEM = RULES["playerFrostBomb"]
 REF = RULES["comparison"]
 PLAYER = REF["player"]
 REWARD, = RULES["remains"]["rewards"]
@@ -73,7 +77,8 @@ def fits_move(m,space):
             and back>=m["clearDepthM"][0] and front>=m["clearDepthM"][1]
             and ceiling>=m["clearHeightM"])
 
-def select(distance, *, home=0, sight_lost=0, cd=0, bomb_cd=0, space=(4,4,4,4,5), clear_arc=True):
+def select(distance, *, home=0, sight_lost=0, cd=0, bomb_cd=0, space=(4,4,4,4,5),
+           clear_arc=True, terrain_available=True):
     """Choose a move only for an already engaged, visible threat."""
     if distance > SENSE["pursueM"] or home >= SENSE["leashM"] or sight_lost >= SENSE["outOfSightS"]:
         return "Return"
@@ -85,7 +90,7 @@ def select(distance, *, home=0, sight_lost=0, cd=0, bomb_cd=0, space=(4,4,4,4,5)
                 return "Run"
             return name if fits_move(m,space) else "Reposition"
     if distance<=BOMB["maxStartM"] and bomb_cd<=0 and clear_arc:
-        return "FrostBomb" if fits_move(BOMB,space) else "Reposition"
+        return "FrostBomb" if terrain_available and fits_move(BOMB,space) else "Reposition"
     return "Run"
 
 def intersects(move, aim, x, z, y, height):
@@ -125,14 +130,28 @@ class FrostBomb:
     next_pulse: int = 0
     impact_s: float = 0
     center_z: float = 0
+    player: bool = False
+    detached: bool = False
+    consumed: int = 0
 
-    def advance(self, now, *, allowed=True, collision=None):
+    @property
+    def dropped(self):
+        return self.detached and self.phase=="Cancelled"
+
+    def advance(self, now, *, allowed=True, collision=None, terrain_valid=True):
         # External contact snapshot is (z, supports_frost). Otherwise use the flat floor.
         sounds = []
         if self.phase=="Windup":
             if not allowed:
                 self.phase = "Cancelled"
-            elif now>=BOMB["releaseS"]:
+                return sounds
+            if not self.player and not self.detached and now>=BOMB["terrain"]["detachS"]:
+                if not terrain_valid:
+                    self.phase = "Cancelled"
+                    return sounds
+                self.detached = True
+            if now>=BOMB["releaseS"]:
+                self.consumed = int(self.player)
                 self.phase = "Flight"
                 sounds.append("FrostCast")
         landing = BOMB["releaseS"]+BOMB["flightS"]
@@ -147,7 +166,8 @@ class FrostBomb:
 
     def affects(self, a):
         bottom,top = BOMB["heightM"]
-        return (self.phase=="Frost" and a.survival and a.clear and a.hp>0
+        # This proposal only estimates the yeti's damage against players.
+        return (not self.player and self.phase=="Frost" and a.survival and a.clear and a.hp>0
                 and bottom<=a.y+a.height and a.y<=top
                 and math.hypot(a.x,a.z-self.center_z)<=BOMB["radiusM"]+PLAYER["bodyRadius"])
 
@@ -306,6 +326,58 @@ def example(play, ground):
     print("\n一只取 2 张兽皮，两只配 2 份植物纤维，可做 1 双皮质靴子，余 1 张皮革。")
 
 
+def offhand(kind, *, occupied):
+    """Resolve the current item on each change, never restore a cached inventory slot."""
+    if occupied:
+        return ITEM["offhand"][kind]
+    return "empty" if kind=="empty" else "hand"
+
+
+def check_casts(expect, clip, cues):
+    source=(HERE/"FrostBombData.js").read_text("utf-8")
+    data=json.loads(source.split("const frostData=",1)[1].rstrip(";\n"))
+    for path,digest in data["sources"].items():
+        expect(hashlib.sha256((HERE/path).read_bytes()).hexdigest(),digest)
+    expect(data["video"],clip["video"])
+    expect(data["player"]["video"],f"Animations/{ITEM['take']}.mp4")
+    expect(ITEM["model"] in data["sources"] and "model" not in BOMB,True)
+    expect((ITEM["hands"],ITEM["sharedImpact"]),("both","combat.frostBomb"))
+    expect(data["detach"]+1,clip["detachFrame"])
+    expect(data["detach"]/data["fps"],BOMB["terrain"]["detachS"])
+    expect(len(data["player"]["parts"]),7)
+    expect(len(data["ground"]),2)
+    for site in data["ground"]:
+        # All cells must have existed at the cut and occur exactly once in
+        # either the loose shoulder or the moving piece, even after fracture.
+        grid=[]
+        for count,value in struct.iter_unpack("<HH",base64.b64decode(site["runs"])):
+            grid.extend([divmod(value-2048,16)]*count)
+        expect(len(grid),site["width"]*site["depth"])
+        chunk=site["chunk"]
+        expect(chunk["pitch"]*1000,BOMB["terrain"]["cellMm"])
+        pose=struct.unpack_from("<16f",base64.b64decode(data["grips"]),64*data["detach"])
+        dx,dy,dz=(round(v/chunk["pitch"]-.5,4) for v in pose[12:15])
+        cells=set()
+        for x,z,top,bottom,material in chunk["cuts"]:
+            index=(site["z0"]+z)*site["width"]+site["x0"]+x
+            expect(grid[index],(top,material))
+            cells.update((x,y,z) for y in range(bottom,top))
+        held=[p for shard in chunk["shards"] for p in shard]
+        all_cells=held+chunk["flakes"]
+        expect(len(all_cells),len(cells))
+        expect({(x+dx,y+dy,z+dz) for x,y,z,*_ in all_cells}==cells,True)
+        size=[max(v)-min(v)+1 for v in list(zip(*held))[:3]]
+        rule=BOMB["terrain"]
+        expect(rule["minCells"]<=min(size)<=max(size)<=rule["maxCells"],True)
+        expect(max(size)/min(size)<=rule["maxAspect"],True)
+        expect(len(chunk["shards"]),len(data["shards"]))
+    shared=("FrostCast","FrostBurst","FrostCrackle")
+    def impacts(take):
+        return [e for e in cues["preview"][take] if e["cue"] in shared and e["frame"]>=clip["releaseFrame"]]
+    expect(impacts(ITEM["take"]),impacts(clip["take"]))
+    expect(all(e["cue"] in shared for e in cues["preview"][ITEM["take"]]),True)
+
+
 def check():
     count=0
     def expect(got,want):
@@ -318,7 +390,7 @@ def check():
     clips={c["name"]:c for c in data["motion"]["actions"]}
     cues=read("Audio/Cues.json")
     expect(RULES["species"],data["suggestedId"])
-    expect(set(cues["preview"]),set(clips))
+    expect(set(cues["preview"]),set(clips)|{ITEM["take"]})
     expect("Death" in clips,False)
     for cue in RULES["soundCaptionKeys"]:
         expect(cue.split(".")[-1] in cues["audio"],True)
@@ -367,10 +439,37 @@ def check():
     expect(select(4,sight_lost=2),"Return")
     expect(select(8,bomb_cd=.01),"Run")
     expect(select(8,clear_arc=False),"Run")
+    expect(select(8,terrain_available=False),"Reposition")
     expect(select(8,space=(4,4,4,4,3.9)),"Reposition")
     clip = clips["FrostBomb"]
+    check_casts(expect,clip,cues)
     release = BOMB["releaseS"]
     landing = release+BOMB["flightS"]
+    detach = BOMB["terrain"]["detachS"]
+    for interrupt in (dict(allowed=False),dict(terrain_valid=False)):
+        rejected = FrostBomb(8)
+        expect(rejected.advance(detach,**interrupt),[])
+        expect(rejected.advance(landing),[])
+        expect((rejected.phase,rejected.detached,rejected.dropped),("Cancelled",False,False))
+    held = FrostBomb(8)
+    expect(held.advance(detach),[])
+    expect(held.detached,True)
+    expect(held.advance(release-.01,allowed=False),[])
+    expect((held.dropped,held.advance(landing),held.consumed),(True,[],0))
+    for kind,display in (("backable","back"),("other","hidden"),("empty","empty")):
+        expect(offhand(kind,occupied=True),display)
+        expect(offhand(kind,occupied=False),"empty" if kind=="empty" else "hand")
+    interrupted = FrostBomb(8,player=True)
+    expect(interrupted.advance(release,allowed=False),[])
+    expect((interrupted.advance(landing),interrupted.consumed),([],0))
+    player = FrostBomb(8,player=True)
+    expect(player.advance(release,terrain_valid=False),["FrostCast"])
+    expect(player.advance(release),[])
+    expect(player.advance(landing,allowed=False),["FrostBurst"])
+    expect((player.phase,player.detached,player.consumed),("Frost",False,1))
+    expect(player.sample(landing,[Actor("A",0,8)]),{})
+    expect(player.advance(landing+BOMB["durationS"]),[])
+    expect(player.phase,"Spent")
     expect((clip["releaseFrame"]-1)/24,release)
     expect((clip["contactFrame"]-1)/24,landing)
     expect(clip["loopSuggested"],False)

@@ -10,7 +10,7 @@
   "audio": {
     "FrostCast": {
       "file": "Audio/FrostCast.wav",
-      "label": "冰弹离手",
+      "label": "投掷离手",
       "origin": "FrostBomb",
       "trigger": "成功投出时一次，取消不响",
       "maxDistanceM": 14,
@@ -18,9 +18,9 @@
     },
     "FrostBurst": {
       "file": "Audio/FrostBurst.wav",
-      "label": "冰壳炸裂",
+      "label": "冰霜炸裂",
       "origin": "Impact",
-      "trigger": "冰弹首次碰撞，定位于实际碎裂处",
+      "trigger": "冰球或地形块首次碰撞，定位于实际碎裂处",
       "maxDistanceM": 22,
       "samples": 72000
     },
@@ -28,7 +28,7 @@
       "file": "Audio/FrostCrackle.wav",
       "label": "霜层结晶",
       "origin": "FrostField",
-      "trigger": "拔出冰团或落地后的后续霜场脉冲，随当前声源定位",
+      "trigger": "拔出冻雪、托球发力或落地后的后续霜场脉冲，随当前声源定位",
       "maxDistanceM": 9,
       "samples": 26880
     },
@@ -226,6 +226,15 @@
     }
   },
   "preview": {
+    "PlayerFrostBomb": [
+      {"cue":"FrostCrackle","frame":18,"sample":34000,"gainDB":-11,"playbackRate":0.93},
+      {"cue":"FrostCast","frame":43,"sample":84000,"gainDB":-6,"playbackRate":1},
+      {"cue":"FrostBurst","frame":52,"sample":102000,"gainDB":-2,"playbackRate":1},
+      {"cue":"FrostCrackle","frame":76,"sample":150000,"gainDB":-8,"playbackRate":0.91},
+      {"cue":"FrostCrackle","frame":100,"sample":198000,"gainDB":-9,"playbackRate":1.08},
+      {"cue":"FrostCrackle","frame":124,"sample":246000,"gainDB":-10,"playbackRate":0.97},
+      {"cue":"FrostCrackle","frame":148,"sample":294000,"gainDB":-11,"playbackRate":0.83}
+    ],
     "FrostBomb": [
       {"cue":"Growl","frame":2,"sample":2000,"gainDB":-9,"playbackRate":1},
       {"cue":"Slam","frame":10,"sample":18000,"gainDB":-5,"playbackRate":1},

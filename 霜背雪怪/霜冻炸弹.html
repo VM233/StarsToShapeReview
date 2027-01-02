@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>霜背雪怪 · 霜冻炸弹</title>
+<title>雪怪掘地与玩家冰球炸弹</title>
 <style>
 :root{color-scheme:dark;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#edf8ff;background:#101d2b}
 *{box-sizing:border-box}
@@ -42,11 +42,20 @@ nav button{background:none;font-size:.87rem;min-height:33px}
 </head>
 <body>
 <header>
-  <h1>霜背雪怪　霜冻炸弹</h1>
+  <h1>霜冻投掷</h1>
+  <select id="actor" aria-label="投手">
+    <option value="yeti">雪怪 · 掘地抛掷</option>
+    <option value="player">玩家 · 冰球炸弹</option>
+  </select>
+  <select id="slot" aria-label="副手物品" hidden>
+    <option value="tool">副手铁镰 · 背负</option><option value="other">副手鸡蛋 · 暂隐</option>
+    <option value="empty">副手空置</option>
+  </select>
   <select id="camera" aria-label="镜头">
     <option value="track">跟随投弹</option><option value="wide">全程侧视</option>
     <option value="hand">双拳近景</option><option value="burst">落点近景</option>
-    <option value="rift">裂口侧看</option><option value="slope">岩坡近景</option><option value="item">冰弹模型</option>
+    <option value="pit">取料缺口</option><option value="back" hidden>背负与收手</option>
+    <option value="rift">裂口侧看</option><option value="slope">岩坡近景</option><option value="item">地形块</option>
   </select>
   <button id="reset">复位</button><button id="fx" aria-pressed="true">特效</button>
 </header>

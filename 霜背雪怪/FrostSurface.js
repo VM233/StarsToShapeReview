@@ -101,7 +101,7 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
     const w=x-a,v=z-b;
     return (noise(id)*(1-w)+noise(id+1)*w)*(1-v)+(noise(id+391)*(1-w)+noise(id+392)*w)*v;
   }
-  function patch({width,depth,x0,z0,runs,tracks}){
+  function patch({width,depth,x0,z0,runs,tracks,chunk}){
     const count=width*depth,grid=new Int16Array(count),stream=unpack(runs,Uint16Array);
     let stop=0;
     for(let k=0;k<stream.length;k+=2){
@@ -151,7 +151,13 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
 
     // Submit only exposed faces. A lifted or missing column reveals the
     // neighbouring column all the way down to the new surface, even at steps.
-    const solid=new Float32Array(budget*8);
+    const socket=chunk.cuts.map(([x,z,high,low,m])=>{
+      const k=x+x0+(z+z0)*width;
+      if(bed[k]!==high||(grid[k]&15)!==m||low>=high)throw Error('取料点与卧兽谷原格不符');
+      level[k]=low;
+      return {k,x,z,high,low};
+    });
+    const solid=new Float32Array((budget+socket.length*66)*8);
     const dynamic=new Float32Array((motion.length*8+budget-count+4096)*8);
     let mesh=solid,index=0;
     function face(x,y,z,axis,r,g,b,thickness){
@@ -160,13 +166,18 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
     }
     function column(k,x,z){
       const h=level[k],r=pigment[k*3],g=pigment[k*3+1],b=pigment[k*3+2],shade=wallShade[k];
-      face(x,h,z,0,r*shade,g*shade,b*shade,1);
+      const buried=z<36?max(0,bed[k]-h):0;
+      const ambient=shade/(1+.103*buried);
+      face(x,h,z,0,r*ambient,g*ambient,b*ambient,1);
       for(let j=0;j<4;j++){
         const adjacent=k+step[j],low=level[adjacent];
         const lip=min(bed[k],bed[adjacent]);
         for(let y=h;y>low;){
           const bottom=max(low,Math.ceil(y)-1);
-          if(y<=lip){
+          if(z<36&&y<=lip){
+            const value=sun[j]/(1+.085*(lip-y));
+            face(x,y,z,side[j],r*value*.87,g*value*.93,b*value,y-bottom);
+          }else if(y<=lip){
             // Broken layers of blue ice, individually shaded down the
             // shaft. Occlusion is a function of depth below the old lip.
             const drop=lip-y,grain=noise(k+y*193);
@@ -188,6 +199,12 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
       column(k,x,z);
     }
     const fixedCount=index/8;
+    // The intact cap is drawn only while it belongs to the ground.
+    // The instant the chunk becomes independent the opened banks remain.
+    for(const {k,high} of socket)level[k]=high;
+    for(const {k,x,z} of socket)column(k,x,z);
+    const intactCount=index/8;
+    if(index>solid.length)throw Error('取料断面超出缓冲');
     function buffer(rows,usage){
       const vao=gl.createVertexArray(),buf=gl.createBuffer();
       gl.bindVertexArray(vao);
@@ -200,8 +217,12 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
     const fixed=buffer(solid.subarray(0,index),gl.STATIC_DRAW);
     const moving=buffer(dynamic.byteLength,gl.DYNAMIC_DRAW);
     mesh=dynamic;
-    let previous=-2;
-    function update(age){
+    let previous=-2,excavated=false;
+    function update(age,removed){
+      if(removed!==excavated){
+        excavated=removed;
+        for(const {k,high,low} of socket)level[k]=removed?low:high;
+      }
       const frame=age>=0&&age<duration?Math.round(age*fps):-1;
       if(frame===previous)return;
       previous=frame;
@@ -279,7 +300,7 @@ function frostGround(gl,data,projection,program,input,unpack,noise){
       gl.uniform3fv(surface.u('sky'),sky);
       gl.bindTexture(gl.TEXTURE_2D,shadow);
       gl.bindVertexArray(fixed.vao);
-      gl.drawArraysInstanced(gl.TRIANGLES,0,6,fixedCount);
+      gl.drawArraysInstanced(gl.TRIANGLES,0,6,excavated?fixedCount:intactCount);
       gl.bindVertexArray(moving.vao);
       gl.drawArraysInstanced(gl.TRIANGLES,0,6,index/8);
     }

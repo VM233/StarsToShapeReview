@@ -6,7 +6,7 @@
       "kind": "新增生物",
       "category": "生物",
       "profile": "creature",
-      "summary": "双拳拔起半透明冰团，后仰蓄力，前扑砸出。在卧兽谷雪坪与岩坡上对照碎冰翻落、细缝撕开和五道向外涌动的冰浪。11 段有声动作、20 条单独音效，附走位与收获推演。",
+      "summary": "雪怪双拳扣出脚前的地形，玩家双手托起半透明冰球。切换投手看掘地缺口、副手背负和前扑抛掷。落地共用碎裂、细缝和五道冰浪。含 11 段雪怪动作、1 段玩家动作及 20 条音效。",
       "cover": "Preview/Frostback.png",
       "variants": [],
       "loopVideos": [
@@ -19,6 +19,7 @@
       "files": [
         "霜冻炸弹.html",
         "Animations/FrostBomb.mp4",
+        "Animations/PlayerFrostBomb.mp4",
         "Preview/Frostback.mp4",
         "Animations/Idle.mp4",
         "Animations/Walk.mp4",
@@ -67,6 +68,7 @@
       ],
       "sources": [
         "Animations/FrostBomb.glb",
+        "Animations/PlayerFrostBomb.glb",
         "Models/Frostback.blend",
         "Models/Frostback.fbx",
         "Models/Frostback.glb",
@@ -96,11 +98,12 @@
         "Audio/Source/SnowImpact.wav"
       ],
       "labels": {
-        "霜冻炸弹.html": "霜冻炸弹（雪坪与岩坡、逐帧与特效开关）",
-        "Animations/FrostBomb.mp4": "霜冻炸弹 · 双拳重砸（第 43 帧离手，52 帧炸裂）",
-        "Models/FrostBomb.vox": "霜冻炸弹（掌中与飞行共用）",
-        "Audio/FrostCast.wav": "冰弹离手",
-        "Audio/FrostBurst.wav": "冰壳炸裂",
+        "霜冻炸弹.html": "雪怪掘地与玩家冰球炸弹（切换投手、副手和镜头）",
+        "Animations/FrostBomb.mp4": "雪怪 · 掘地抛掷（第 13 帧扣出地形）",
+        "Animations/PlayerFrostBomb.mp4": "玩家 · 冰球炸弹（第 43 帧离手，70 帧取回铁镰）",
+        "Models/FrostBomb.vox": "玩家冰球炸弹（托举与飞行共用）",
+        "Audio/FrostCast.wav": "投掷离手",
+        "Audio/FrostBurst.wav": "冰霜炸裂",
         "Audio/FrostCrackle.wav": "霜层结晶",
         "Animations/Idle.mp4": "待机与眨眼",
         "Animations/Walk.mp4": "重步行走",
@@ -156,6 +159,8 @@
         "motion": [
           "Animations/FrostBomb.mp4",
           "Animations/FrostBomb.glb",
+          "Animations/PlayerFrostBomb.mp4",
+          "Animations/PlayerFrostBomb.glb",
           "Animations/Idle.mp4",
           "Animations/Walk.mp4",
           "Animations/Run.mp4",

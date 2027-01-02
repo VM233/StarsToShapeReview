@@ -6,15 +6,19 @@ function frostScene(canvas, data) {
   const {fps,dig,leap,land,release,contact,end,radius,duration,pulse}=data;
   const {sin,cos,PI,min,max,abs,sqrt}=Math, tau=2*PI;
   const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
-  const poses=unpack(data.poses,Float32Array),grips=unpack(data.grips,Float32Array);
+  const poses=unpack(data.poses,Float32Array);
+  const actorFrames=unpack(data.player.frames,Float32Array);
+  const drawHand=unpack(data.player.drawHand,Float32Array);
+  const gripsByActor=[data,data.player].map(actor=>unpack(actor.grips,Float32Array));
   const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
   const clamp=x=>max(0,min(1,x));
   const ramp=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
   const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-  const start=Array.from(grips.subarray(release*16+12,release*16+15));
-  const target=[0,.825,8],flight=(contact-release)/fps;
+  const target=[0,.8,8],flight=(contact-release)/fps;
+  let grips,projectile;
   function center(k) {
     if(k<=release)return Array.from(grips.subarray(k*16+12,k*16+15));
+    const start=grips.subarray(release*16+12,release*16+15);
     const t=(k-release)/fps,p=blend(start,target,t/flight);
     p[1]+=4.905*t*(flight-t);
     return p;
@@ -204,66 +208,84 @@ function frostScene(canvas, data) {
     };
   }
   const noise=i=>{const v=sin(i*57.721+1.971)*9014.713;return v-Math.floor(v)};
-  const rock=[.20,.30,.39],blue=[.32,.57,.73],ice=[.54,.78,.88],rime=[.77,.91,.95],snow=[.95,.98,.97];
+  const blue=[.32,.57,.73],ice=[.54,.78,.88],rime=[.77,.91,.95],snow=[.95,.98,.97];
   const chips=batch(1152),powder=batch(256);
   const terrain=frostGround(gl,data,projection,program,input,unpack,noise);
   let patch;
-  function solidIce(cells,origin){
+  function volume(cells,origin=[0,0,0],size=.05){
     const mesh=batch(cells.length);
     for(const [x,y,z,r,g,b] of cells){
-      mesh.add(x*.05-origin[0],y*.05-origin[1],z*.05-origin[2],.05,.05,.05,r/255,g/255,b/255,.70);
+      mesh.add(x*size-origin[0],y*size-origin[1],z*size-origin[2],size,size,size,r/255,g/255,b/255,.70);
     }
     mesh.upload();
     return mesh;
   }
-  const bomb=solidIce(data.ice,[0,0,0]);
-  // The fracture boundaries were cut through the full VOX, including its
-  // interior. Each fragment keeps its own pivot and rigid spin until impact.
-  const shards=data.shards.map((cells,i)=>{
-    const origin=[0,1,2].map(axis=>cells.reduce((s,v)=>s+v[axis],0)*.05/cells.length);
-    const keep=data.remains.indexOf(i);
-    const mesh=keep<0?solidIce(cells,origin):null,pose=I.slice();
-    const settled=new Map();
-    return age=>{
-      const track=patch.tracks[i],last=track.length-5;
-      let frame=Math.round(age*fps);
-      if(frame<0||frame*5>last&&keep<0)return;
-      const at=min(last,frame*5);
-      const t=age/duration;
-      const erosion=keep<0?0:ramp(.24+.06*(keep%3),.80+.028*keep,t);
-      if(erosion>=1)return;
-      // Erosion exposes the actual volume from the top down. Stabilisation
-      // can end on different faces on the rock shelf and the snowy apron.
-      if(keep>=0&&!settled.has(track)){
-        const tilt=track[last+3]*.001;
-        const sorted=cells.map(([x,y,z],id)=>[id,cos(tilt)*y-sin(tilt)*z+2.4*noise(id)])
-          .sort((a,b)=>a[1]-b[1]).map(([id])=>cells[id]);
-        settled.set(track,{mesh:solidIce(sorted,origin),sorted});
-      }
-      const visible=Math.round(cells.length*(1-erosion));
-      if(!visible)return;
-      const rest=settled.get(track);
-      const pitch=track[at+3]*.001,turn=track[at+4]*.001;
-      const c=cos(pitch),s=sin(pitch),u=cos(turn),v=sin(turn);
-      const x=track[at]*.001,z=track[at+2]*.001;
-      let y=track[at+1]*.001;
-      // Use the same moving support as the mesh. The pulse under a chunk
-      // lifts the entire rigid body, including when scrubbing backwards.
-      if(keep>=0){
-        const half=.025*(abs(c)+abs(s));
-        if(at===last)y=-Infinity;
-        for(let n=0;n<visible;n++){
-          const cell=rest.sorted[n];
-          const p=cell[0]*.05-origin[0],q=cell[1]*.05-origin[1],r=cell[2]*.05-origin[2];
-          const forward=s*q+c*r;
-          const ground=patch.ground(x+u*p+v*forward,target[2]+z-v*p+u*forward);
-          y=max(y,ground+half-c*q+s*r);
+  const castModels=new Map();
+  function objectFor(source){
+    if(castModels.has(source))return castModels.get(source);
+    const size=source.pitch||.05,whole=source.ice||source.shards.flat();
+    const model={whole,flakes:source.flakes,mesh:volume(whole,undefined,size),size,shards:source.shards.map(fragment),
+      tracks:source.tracks?.map(t=>unpack(t,Int16Array))};
+    castModels.set(source,model);
+    return model;
+    function fragment(cells,i){
+      const origin=[0,1,2].map(axis=>cells.reduce((s,v)=>s+v[axis],0)*size/cells.length);
+      const keep=data.remains.indexOf(i);
+      const mesh=keep<0?volume(cells,origin,size):null,pose=I.slice();
+      const settled=new Map();
+      return age=>{
+        const track=(model.tracks||patch.tracks)[i],last=track.length-5;
+        let frame=Math.round(age*fps);
+        if(frame<0||frame*5>last&&keep<0)return;
+        const at=min(last,frame*5);
+        const t=age/duration;
+        const erosion=keep<0?0:ramp(.24+.06*(keep%3),.80+.028*keep,t);
+        if(erosion>=1)return;
+        // Erosion exposes the actual volume from the top down. Stabilisation
+        // can end on different faces on the rock shelf and the snowy apron.
+        if(keep>=0&&!settled.has(track)){
+          const tilt=track[last+3]*.001;
+          const sorted=cells.map(([x,y,z],id)=>[id,cos(tilt)*y-sin(tilt)*z+2.4*noise(id)])
+            .sort((a,b)=>a[1]-b[1]).map(([id])=>cells[id]);
+          settled.set(track,{mesh:volume(sorted,origin,size),sorted});
         }
-      }
-      pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x,y,target[2]+z,1]);
-      (mesh||rest.mesh).draw(pose,visible);
-    };
-  });
+        const visible=Math.round(cells.length*(1-erosion));
+        if(!visible)return;
+        const rest=settled.get(track);
+        const pitch=track[at+3]*.001,turn=track[at+4]*.001;
+        const c=cos(pitch),s=sin(pitch),u=cos(turn),v=sin(turn);
+        const x=track[at]*.001,z=track[at+2]*.001;
+        let y=track[at+1]*.001;
+        // Use the same moving support as the mesh. The pulse under a chunk
+        // lifts the entire rigid body, including when scrubbing backwards.
+        if(keep>=0){
+          const half=.5*size*(abs(c)+abs(s));
+          if(at===last)y=-Infinity;
+          for(let n=0;n<visible;n++){
+            const cell=rest.sorted[n];
+            const p=cell[0]*size-origin[0],q=cell[1]*size-origin[1],r=cell[2]*size-origin[2];
+            const forward=s*q+c*r;
+            const ground=patch.ground(x+u*p+v*forward,target[2]+z-v*p+u*forward);
+            y=max(y,ground+half-c*q+s*r);
+          }
+        }
+        pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x,y,target[2]+z,1]);
+        (mesh||rest.mesh).draw(pose,visible);
+      };
+    }
+  }
+
+  let outfit;
+  function explorer(k,slot){
+    if(!outfit)outfit=[...data.player.parts.map(p=>volume(p)),
+      ...[data.player.tool,data.player.other].map(p=>volume(p.cells,undefined,p.pitch))];
+    for(let i=0;i<outfit.length;i++){
+      if(i===7&&slot!=='tool'||i===8&&(slot!=='other'||k<data.player.restore))continue;
+      const offset=(min(k,end)*9+i)*16;
+      const hand=min(k,end)*16;
+      outfit[i].draw(slot==='tool'&&i===4?drawHand.subarray(hand,hand+16):actorFrames.subarray(offset,offset+16));
+    }
+  }
 
   function block(x,y,z,size,rgb,spin=0,yaw=0,roll=0){
     chips.add(x,y,z,size,size,size,...rgb,.75,spin,yaw,roll);
@@ -283,28 +305,26 @@ function frostScene(canvas, data) {
       block(x,y,z,size,color,t*6,a,t*3);
     }
   }
-  // Two knuckle prints shear a slab in front of the feet. The deep marks
-  // remain flat. Lifted pieces collect along the two broken edges only.
-  const pit=[];
-  for(let i=-15;i<15;i++)for(let j=-9;j<11;j++){
-    const x=i+.5,z=j+.5,id=i+30*j,grain=noise(id);
-    const seam=abs(x-.4*z+Math.floor(z/4))<1.1||abs(z+.22*x-2)<1;
-    const print=abs(abs(x)-10.5)+.84*abs(z+3.5)<5+grain;
-    const rim=abs(x)+.67*abs(z)<11+grain&&abs(z+.28*x)>5.6;
-    if(!print&&!seam&&!rim)continue;
-    const h=!print&&rim&&grain>.23?(grain>.8?2:1):0;
-    pit.push({x:x*.1,z:2+z*.1,h,rgb:h?(grain>.73?snow:ice):print?rock:blue});
-  }
-  function extraction(k){
-    if(k>=dig&&k<land+12){
-      for(const {x,z,h,rgb} of pit){
-        if(k>=land+5+h*3)continue;
-        const height=max(.01,.1*min(h,k-dig+1));
-        chips.add(x,height/2,z,.1,height,.1,...rgb,.65);
+  function extraction(k,player){
+    if(!player&&k>=data.detach&&k<=38){
+      // The loose shoulder starts in its exact slot on the clod. It
+      // separates in small clusters and falls back against the cut banks.
+      for(const [x,y,z,r,g,b] of projectile.flakes){
+        const id=Math.floor(x/2)*53+Math.floor(z/2);
+        const at=min(k,14+Math.floor(4*noise(id)));
+        const dt=(k-at)/fps,base=at*16+12;
+        const dx=x*.1,dz=z*.1;
+        const px=dx*(1+dt*(.73+noise(id*5)));
+        const pz=grips[base+2]+dz*(1+dt*(.68+noise(id*3)));
+        const py=grips[base+1]+y*.1+dt*(.23+.81*noise(id*7)-4.905*dt);
+        if(py>=patch.ground(px,pz)+.049)
+          chips.add(px,py,pz,.1,.1,.1,r/255,g/255,b/255,.70,dt*3,dt*noise(id)*8,dt*5);
       }
     }
-    for(const [at,x,z,n,power,speed] of [[dig,1.12,1.54,20,2.4,1.9],[16,.52,2.17,38,4,1.75],
-        [leap,.46,.05,12,1.7,1.6],[land,1.16,2.24,32,2.7,2.6]]){
+    const impacts=player?[[38,.21,.06,10,1.42,1.05],[47,.22,.87,16,1.64,1.7]]:
+      [[dig,.87,1.94,20,2.4,1.9],[16,.78,grips[data.detach*16+14],38,4,1.75],
+       [leap,.46,.05,12,1.7,1.6],[land,1.16,2.24,32,2.7,2.6]];
+    for(const [at,x,z,n,power,speed] of impacts){
       const t=(k-at)/fps;
       scatter(t,x,.012,z,n,power,speed,at*40,at===16);
       scatter(t,-x,.012,z,n,power,speed,at*40+60,at===16);
@@ -320,11 +340,12 @@ function frostScene(canvas, data) {
       const p=center(at);
       for(let i=0;i<(fast?5:3);i++){
         const id=at*17+i;
-        const [x,y,z]=data.ice[Math.floor(noise(id)*data.ice.length)];
+        const [x,y,z]=projectile.whole[Math.floor(noise(id)*projectile.whole.length)];
         const a=fast?tau*(at-release)/(contact-release):0;
-        const px=p[0]+x*(.05+.07*t);
-        const py=p[1]+(cos(a)*y-sin(a)*z)*.05-.6*t-4.905*t*t;
-        const pz=p[2]+(sin(a)*y+cos(a)*z)*.05+(fast?5.4:0)*t;
+        const size=projectile.size;
+        const px=p[0]+x*(size+.07*t);
+        const py=p[1]+(cos(a)*y-sin(a)*z)*size-.6*t-4.905*t*t;
+        const pz=p[2]+(sin(a)*y+cos(a)*z)*size+(fast?5.4:0)*t;
         if(py>.05)block(px,py,pz,i===0&&t<.2?.1:.05,i%3?rime:ice,t*7,at);
       }
     }
@@ -339,7 +360,7 @@ function frostScene(canvas, data) {
     for(const [x,z] of [[-.55,8],[.55,8],[0,8.58],[0,7.42]])
       scatter(clock,x,.012,z,24,2.8,4.3,504+Math.round(300*x+50*z));
     for(const [n,i] of data.remains.entries()){
-      const track=patch.tracks[i],end=track.length-5,at=track[end]*.001,z=8+track[end+2]*.001;
+      const track=(projectile.tracks||patch.tracks)[i],end=track.length-5,at=track[end]*.001,z=8+track[end+2]*.001;
       const y=patch.ground(at,z);
       // At the first skip loose powder is pushed out from under the chunk.
       const hit=end/(5*fps)-10/fps;
@@ -372,9 +393,14 @@ function frostScene(canvas, data) {
       }
     }
   }
-  function draw(k,camera,angles,zoom,fx){
+  function draw(k,camera,angles,zoom,fx,player=false,slot='tool'){
     const aspect=canvas.width/canvas.height,age=(k-contact)/fps;
-    const item=camera==='item',active=!item&&k>=dig&&k<contact;
+    const item=camera==='item',active=!item&&(player||k>=data.detach)&&k<contact;
+    const site=camera==='slope'?1:0;
+    patch=terrain(site);
+    grips=gripsByActor[+player];
+    projectile=objectFor(player?data:data.ground[site].chunk);
+    target[1]=player?.825:data.ground[site].chunk.bottom;
     const p=item?[0,1.04,0]:center(min(contact,k));
     // Hold the whole silhouette through extraction and the arch. Frame the
     // knuckle landing and shattering ice together, then push in on the field.
@@ -386,8 +412,18 @@ function frostScene(canvas, data) {
     let yaw=.77+.29*ramp(7,19,k)-.36*arch+.52*wide-.59*field-.57*pass;
     let tilt=.21-.02*lift+.16*wide+.31*field-.18*pass;
     let half=1.91+.81*lift+.91*wide-1.55*field;
+    if(player){
+      const out=ramp(37,contact,k);
+      pivot=blend(blend([0,1.66,.04-.62*arch],[0,1.27,4.65],out),[0,.27,8],field);
+      yaw=.58+.52*arch+.12*out-.59*field-.57*pass;
+      tilt=.19+.16*out+.31*field-.18*pass;
+      half=1.99+1.51*out-1.42*field;
+    }
     if(camera==='wide'){pivot=[0,1.96,3.65];yaw=1.28;tilt=.27;half=3.97}
     if(camera==='hand'){pivot=[0,2.16,.25];yaw=.84;tilt=.20;half=2.84}
+    if(camera==='hand'&&player){pivot=[0,1.69,-.15];yaw=.79;tilt=.16;half=2.1}
+    if(camera==='back'){pivot=[0,1.53,.10];yaw=2.75;tilt=.19;half=2.02}
+    if(camera==='pit'){pivot=[0,.15,grips[data.detach*16+14]];yaw=1.02;tilt=.91;half=1.92}
     if(camera==='burst'||camera==='slope'){pivot=[0,.30,8];yaw=.36;tilt=camera==='slope'?.84:.60;half=2.11}
     if(camera==='rift'){pivot=[0,-.12,8];yaw=-.37;tilt=.46;half=1.18}
     if(item){pivot=p;yaw=.63;tilt=.34;half=1.24}
@@ -402,12 +438,11 @@ function frostScene(canvas, data) {
       gl.uniform2f(shader.u('span'),half*aspect,half);
     }
     const show=fx&&!item;
-    patch=terrain(camera==='slope'?1:0);
     chips.reset();powder.reset();
-    patch.update(show?age:-1);
+    patch.update(show?age:-1,!item&&!player&&k>=data.detach);
     if(show){
       patch.rim(age,chips);
-      extraction(k);
+      extraction(k,player);
       drift(age);
     }
     chips.upload();powder.upload();
@@ -417,7 +452,7 @@ function frostScene(canvas, data) {
     const hold=min(k,release)*16;
     const body=item?I.slice():grips.slice(hold,hold+16);
     if(active&&k>release){
-      const a=tau*(k-release)/(contact-release),c=cos(a),s=sin(a);
+      const a=tau*(k-release)/(contact-release)-(player?ramp(release,contact,k)*32*PI/180:0),c=cos(a),s=sin(a);
       for(let i=0;i<12;i+=4){
         const y=body[i+1],z=body[i+2];
         body[i+1]=c*y-s*z;body[i+2]=s*y+c*z;
@@ -427,34 +462,36 @@ function frostScene(canvas, data) {
     function opaque(shadow){
       gl.uniform1i(solid.u('shadow'),shadow);
       gl.uniform1f(solid.u('iceOpacity'),0);
-      if(!item){
+      if(!item&&!player){
         gl.uniform1i(solid.u('rig'),true);
         gl.bindVertexArray(yeti);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
       }
       gl.uniform1i(solid.u('rig'),false);
+      if(!item&&player)explorer(k,slot);
+      if(!player&&(active||item))projectile.mesh.draw(body);
       chips.draw(I);
       if(!shadow)powder.draw(I);
-      if(show&&age>=0&&age<duration)for(const shard of shards)shard(age);
+      if(show&&age>=0&&age<duration)for(const shard of projectile.shards)shard(age);
     }
     patch.cast();
     opaque(true);
-    if(active||item){
+    if(player&&(active||item)){
       gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
-      bomb.draw(body);
+      projectile.mesh.draw(body);
     }
     patch.paint(use,item?floor:null);
     use(solid);
     opaque(false);
-    if(active||item){
+    if(player&&(active||item)){
       // Write the front interface once. With per-cube alpha blending the
       // rear and interior facets would progressively hide the supporting hand.
       gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
       gl.colorMask(false,false,false,false);
-      bomb.draw(body);
+      projectile.mesh.draw(body);
       gl.colorMask(true,true,true,true);
       gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-      bomb.draw(body);
+      projectile.mesh.draw(body);
       gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
     }
   }

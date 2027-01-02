@@ -2,6 +2,70 @@
   "version": 1,
   "tracks": [
     {
+      "path": "Animations/PlayerFrostBomb.mp4",
+      "cues": [
+        {
+          "frame": 18,
+          "end": 32,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -11,
+          "rate": 0.93
+        },
+        {
+          "frame": 43,
+          "end": 57,
+          "label": "投掷离手",
+          "source": "Audio/FrostCast.wav",
+          "gainDB": -6,
+          "rate": 1
+        },
+        {
+          "frame": 52,
+          "end": 87,
+          "label": "冰霜炸裂",
+          "source": "Audio/FrostBurst.wav",
+          "gainDB": -2,
+          "rate": 1
+        },
+        {
+          "frame": 76,
+          "end": 90,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -8,
+          "rate": 0.91
+        },
+        {
+          "frame": 100,
+          "end": 112,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -9,
+          "rate": 1.08
+        },
+        {
+          "frame": 124,
+          "end": 137,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -10,
+          "rate": 0.97
+        },
+        {
+          "frame": 148,
+          "end": 164,
+          "label": "霜层结晶",
+          "source": "Audio/FrostCrackle.wav",
+          "gainDB": -11,
+          "rate": 0.83
+        }
+      ],
+      "fps": 24,
+      "frames": 183,
+      "recorded": true
+    },
+    {
       "path": "Animations/FrostBomb.mp4",
       "cues": [
         {
@@ -47,7 +111,7 @@
         {
           "frame": 43,
           "end": 57,
-          "label": "冰弹离手",
+          "label": "投掷离手",
           "source": "Audio/FrostCast.wav",
           "gainDB": -6,
           "rate": 1
@@ -63,7 +127,7 @@
         {
           "frame": 52,
           "end": 87,
-          "label": "冰壳炸裂",
+          "label": "冰霜炸裂",
           "source": "Audio/FrostBurst.wav",
           "gainDB": -2,
           "rate": 1

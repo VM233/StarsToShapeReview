@@ -515,7 +515,7 @@
       {
         "name": "FrostBomb",
         "take": "FrostBomb",
-        "title": "投掷霜冻炸弹",
+        "title": "掘地抛掷",
         "duration": 3,
         "loopSuggested": false,
         "glb": "Animations/FrostBomb.glb",
@@ -525,6 +525,7 @@
         "grip": ["LeftHand", "RightHand"],
         "palmGLB": [0, -0.225, 0.05],
         "digFrame": 10,
+        "detachFrame": 13,
         "landFrame": 48,
         "releaseFrame": 43,
         "contactFrame": 52,

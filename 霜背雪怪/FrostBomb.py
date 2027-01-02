@@ -17,9 +17,15 @@ sys.path.insert(0, str(HERE.parents[2] / "Tools/ItemPreview"))
 import structures
 import voxel_source
 import FrostBreach
+import FrostActor
+from FrostClod import clod, SOURCE_Z
 
-RULE = json.loads((HERE/'Gameplay.json').read_bytes())['combat']['frostBomb']
+GAME = json.loads((HERE/'Gameplay.json').read_bytes())
+RULE = GAME['combat']['frostBomb']
+PLAYER = GAME['playerFrostBomb']
 FPS = 24
+DETACH = round(RULE['terrain']['detachS']*FPS)
+SOCKET = (SOURCE_Z+.5)*RULE['terrain']['cellMm']*.001
 RELEASE = round(RULE['releaseS'] * FPS)
 CONTACT = RELEASE + round(RULE['flightS'] * FPS)
 END = RELEASE + round(RULE['recoveryS'] * FPS)
@@ -61,7 +67,7 @@ def quaternion(m):
 
 
 # All times are zero-based. The two fists plant in the snow twice, enclosing
-# one block of ice from the first contact until both shoulders pitch forward.
+# the same piece of terrain from detachment to release.
 DIG, LEAP, LAND = 9, 37, 47
 PALM = np.array([0.,-.225,.05])
 # Hip height and advance in metres. Chest pitch, gaze and jaw in degrees.
@@ -69,8 +75,8 @@ WEIGHT = np.array([
     [ 0, .72, .00,  13,   5,  0],
     [ 4, .70,-.03,   4,   0,  6],
     [ 6, .71,-.03,   9,   9, 12],
-    [ 9, .545,.065, 40,  31,  4],
-    [12, .47, .10,  51,  37,  1],
+    [ 9, .50, .21,  45,  31,  4],
+    [12, .47, .18,  51,  37,  1],
     [15, .49, .12,  47,  32,  5],
     [18, .56, .13,  38,  28, 12],
     [22, .68, .06,  18,  17, 19],
@@ -98,10 +104,10 @@ LIFT = np.array([
     [ 0,  11,1.55,1.17,  20, 34],
     [ 4,  43,1.26,1.63,  61, 41],
     [ 6,  58,1.32,1.72,  76, 33],
-    [ 9,  33,1.50,1.12,   0, 40],
-    [13,  32,1.35,1.05,   0, 40],
-    [16,  47,1.52,1.05,  30, 33],
-    [20,  77,1.63,1.05,  71, 28],
+    [ 9,  33,1.50, .87,   0, 40],
+    [13,  32,1.35, .87,   0, 40],
+    [16,  47,1.52, .87,  30, 33],
+    [20,  77,1.63, .99,  71, 28],
     [23, 111,1.64,1.05, 106, 24],
     [26, 151,1.60,1.05, 151, 28],
     [30, 193,1.48,1.05, 196, 41],
@@ -187,18 +193,18 @@ def reach(k):
     axis = turn(0,-theta)@[0,-1,0]
     palm = shoulder+r*axis
     # Fixed knuckles during both ground contacts, independent of torso recoil.
-    for start,stop,depth in [(DIG,13,1.54),(LAND,54,2.24)]:
+    for start,stop,depth in [(DIG,13,1.94),(LAND,54,2.24)]:
         hold = ease(start-2,start,k)*ease(stop+4,stop,k)
         palm = palm*(1-hold)+np.array([0,.225,depth])*hold
         hand *= 1-hold
-    # At first only the crown breaches the surface. The fists rip the entire
-    # block free, then carry it slightly ahead of the palm plane.
+    # Hook into the exposed sides, then lift straight out of the cut
+    # before swinging the loose body clear of the head.
     rise = ease(12,20,k)
     center = palm + axis*.33
-    # Chiselling into the crust exposes only a crest between the knuckles.
-    # The palms hook under the sides as the ice comes clear of the jaw.
-    center[1] -= .67*(1-rise)
-    center[2] += .32*(1-rise)
+    center[1] -= .74*(1-rise)
+    center[2] = SOCKET+(center[2]-SOCKET)*ease(19,24,k)
+    if k<=DETACH:
+        center[:] = [0,-.8,SOCKET]
     return palm,center,width,hand,pole
 
 
@@ -209,7 +215,7 @@ def arms(k):
         # A two-handed throw. At the break the centre travels on the same
         # tangent as the independent projectile, including gravity.
         a,b = reach(37)[1],reach(RELEASE)[1]
-        v = (np.array([0,.825,8])-b)/RULE['flightS']
+        v = (np.array([0,.8,8])-b)/RULE['flightS']
         v[1] += 4.905*RULE['flightS']
         t = (k-37)/(RELEASE-37)
         first = a-reach(36)[1]
@@ -356,7 +362,7 @@ def ice():
     row = dict(id='FrostBomb',mm=50,layers=[dict(name='霜冻炸弹',visible=True,iceOpacity=.58,
                _source=(np.array(list(cells)),np.array(list(cells.values()),'u1')))])
     raw,_ = voxel_source.write_vox(voxel_source.freeze(row))
-    path = HERE/RULE['model']
+    path = HERE/PLAYER['model']
     if not path.exists() or path.read_bytes()!=raw:
         path.write_bytes(raw)
     layers, total, pitch, _ = structures.read_scene(path,33**3)
@@ -405,19 +411,19 @@ def packed(data, dtype):
 REMAINS = (0, 5, 13, 25, 38, 39, 40)
 
 
-def debris(shards, heights, x0, z0):
+def debris(shards, heights, x0, z0, pitch_m=.05, bottom=.825):
     """Bake rigid trajectories once per patch. Distances in mm, angles in mrad."""
     rng = np.random.default_rng(923)
     tracks = []
     for i,group in enumerate(shards):
         keep = i in REMAINS
-        cells = np.asarray(group)[:,:3]*.05
+        cells = np.asarray(group)[:,:3]*pitch_m
         x,y,z = cells.mean(0)
         p,q,r = (cells-[x,y,z]).T
-        y += .825
+        y += bottom
         speed = rng.uniform(1.86,2.8) if keep else rng.uniform(3.2,5.75)
         vx,vz = x*speed, z*speed+.35
-        vy = rng.uniform(1.4,2.3) if keep else 1.42+(y-.825)*2.25+rng.uniform(0,2.4)
+        vy = rng.uniform(1.4,2.3) if keep else 1.42+(y-bottom)*2.25+rng.uniform(0,2.4)
         spin,turn = rng.uniform(-8,8),rng.uniform(-5,5)
         pitch = yaw = 0.
         contact = None
@@ -428,7 +434,7 @@ def debris(shards, heights, x0, z0):
             # support under any occupied cell wins, including a step or print.
             ax = np.floor(10*(x+u*p+v*(s*q+c*r))).astype(int)+x0
             az = np.floor(10*(z-v*p+u*(s*q+c*r))).astype(int)+z0+80
-            support = np.max(heights[az,ax]*.1-(c*q-s*r))+.025*(abs(c)+abs(s))
+            support = np.max(heights[az,ax]*.1-(c*q-s*r))+.5*pitch_m*(abs(c)+abs(s))
             if frame and y<=support and vy<0:
                 if not keep:
                     break
@@ -516,7 +522,9 @@ def valley(shards):
         assert spans.max()<=65535
         rows = np.column_stack((spans,codes[starts]+2048))
         print('Valley patch',rotation,x,z,'runs',len(spans),'height range',height.min(),height.max())
-        return dict(width=height.shape[1],depth=height.shape[0],x0=x0,z0=z0,
+        chunk = clod(height,ink,x0,z0,913+rotation,RULE['terrain'])
+        chunk['tracks'] = debris(chunk['shards'],height,x0,z0,chunk['pitch'],chunk['bottom'])
+        return dict(width=height.shape[1],depth=height.shape[0],x0=x0,z0=z0,chunk=chunk,
                     runs=packed(rows,'<u2'),tracks=debris(shards,height,x0,z0))
     # The tracking shot uses the unbroken snowfield. The second view
     # includes the rocky outcrop where the ice runs into the bank.
@@ -589,6 +597,9 @@ def extract():
         assert p[:,1].min()>-1e-5, (k,p[:,1].min())
         bounds.extend((p.min(0),p.max(0)))
         grip = np.eye(4)
+        # The newly detached clod tilts with the wrists. Only rotate once
+        # completely above its cut. Return to the fracture pose on impact.
+        grip[:3,:3] = turn(0,-106*ease(19,34,k)*ease(RELEASE,35,k))
         palm,center,width,_,_ = arms(k)
         grip[:3,3] = center
         for name,sign in [('LeftHand',-1),('RightHand',1)]:
@@ -608,7 +619,7 @@ def extract():
     assert max(-lo[0],hi[0])*2<=RULE['clearWidthM'] and -lo[2]<=RULE['clearDepthM'][0] and hi[2]<=RULE['clearDepthM'][1]
     rgb = values(2)[:,:3]/65535
     srgb = np.rint(255*np.where(rgb<=.0031308,rgb*12.92,1.055*rgb**(1/2.4)-.055))
-    velocity = (np.array([0,.825,8])-grips[RELEASE][:3,3])/RULE['flightS']
+    velocity = (np.array([0,.8,8])-grips[RELEASE][:3,3])/RULE['flightS']
     velocity[1]+=4.905*RULE['flightS']
     # Derivative of the incoming quartic at release. There is no pause or
     # change of direction between carrying and the independent projectile.
@@ -624,21 +635,55 @@ def extract():
                 grips=packed(np.array(grips).transpose(0,2,1),'<f4'))
 
 
-def generate():
+def check_lift(data):
+    """Test the baked rig against both actual snow masses, not a sphere."""
+    def matrices(name):
+        raw = np.frombuffer(base64.b64decode(data[name]),'<f4')
+        return raw.reshape(-1,4,4).transpose(0,2,1)
+    rig,_ = read_glb(RIG)
+    names = [rig['nodes'][i]['name'] for i in rig['skins'][0]['joints']]
+    joints = np.frombuffer(base64.b64decode(data['joints']),'u1')
+    points = np.frombuffer(base64.b64decode(data['positions']),'i1').reshape(-1,3)*.05
+    points = np.column_stack((points,np.ones(len(points))))
+    poses = matrices('poses').reshape(-1,len(names),4,4)
+    grips = matrices('grips')
+    hands = [names.index(side+'Hand') for side in ('Left','Right')]
+    for ground in data['ground']:
+        chunk = ground['chunk']
+        cells = np.array([p[:3] for group in chunk['shards'] for p in group])
+        origin = cells.min(0)
+        occupied = np.zeros((np.ptp(cells,axis=0).astype(int)+3),bool)
+        occupied[tuple((cells-origin+1).astype(int).T)] = True
+        for k in range(DETACH,RELEASE+1):
+            world = (poses[k,joints]@points[:,:,None])[:,:3,0]
+            local = (world-grips[k,:3,3])@grips[k,:3,:3]/chunk['pitch']
+            index = np.floor(local-origin+1.5).astype(int).clip(0,np.array(occupied.shape)-1)
+            touching = set(joints[occupied[tuple(index.T)]])
+            assert not touching.difference(hands), (k,'body intersects lifted terrain',touching)
+            # Initially the fists press on the still attached loose shoulder.
+            if k>=17:
+                assert touching==set(hands), (k,'one hand lost its grip')
+
+
+def generate(cache):
     animate()
     data = extract()
     data.update(**ice(),fps=FPS,frames=FRAMES,dig=DIG,leap=LEAP,land=LAND,release=RELEASE,contact=CONTACT,end=END,
                 radius=RULE['radiusM'],duration=RULE['durationS'],pulse=RULE['pulseS'])
-    data.update(ground=valley(data['shards']),remains=REMAINS,
+    data.update(ground=valley(data['shards']),remains=REMAINS,detach=DETACH,
                 breach=FrostBreach.sample(FPS*RULE['durationS']))
+    check_lift(data)
+    data['player'] = FrostActor.player_cast(FrostActor.sources(cache),sys.modules[__name__])
     sheet = json.loads((HERE/'animation-audio.json').read_bytes())
-    track = next(t for t in sheet['tracks'] if t['path']=='Animations/FrostBomb.mp4')
-    data['cues'] = [[c['frame'],c['end'],c['label']] for c in track['cues']]
+    for actor,take in [(data,'FrostBomb'),(data['player'],PLAYER['take'])]:
+        actor['video'] = f'Animations/{take}.mp4'
+        track = next(t for t in sheet['tracks'] if t['path']==actor['video'])
+        actor['cues'] = [[c['frame'],c['end'],c['label']] for c in track['cues']]
     data['sources'] = {p:hashlib.sha256((HERE/p).read_bytes()).hexdigest()
-                       for p in [TAKE,IDLE,RULE['model'],'Gameplay.json','animation-audio.json']}
+                       for p in [TAKE,IDLE,'Animations/PlayerFrostBomb.glb',PLAYER['model'],'Gameplay.json','animation-audio.json']}
     (HERE/'FrostBombData.js').write_text('// From FrostBomb.py for sandbox playback.\nconst frostData='
         +json.dumps(data,separators=(',',':'))+';\n',encoding='utf-8',newline='\n')
 
 
 if __name__=='__main__':
-    generate()
+    generate(Path(sys.argv[1]).resolve())

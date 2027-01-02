@@ -4,20 +4,27 @@
   "species": "core:frostback",
   "nameKey": "creature_frostback",
   "family": "animal",
+  "playerFrostBomb": {
+    "model": "Models/FrostBomb.vox",
+    "take": "PlayerFrostBomb",
+    "hands": "both",
+    "offhand": {"backable": "back", "other": "hidden", "empty": "empty"},
+    "sharedImpact": "combat.frostBomb"
+  },
   "disposition": "territorial",
   "localization": {
     "frost_bomb.name": {
-      "zh-CN": "霜冻炸弹",
+      "zh-CN": "冰球炸弹",
       "en": "Frost Bomb",
       "ja": "霜の爆弾"
     },
     "ui.sound_frostback_cast": {
-      "zh-CN": "雪怪投弹",
-      "en": "Yeti throws a frost bomb",
-      "ja": "雪男が爆弾を投げる"
+      "zh-CN": "雪怪掘地抛掷",
+      "en": "Yeti hurls a chunk of terrain",
+      "ja": "雪男が地面をえぐって投げる"
     },
     "ui.sound_frost_burst": {
-      "zh-CN": "冰弹炸裂",
+      "zh-CN": "冰霜炸裂",
       "en": "Ice shatters",
       "ja": "氷が砕ける"
     },
@@ -127,8 +134,15 @@
     "aim": "fixed_ground_point",
     "targets": "survival",
     "frostBomb": {
-      "label": "霜冻炸弹",
-      "model": "Models/FrostBomb.vox",
+      "label": "掘地抛掷",
+      "terrain": {
+        "source": "world_cells",
+        "detachS": 0.5,
+        "cellMm": 100,
+        "minCells": 16,
+        "maxCells": 18,
+        "maxAspect": 1.2
+      },
       "maxStartM": 10,
       "releaseS": 1.75,
       "flightS": 0.375,
