@@ -90,16 +90,13 @@ function frostScene(canvas, data) {
     layout(location=7) in vec4 ink;
     uniform mat4 skin[24],object;
     uniform bool rig,shadow;
-    uniform float iceOpacity;
     out vec3 normal,position;
     flat out vec4 paint;
-    flat out float grazing;
     mat3 rotate(vec3 a){
       vec3 s=sin(a),c=cos(a);
       return mat3(c.z,s.z,0,-s.z,c.z,0,0,0,1)*mat3(c.y,0,-s.y,0,1,0,s.y,0,c.y)*mat3(1,0,0,0,c.x,s.x,0,-s.x,c.x);
     }
     void main(){
-      grazing=0.;
       if(rig){
         mat4 bone=skin[int(joint)];
         position=(bone*vec4(v*.05,1)).xyz;
@@ -110,10 +107,6 @@ function frostScene(canvas, data) {
         position=(object*vec4(offset+rot*(v*size),1)).xyz;
         normal=mat3(object)*rot*n;
         paint=ink;
-        if(iceOpacity>0.){
-          vec3 radial=mat3(object)*normalize(offset);
-          grazing=1.-smoothstep(.08,.60,abs(dot(eye,radial)));
-        }
       }
       if(shadow){
         vec2 projected=position.xz+vec2(.49,-.36)*position.y;
@@ -124,11 +117,11 @@ function frostScene(canvas, data) {
     }`,`
     in vec3 normal,position;
     flat in vec4 paint;
-    flat in float grazing;
     uniform float iceOpacity;
     uniform bool shadow;
     uniform vec3 eye;
     out vec4 color;
+    ${iceSurface}
     void main(){
       if(shadow){color=vec4(iceOpacity>0.?.20:.42);return;}
       vec3 l=normalize(vec3(-.49,1.,.36));
@@ -137,15 +130,8 @@ function frostScene(canvas, data) {
       float rim=max(0.,dot(normalize(vec3(.66,.49,-.75)),n));
       float side=max(0.,dot(normalize(vec3(1.,.37,.56)),n));
       if(iceOpacity>0.){
-        // A single flat tint per face. The ground and hands are already in
-        // the colour buffer. Milky cracks transmit less than clear ice.
-        float milk=smoothstep(.66,.88,paint.r);
-        float edge=pow(1.-clamp(dot(eye,n),0.,1.),5.);
-        vec3 sky=mix(vec3(.58,.79,.95),vec3(.96,1.,1.),max(0.,n.y));
-        vec3 c=paint.rgb*(vec3(.63,.78,.91)+.48*diffuse+.14*side);
-        c=mix(c,sky,.024+.045*edge+.40*grazing);
-        float a=mix(iceOpacity,.85,max(milk,grazing));
-        color=vec4(min(c,vec3(1.)),a);
+        vec3 lit=paint.rgb*(vec3(.63,.78,.91)+.48*diffuse+.14*side);
+        color=iceFace(paint.rgb,lit,n,eye,iceOpacity);
         return;
       }
       float ao=mix(.68,1.,smoothstep(0.,.56,position.y));
@@ -191,6 +177,7 @@ function frostScene(canvas, data) {
     gl.bufferData(gl.ARRAY_BUFFER,rows.byteLength,gl.DYNAMIC_DRAW);
     for(let i=0;i<4;i++)input(4+i,i===3?4:3,null,gl.FLOAT,false,1,52,i*12);
     return {
+      get count(){return used},
       reset(){used=0},
       add(x,y,z,w,h,d,r,g,b,exposure=0,ax=0,ay=0,az=0){
         rows.set([x,y,z,w,h,d,ax,ay,az,r,g,b,exposure],used++*13);
@@ -209,7 +196,7 @@ function frostScene(canvas, data) {
   }
   const noise=i=>{const v=sin(i*57.721+1.971)*9014.713;return v-Math.floor(v)};
   const blue=[.32,.57,.73],ice=[.54,.78,.88],rime=[.77,.91,.95],snow=[.95,.98,.97];
-  const chips=batch(1152),powder=batch(256);
+  const chips=batch(1152),powder=batch(256),splinters=batch(256);
   const terrain=frostGround(gl,data,projection,program,input,unpack,noise);
   let patch;
   function volume(cells,origin=[0,0,0],size=.05){
@@ -233,7 +220,11 @@ function frostScene(canvas, data) {
       const keep=data.remains.indexOf(i);
       const mesh=keep<0?volume(cells,origin,size):null,pose=I.slice();
       const settled=new Map();
-      return age=>{
+      // Solve contact and erosion once. Shadow, depth and colour see
+      // exactly the same surviving cells, even when seeking backwards.
+      let surface,visible;
+      function sample(age){
+        visible=0;
         const track=(model.tracks||patch.tracks)[i],last=track.length-5;
         let frame=Math.round(age*fps);
         if(frame<0||frame*5>last&&keep<0)return;
@@ -249,7 +240,7 @@ function frostScene(canvas, data) {
             .sort((a,b)=>a[1]-b[1]).map(([id])=>cells[id]);
           settled.set(track,{mesh:volume(sorted,origin,size),sorted});
         }
-        const visible=Math.round(cells.length*(1-erosion));
+        visible=Math.round(cells.length*(1-erosion));
         if(!visible)return;
         const rest=settled.get(track);
         const pitch=track[at+3]*.001,turn=track[at+4]*.001;
@@ -270,8 +261,9 @@ function frostScene(canvas, data) {
           }
         }
         pose.set([u,0,-v,0,v*s,c,u*s,0,v*c,-s,u*c,0,x,y,target[2]+z,1]);
-        (mesh||rest.mesh).draw(pose,visible);
-      };
+        surface=mesh||rest.mesh;
+      }
+      return {sample,draw(){if(visible)surface.draw(pose,visible)}};
     }
   }
 
@@ -287,8 +279,8 @@ function frostScene(canvas, data) {
     }
   }
 
-  function block(x,y,z,size,rgb,spin=0,yaw=0,roll=0){
-    chips.add(x,y,z,size,size,size,...rgb,.75,spin,yaw,roll);
+  function block(material,x,y,z,size,rgb,spin=0,yaw=0,roll=0){
+    material.add(x,y,z,size,size,size,...rgb,.75,spin,yaw,roll);
   }
   // Discrete clods, sampled from their point of release. Reverse playback
   // and a seek into the middle of a pulse never depend on prior frames.
@@ -301,8 +293,9 @@ function frostScene(canvas, data) {
       if(y<-.3)continue;
       const x=x0+r*cos(a),z=z0+r*sin(a);
       if(y<patch.ground(x,z)+size*.5)continue;
-      const color=broken&&i%3!==0?(i%2?ice:blue):i%4?rime:snow;
-      block(x,y,z,size,color,t*6,a,t*3);
+      const frozen=broken&&i%3!==0;
+      const color=frozen?(i%2?ice:blue):i%4?rime:snow;
+      block(frozen?splinters:chips,x,y,z,size,color,t*6,a,t*3);
     }
   }
   function extraction(k,player){
@@ -346,7 +339,7 @@ function frostScene(canvas, data) {
         const px=p[0]+x*(size+.07*t);
         const py=p[1]+(cos(a)*y-sin(a)*z)*size-.6*t-4.905*t*t;
         const pz=p[2]+(sin(a)*y+cos(a)*z)*size+(fast?5.4:0)*t;
-        if(py>.05)block(px,py,pz,i===0&&t<.2?.1:.05,i%3?rime:ice,t*7,at);
+        if(py>.05)block(player||i%3===0?splinters:chips,px,py,pz,i===0&&t<.2?.1:.05,i%3?rime:ice,t*7,at);
       }
     }
   }
@@ -438,14 +431,16 @@ function frostScene(canvas, data) {
       gl.uniform2f(shader.u('span'),half*aspect,half);
     }
     const show=fx&&!item;
-    chips.reset();powder.reset();
+    chips.reset();powder.reset();splinters.reset();
     patch.update(show?age:-1,!item&&!player&&k>=data.detach);
     if(show){
       patch.rim(age,chips);
       extraction(k,player);
       drift(age);
     }
-    chips.upload();powder.upload();
+    chips.upload();powder.upload();splinters.upload();
+    const shattered=show&&age>=0&&age<duration;
+    if(shattered)for(const shard of projectile.shards)shard.sample(age);
     use(solid);
     const frame=k<=end?k:end+1+(k-end-1)%data.idle;
     gl.uniformMatrix4fv(solid.u('skin'),false,poses,frame*384,384);
@@ -471,27 +466,33 @@ function frostScene(canvas, data) {
       if(!player&&(active||item))projectile.mesh.draw(body);
       chips.draw(I);
       if(!shadow)powder.draw(I);
-      if(show&&age>=0&&age<duration)for(const shard of projectile.shards)shard(age);
+      if(!player&&shattered)for(const shard of projectile.shards)shard.draw();
+    }
+    function drawIce(){
+      if(player&&(active||item))projectile.mesh.draw(body);
+      if(player&&shattered)for(const shard of projectile.shards)shard.draw();
+      splinters.draw(I);
     }
     patch.cast();
     opaque(true);
-    if(player&&(active||item)){
+    const hasIce=player&&(active||item||shattered)||splinters.count>0;
+    if(hasIce){
       gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
-      projectile.mesh.draw(body);
+      drawIce();
     }
     patch.paint(use,item?floor:null);
     use(solid);
     opaque(false);
-    if(player&&(active||item)){
+    if(hasIce){
       // Write the front interface once. With per-cube alpha blending the
       // rear and interior facets would progressively hide the supporting hand.
       gl.uniform1f(solid.u('iceOpacity'),data.iceOpacity);
       gl.colorMask(false,false,false,false);
-      projectile.mesh.draw(body);
+      drawIce();
       gl.colorMask(true,true,true,true);
       gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-      projectile.mesh.draw(body);
+      drawIce();
       gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
     }
   }

@@ -14,6 +14,11 @@
       ],
       "checks": [
         {
+          "id": "iceMaterial",
+          "title": "冰球炸弹 · 冰面透光和反射",
+          "detail": "旋转小模型和手持大球，看清冰能否透出背景，反光是否随面朝向轻微变化。封口和霜尖也要透光，干纤维保持实色。逐帧查看投出和碎裂，冰块全程保留同一材质。"
+        },
+        {
           "id": "inventoryFrost",
           "title": "冰球炸弹 · 物品栏粒子接入要求",
           "detail": "粒子待正式接入。对照玩法说明检查背包和快捷栏里未选中、选中、移走、换物、关闭及重开的效果。冰屑不得压住数量或残留在别的格子。"
@@ -163,6 +168,7 @@
         "Audio/Snore.wav": "伏地鼾声"
       },
       "evidence": {
+        "iceMaterial": ["Preview/FrostBombItem.svg", "Models/FrostBombItem.vox", "Models/FrostBomb.vox", "霜冻炸弹.html", "Animations/PlayerFrostBomb.mp4"],
         "inventoryFrost": ["玩法.md"],
         "model": [
           "Models/FrostBombItem.vox",
