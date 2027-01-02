@@ -2,13 +2,13 @@
   "title": "倒悬琥珀林",
   "world": "雾杉盆地",
   "terrain": "/terrain/?site=amber-grove&region=0&seed=42&shot=hall",
-  "description": "在雾杉盆地的山坡寻找岩口。沿碎岩坡进入地下林厅，仰看扎入岩层的枯树。用「地点」里的「找树心」定位含心树，右键发光裂口试挖，再到树下拾取琥珀。",
+  "description": "在雾杉盆地的地下岩廊穿行。进入高拱林厅，仰看扎入岩层的枯树。用「地点」里的「找树心」定位含心树，右键发光裂口试挖，再到树下拾取琥珀。",
   "relief": {
     "version": 1,
     "land": {
       "file": "洞室地表.txt",
-      "bytes": 3215778,
-      "digest": "db97c66a1e0393fa30ccb05057809c66f83d891e26e2c368841c3b087907dade",
+      "bytes": 1382400,
+      "digest": "53481d69e808602d8f37ab29d7f07007d0275d63777ff5a2ff1446bc30dbd15d",
       "edge": 600,
       "biome": "core:temperate",
       "existing": [
@@ -157,12 +157,8 @@
       ],
       "generation": {
         "divisions": 6,
-        "materials": [
-          26,
-          2
-        ],
-        "bed": 26,
-        "minimumCover": 200
+        "underground": true,
+        "minimumCover": 160
       },
       "planting": []
     },
@@ -172,7 +168,7 @@
         "name": "林厅全貌",
         "eye": [
           1,
-          -1.35,
+          -9.95,
           -13
         ],
         "target": [
@@ -245,48 +241,50 @@
       },
       {
         "id": "mouth",
-        "name": "入口回望",
+        "name": "岩廊回望",
         "eye": [
           0,
-          -13.25,
+          -14.75,
           -5
         ],
         "target": [
           0,
-          3.2,
-          -19
+          -6,
+          -16
         ],
         "fov": 68
       },
       {
         "id": "ridge",
-        "name": "地表洞口",
+        "name": "正上方地表",
         "eye": [
-          18,
-          28,
-          -36
+          12,
+          19,
+          -18
         ],
         "target": [
           0,
-          4,
-          -9
+          0,
+          0
         ],
-        "fov": 60
+        "fov": 60,
+        "anchor": "surface"
       },
       {
         "id": "valley",
         "name": "周围山谷",
         "eye": [
-          -40,
-          72,
-          -110
+          -35,
+          50,
+          -77
         ],
         "target": [
           0,
-          5,
-          -8
+          0,
+          0
         ],
-        "fov": 57
+        "fov": 57,
+        "anchor": "surface"
       }
     ]
   },
