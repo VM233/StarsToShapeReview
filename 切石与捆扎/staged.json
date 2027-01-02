@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "cutter",
+      "title": "切石机",
+      "category": "工作台",
+      "order": 0,
+      "kind": "新增工作台",
+      "profile": "building",
+      "mode": "series",
+      "summary": "双木种机座，摇柄带动铁质圆刃。对照五种原岩各自的砌石与石砖。",
+      "cover": "放置/云杉切石机.vox",
+      "files": [
+        "放置/云杉切石机.vox",
+        "物品/云杉切石机.vox",
+        "放置/白桦切石机.vox",
+        "物品/白桦切石机.vox",
+        "工坊预览.html",
+        "工坊图鉴.svg",
+        "接入方案.md"
+      ],
+      "variants": [
+        {
+          "id": "spruce_cutter-placed",
+          "title": "云杉切石机 · 放置",
+          "file": "放置/云杉切石机.vox",
+          "detail": "220 × 210 × 150 厘米（宽、高、深）"
+        },
+        {
+          "id": "spruce_cutter-item",
+          "title": "云杉切石机 · 物品",
+          "file": "物品/云杉切石机.vox",
+          "detail": "60 × 60 × 40 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_cutter-placed",
+          "title": "白桦切石机 · 放置",
+          "file": "放置/白桦切石机.vox",
+          "detail": "220 × 210 × 150 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_cutter-item",
+          "title": "白桦切石机 · 物品",
+          "file": "物品/白桦切石机.vox",
+          "detail": "60 × 60 × 40 厘米（宽、高、深）"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "spruce_cutter",
+          "placed": "放置/云杉切石机.vox",
+          "item": "物品/云杉切石机.vox"
+        },
+        {
+          "id": "birch_cutter",
+          "placed": "放置/白桦切石机.vox",
+          "item": "物品/白桦切石机.vox"
+        }
+      ],
+      "labels": {
+        "工坊预览.html": "工坊全览与试动"
+      },
+      "evidence": {
+        "placed": [
+          "放置/云杉切石机.vox",
+          "放置/白桦切石机.vox"
+        ],
+        "icon": [
+          "物品/云杉切石机.vox",
+          "物品/白桦切石机.vox"
+        ]
+      },
+      "integration": [
+        {
+          "id": "supply",
+          "title": "按普通与高产路线核算净入包、耗时、配方与回收",
+          "need": "none"
+        },
+        {
+          "id": "identity",
+          "title": "核对正式登记、名称和各语言文本，检查重进后材料与状态",
+          "need": "image"
+        },
+        {
+          "id": "art",
+          "title": "对照各款图标、手持、掉落与落地的格距、面色和支撑",
+          "need": "image"
+        },
+        {
+          "id": "use",
+          "title": "核对五种原岩与十种输出，混岩、夹矿、回收和满载均按原料结算",
+          "need": "video"
+        },
+        {
+          "id": "motion",
+          "title": "检查传动、进料、卡住停机、取消和恢复，核对联机只产出一次",
+          "need": "video"
+        }
+      ]
+    },
+    {
+      "id": "binder",
+      "title": "捆扎台（暂名）",
+      "category": "工作台",
+      "order": 1,
+      "kind": "新增工作台",
+      "profile": "building",
+      "mode": "series",
+      "summary": "左端卷筒引绳，右端压板拢料，两道绳槽穿过托板。",
+      "cover": "放置/云杉捆扎台.vox",
+      "files": [
+        "放置/云杉捆扎台.vox",
+        "物品/云杉捆扎台.vox",
+        "放置/白桦捆扎台.vox",
+        "物品/白桦捆扎台.vox",
+        "工坊预览.html",
+        "工坊图鉴.svg",
+        "接入方案.md"
+      ],
+      "variants": [
+        {
+          "id": "spruce_binder-placed",
+          "title": "云杉捆扎台 · 放置",
+          "file": "放置/云杉捆扎台.vox",
+          "detail": "300 × 200 × 130 厘米（宽、高、深）"
+        },
+        {
+          "id": "spruce_binder-item",
+          "title": "云杉捆扎台 · 物品",
+          "file": "物品/云杉捆扎台.vox",
+          "detail": "60 × 55 × 25 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_binder-placed",
+          "title": "白桦捆扎台 · 放置",
+          "file": "放置/白桦捆扎台.vox",
+          "detail": "300 × 200 × 130 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_binder-item",
+          "title": "白桦捆扎台 · 物品",
+          "file": "物品/白桦捆扎台.vox",
+          "detail": "60 × 55 × 25 厘米（宽、高、深）"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "spruce_binder",
+          "placed": "放置/云杉捆扎台.vox",
+          "item": "物品/云杉捆扎台.vox"
+        },
+        {
+          "id": "birch_binder",
+          "placed": "放置/白桦捆扎台.vox",
+          "item": "物品/白桦捆扎台.vox"
+        }
+      ],
+      "labels": {
+        "工坊预览.html": "工坊全览与试动"
+      },
+      "evidence": {
+        "placed": [
+          "放置/云杉捆扎台.vox",
+          "放置/白桦捆扎台.vox"
+        ],
+        "icon": [
+          "物品/云杉捆扎台.vox",
+          "物品/白桦捆扎台.vox"
+        ]
+      },
+      "integration": [
+        {
+          "id": "supply",
+          "title": "按普通与高产路线核算净入包、耗时、配方与回收",
+          "need": "none"
+        },
+        {
+          "id": "identity",
+          "title": "核对正式登记、名称和各语言文本，检查重进后材料与状态",
+          "need": "image"
+        },
+        {
+          "id": "art",
+          "title": "对照各款图标、手持、掉落与落地的格距、面色和支撑",
+          "need": "image"
+        },
+        {
+          "id": "use",
+          "title": "核对投绳、同料成批、选型、解捆、重复取走与破坏回收",
+          "need": "video"
+        },
+        {
+          "id": "motion",
+          "title": "检查传动、进料、卡住停机、取消和恢复，核对联机只产出一次",
+          "need": "video"
+        }
+      ]
+    },
+    {
+      "id": "hay",
+      "title": "干草捆与草垛",
+      "category": "建造",
+      "order": 2,
+      "kind": "新增放置物",
+      "profile": "building",
+      "mode": "series",
+      "summary": "两道深绳束方捆，另有卷心圆捆、尖顶垛和三捆叠放示例。",
+      "cover": "放置/双绳方草捆.vox",
+      "files": [
+        "放置/双绳方草捆.vox",
+        "物品/双绳方草捆.vox",
+        "放置/卷心圆草捆.vox",
+        "物品/卷心圆草捆.vox",
+        "放置/尖顶干草垛.vox",
+        "物品/尖顶干草垛.vox",
+        "放置/三捆叠放.vox",
+        "工坊预览.html",
+        "工坊图鉴.svg",
+        "接入方案.md"
+      ],
+      "variants": [
+        {
+          "id": "bale-placed",
+          "title": "双绳方草捆 · 放置",
+          "file": "放置/双绳方草捆.vox",
+          "detail": "140 × 60 × 90 厘米（宽、高、深）"
+        },
+        {
+          "id": "bale-item",
+          "title": "双绳方草捆 · 物品",
+          "file": "物品/双绳方草捆.vox",
+          "detail": "45 × 20 × 30 厘米（宽、高、深）"
+        },
+        {
+          "id": "roll-placed",
+          "title": "卷心圆草捆 · 放置",
+          "file": "放置/卷心圆草捆.vox",
+          "detail": "120 × 110 × 110 厘米（宽、高、深）"
+        },
+        {
+          "id": "roll-item",
+          "title": "卷心圆草捆 · 物品",
+          "file": "物品/卷心圆草捆.vox",
+          "detail": "40 × 35 × 35 厘米（宽、高、深）"
+        },
+        {
+          "id": "rick-placed",
+          "title": "尖顶干草垛 · 放置",
+          "file": "放置/尖顶干草垛.vox",
+          "detail": "110 × 140 × 110 厘米（宽、高、深）"
+        },
+        {
+          "id": "rick-item",
+          "title": "尖顶干草垛 · 物品",
+          "file": "物品/尖顶干草垛.vox",
+          "detail": "35 × 35 × 35 厘米（宽、高、深）"
+        },
+        {
+          "id": "trio",
+          "title": "三捆叠放",
+          "file": "放置/三捆叠放.vox",
+          "detail": "三个独立的方捆，选中顶捆可看拆下后。"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "bale",
+          "placed": "放置/双绳方草捆.vox",
+          "item": "物品/双绳方草捆.vox"
+        },
+        {
+          "id": "roll",
+          "placed": "放置/卷心圆草捆.vox",
+          "item": "物品/卷心圆草捆.vox"
+        },
+        {
+          "id": "rick",
+          "placed": "放置/尖顶干草垛.vox",
+          "item": "物品/尖顶干草垛.vox"
+        }
+      ],
+      "labels": {
+        "工坊预览.html": "工坊全览与试动"
+      },
+      "evidence": {
+        "placed": [
+          "放置/双绳方草捆.vox",
+          "放置/卷心圆草捆.vox",
+          "放置/尖顶干草垛.vox"
+        ],
+        "icon": [
+          "物品/双绳方草捆.vox",
+          "物品/卷心圆草捆.vox",
+          "物品/尖顶干草垛.vox"
+        ]
+      },
+      "integration": [
+        {
+          "id": "supply",
+          "title": "按普通与高产路线核算净入包、耗时、配方与回收",
+          "need": "none"
+        },
+        {
+          "id": "identity",
+          "title": "核对正式登记、名称和各语言文本，检查重进后材料与状态",
+          "need": "image"
+        },
+        {
+          "id": "art",
+          "title": "对照各款图标、手持、掉落与落地的格距、面色和支撑",
+          "need": "image"
+        },
+        {
+          "id": "use",
+          "title": "保留散装干草，核对堆叠时单捆选中、取下和失稳",
+          "need": "video"
+        }
+      ],
+      "modelOf": "切石与捆扎/binder"
+    },
+    {
+      "id": "harvest",
+      "title": "胡萝卜捆与麦捆",
+      "category": "建造",
+      "order": 3,
+      "kind": "新增放置物",
+      "profile": "building",
+      "mode": "series",
+      "summary": "横放根菜，立放麦穗，模型取自对应成熟作物和收获物。",
+      "cover": "放置/胡萝卜捆.vox",
+      "files": [
+        "放置/胡萝卜捆.vox",
+        "物品/胡萝卜捆.vox",
+        "放置/直立麦捆.vox",
+        "物品/直立麦捆.vox",
+        "工坊预览.html",
+        "工坊图鉴.svg",
+        "接入方案.md"
+      ],
+      "variants": [
+        {
+          "id": "carrots-placed",
+          "title": "胡萝卜捆 · 放置",
+          "file": "放置/胡萝卜捆.vox",
+          "detail": "150 × 100 × 90 厘米（宽、高、深）"
+        },
+        {
+          "id": "carrots-item",
+          "title": "胡萝卜捆 · 物品",
+          "file": "物品/胡萝卜捆.vox",
+          "detail": "65 × 60 × 65 厘米（宽、高、深）"
+        },
+        {
+          "id": "wheat-placed",
+          "title": "直立麦捆 · 放置",
+          "file": "放置/直立麦捆.vox",
+          "detail": "90 × 140 × 90 厘米（宽、高、深）"
+        },
+        {
+          "id": "wheat-item",
+          "title": "直立麦捆 · 物品",
+          "file": "物品/直立麦捆.vox",
+          "detail": "50 × 65 × 35 厘米（宽、高、深）"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "carrots",
+          "placed": "放置/胡萝卜捆.vox",
+          "item": "物品/胡萝卜捆.vox"
+        },
+        {
+          "id": "wheat",
+          "placed": "放置/直立麦捆.vox",
+          "item": "物品/直立麦捆.vox"
+        }
+      ],
+      "labels": {
+        "工坊预览.html": "工坊全览与试动"
+      },
+      "evidence": {
+        "placed": [
+          "放置/胡萝卜捆.vox",
+          "放置/直立麦捆.vox"
+        ],
+        "icon": [
+          "物品/胡萝卜捆.vox",
+          "物品/直立麦捆.vox"
+        ]
+      },
+      "integration": [
+        {
+          "id": "supply",
+          "title": "按普通与高产路线核算净入包、耗时、配方与回收",
+          "need": "none"
+        },
+        {
+          "id": "identity",
+          "title": "核对正式登记、名称和各语言文本，检查重进后材料与状态",
+          "need": "image"
+        },
+        {
+          "id": "art",
+          "title": "对照各款图标、手持、掉落与落地的格距、面色和支撑",
+          "need": "image"
+        },
+        {
+          "id": "use",
+          "title": "核对作物收获入包、捆扎与解开，整捆不能直接吃或播种",
+          "need": "video"
+        }
+      ],
+      "modelOf": "切石与捆扎/binder"
+    },
+    {
+      "id": "lumber",
+      "title": "木板捆",
+      "category": "建造",
+      "order": 4,
+      "kind": "新增放置物",
+      "profile": "building",
+      "mode": "series",
+      "summary": "两端错叠，按云杉和白桦分捆，保留木种和顺纹。",
+      "cover": "放置/云杉木板捆.vox",
+      "files": [
+        "放置/云杉木板捆.vox",
+        "物品/云杉木板捆.vox",
+        "放置/白桦木板捆.vox",
+        "物品/白桦木板捆.vox",
+        "工坊预览.html",
+        "工坊图鉴.svg",
+        "接入方案.md"
+      ],
+      "variants": [
+        {
+          "id": "spruce_boards-placed",
+          "title": "云杉木板捆 · 放置",
+          "file": "放置/云杉木板捆.vox",
+          "detail": "160 × 60 × 80 厘米（宽、高、深）"
+        },
+        {
+          "id": "spruce_boards-item",
+          "title": "云杉木板捆 · 物品",
+          "file": "物品/云杉木板捆.vox",
+          "detail": "50 × 25 × 30 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_boards-placed",
+          "title": "白桦木板捆 · 放置",
+          "file": "放置/白桦木板捆.vox",
+          "detail": "160 × 60 × 80 厘米（宽、高、深）"
+        },
+        {
+          "id": "birch_boards-item",
+          "title": "白桦木板捆 · 物品",
+          "file": "物品/白桦木板捆.vox",
+          "detail": "50 × 25 × 30 厘米（宽、高、深）"
+        }
+      ],
+      "modelForms": [
+        {
+          "id": "spruce_boards",
+          "placed": "放置/云杉木板捆.vox",
+          "item": "物品/云杉木板捆.vox"
+        },
+        {
+          "id": "birch_boards",
+          "placed": "放置/白桦木板捆.vox",
+          "item": "物品/白桦木板捆.vox"
+        }
+      ],
+      "labels": {
+        "工坊预览.html": "工坊全览与试动"
+      },
+      "evidence": {
+        "placed": [
+          "放置/云杉木板捆.vox",
+          "放置/白桦木板捆.vox"
+        ],
+        "icon": [
+          "物品/云杉木板捆.vox",
+          "物品/白桦木板捆.vox"
+        ]
+      },
+      "integration": [
+        {
+          "id": "supply",
+          "title": "按普通与高产路线核算净入包、耗时、配方与回收",
+          "need": "none"
+        },
+        {
+          "id": "identity",
+          "title": "核对正式登记、名称和各语言文本，检查重进后材料与状态",
+          "need": "image"
+        },
+        {
+          "id": "art",
+          "title": "对照各款图标、手持、掉落与落地的格距、面色和支撑",
+          "need": "image"
+        },
+        {
+          "id": "use",
+          "title": "核对分木种结算、混木拒绝、回收和相邻同材质选区",
+          "need": "video"
+        }
+      ],
+      "modelOf": "切石与捆扎/binder"
+    }
+  ]
+}
